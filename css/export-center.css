@@ -1,0 +1,739 @@
+/* =========================================================
+   RESUMEX - UNIFIED EXPORT CENTER
+   PHASE 12.2
+========================================================= */
+
+
+/* =========================================
+   1. EXPORT CENTER PANEL
+========================================= */
+
+.export-center-panel {
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 5px 22px rgba(15, 23, 42, 0.05);
+    box-sizing: border-box;
+}
+
+.export-center-panel * {
+    box-sizing: border-box;
+}
+
+#exportCenterPanel[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   2. EXPORT HEADER
+========================================= */
+
+.export-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.export-eyebrow {
+    margin: 0 0 5px;
+    color: #3157d5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.export-header h2 {
+    margin: 0;
+    color: #182238;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.export-header p:last-child {
+    margin: 6px 0 0;
+    color: #748098;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   3. CLOSE BUTTON
+========================================= */
+
+.export-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.export-close-button:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* =========================================
+   4. EXPORT SETTINGS
+========================================= */
+
+.export-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.export-setting {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.export-setting label {
+    color: #26344d;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.export-setting input,
+.export-setting select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #182238;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.export-setting input:focus,
+.export-setting select:focus {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.1);
+}
+
+.export-setting input::placeholder {
+    color: #94a3b8;
+}
+
+.export-setting select:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: default;
+    opacity: 1;
+}
+
+.export-setting small {
+    display: block;
+    color: #8792a5;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   5. QUALITY CHECK CARD
+========================================= */
+
+.export-quality-card {
+    margin-bottom: 22px;
+    padding: 19px;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    background: #f8faff;
+}
+
+.export-quality-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.export-quality-heading h3 {
+    margin: 0;
+    color: #182238;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.export-quality-heading p {
+    margin: 4px 0 0;
+    color: #748098;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.export-check-button {
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #3157d5;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.export-check-button:hover {
+    background: #edf2ff;
+    border-color: #b8c8f8;
+}
+
+
+/* =========================================
+   6. QUALITY CHECK RESULTS
+========================================= */
+
+.export-check-results > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.export-check-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.export-check-summary strong {
+    color: #3157d5;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.export-check-summary span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.export-check-list {
+    display: grid;
+    gap: 8px;
+}
+
+.export-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+.export-check-item > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.export-check-item p {
+    margin: 0;
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.check-passed > span {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.check-warning > span {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+
+/* =========================================
+   7. EXPORT OPTIONS GRID
+========================================= */
+
+#exportCenterPanel .export-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   8. EXPORT OPTION CARDS
+========================================= */
+
+#exportCenterPanel .export-option-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+#exportCenterPanel .export-option-card:hover {
+    border-color: #b8c7ef;
+    box-shadow: 0 5px 18px rgba(49, 87, 213, 0.06);
+    transform: translateY(-2px);
+}
+
+#exportCenterPanel .export-option-card h3 {
+    margin: 10px 0 8px;
+    color: #182238;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#exportCenterPanel .export-option-card p {
+    margin: 0 0 15px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   9. EXPORT FORMAT ICONS
+========================================= */
+
+#exportCenterPanel .export-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: #edf2ff;
+    color: #3157d5;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+
+/* ATS PDF Icon */
+
+#exportCenterPanel .ats-format-icon {
+    background: #e8f7ef;
+    color: #16845b;
+}
+
+
+/* TXT Icon */
+
+#exportCenterPanel .text-icon {
+    background: #fff4e5;
+    color: #c77a21;
+}
+
+
+/* =========================================
+   10. EXPORT FORMAT LABELS
+========================================= */
+
+.export-format-label {
+    display: inline-block;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+.ats-export-card .export-format-label {
+    color: #16845b;
+}
+
+
+/* =========================================
+   11. EXPORT FORMAT FEATURES
+========================================= */
+
+.export-format-features {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.export-format-features span {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.export-format-features span::before {
+    content: "\2713";
+    color: #16845b;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   12. EXPORT ACTION BUTTONS
+========================================= */
+
+#exportCenterPanel .export-option-card
+.export-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    margin-top: auto;
+    padding: 11px 8px;
+    border: 1px solid #3157d5;
+    border-radius: 8px;
+    background: #3157d5;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    white-space: normal;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#exportCenterPanel .export-option-card
+.export-action-button:hover {
+    background: #2446bd;
+    border-color: #2446bd;
+}
+
+
+/* =========================================
+   13. ATS PDF BUTTON
+========================================= */
+
+#exportCenterPanel .export-option-card
+.ats-export-action {
+    background: #16845b;
+    border-color: #16845b;
+    color: #ffffff;
+}
+
+#exportCenterPanel .export-option-card
+.ats-export-action:hover {
+    background: #116c49;
+    border-color: #116c49;
+}
+
+
+/* =========================================
+   14. TXT EXPORT BUTTON
+========================================= */
+
+#exportCenterPanel .export-option-card
+.secondary-export-button {
+    border-color: #d5deed;
+    background: #ffffff;
+    color: #3157d5;
+}
+
+#exportCenterPanel .export-option-card
+.secondary-export-button:hover {
+    background: #edf2ff;
+    border-color: #b8c8f8;
+}
+
+
+/* =========================================
+   15. DISABLED BUTTON STATE
+========================================= */
+
+#exportCenterPanel .export-action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#exportCenterPanel .export-action-button:disabled:hover {
+    transform: none;
+}
+
+
+/* =========================================
+   16. EXPORT FORMAT GUIDE
+========================================= */
+
+.export-format-guide {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.export-format-guide h3 {
+    margin: 0 0 15px;
+    color: #182238;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.export-guide-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.export-guide-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.export-guide-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.export-guide-item p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   17. EXPORT FOOTER NOTE
+========================================= */
+
+.export-footer-note {
+    margin: 20px 0 0;
+    color: #8792a5;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   18. KEYBOARD ACCESSIBILITY
+========================================= */
+
+.export-close-button:focus-visible,
+.export-check-button:focus-visible,
+.export-action-button:focus-visible {
+    outline: 2px solid #3157d5;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   19. RESPONSIVE - SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    #exportCenterPanel .export-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   20. RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .export-center-panel {
+        padding: 20px;
+    }
+
+    .export-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #exportCenterPanel .export-options {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #exportCenterPanel .export-option-card {
+        padding: 16px;
+    }
+
+    .export-format-guide {
+        padding: 14px;
+    }
+
+}
+
+
+/* =========================================
+   21. RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .export-center-panel {
+        padding: 17px;
+    }
+
+    .export-header {
+        margin-bottom: 20px;
+    }
+
+    .export-quality-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .export-quality-card {
+        padding: 15px;
+    }
+
+    .export-check-button {
+        min-height: 38px;
+    }
+
+}
+
+
+/* =========================================
+   22. RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .export-center-panel {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .export-header h2 {
+        font-size: 20px;
+    }
+
+    .export-header p:last-child {
+        font-size: 12px;
+    }
+
+    .export-close-button {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+    }
+
+    .export-settings-grid {
+        gap: 12px;
+    }
+
+    .export-quality-card {
+        padding: 12px;
+    }
+
+    .export-check-summary strong {
+        font-size: 22px;
+    }
+
+    .export-check-summary span {
+        font-size: 11px;
+    }
+
+    #exportCenterPanel .export-option-card {
+        padding: 15px;
+    }
+
+    #exportCenterPanel .export-option-card h3 {
+        font-size: 16px;
+    }
+
+    #exportCenterPanel .export-option-card p {
+        font-size: 11px;
+    }
+
+    #exportCenterPanel .export-action-button {
+        min-height: 42px;
+    }
+
+    .export-format-guide {
+        padding: 12px;
+    }
+
+}
+
+
+/* =========================================
+   23. REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .export-center-panel *,
+    .export-center-panel *::before,
+    .export-center-panel *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    #exportCenterPanel .export-option-card:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   24. PRINT SUPPORT
+========================================= */
+
+@media print {
+
+    #exportCenterPanel,
+    #openExportCenter {
+        display: none !important;
+    }
+
+}

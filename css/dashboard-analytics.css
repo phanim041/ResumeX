@@ -1,0 +1,583 @@
+
+/* =========================================
+   RESUMEX - ADVANCED DASHBOARD ANALYTICS
+   PHASE 11.1
+========================================= */
+
+.analytics-section {
+    margin: 0 0 34px;
+}
+
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.analytics-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #3157d5;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.3px;
+}
+
+.analytics-heading h2 {
+    color: #1b263d;
+    font-size: 19px;
+    font-weight: 780;
+    letter-spacing: -.4px;
+}
+
+.analytics-heading p {
+    margin-top: 5px;
+    color: #748098;
+    font-size: 11px;
+}
+
+.analytics-refresh {
+    padding: 9px 14px;
+    border: 1px solid #dce4f2;
+    border-radius: 8px;
+    background: #fff;
+    color: #3157d5;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.analytics-refresh:hover {
+    border-color: #3157d5;
+    background: #edf2ff;
+}
+
+
+/* =====================================
+   SUMMARY CARDS
+===================================== */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 17px;
+}
+
+.analytics-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5eaf2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(25, 39, 75, .025);
+}
+
+.analytics-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #748098;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.analytics-icon {
+    display: grid;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.analytics-icon.blue {
+    color: #3157d5;
+    background: #edf2ff;
+}
+
+.analytics-icon.purple {
+    color: #8054cf;
+    background: #f3edff;
+}
+
+.analytics-icon.green {
+    color: #15966b;
+    background: #e8f8f1;
+}
+
+.analytics-icon.orange {
+    color: #d48620;
+    background: #fff4e5;
+}
+
+.analytics-icon.teal {
+    color: #078f91;
+    background: #e5f8f7;
+}
+
+.analytics-card h3 {
+    margin: 13px 0 7px;
+    color: #1b263d;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.analytics-card > p {
+    margin-top: 10px;
+    color: #8993a6;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   COMPLETION PROGRESS
+===================================== */
+
+.analytics-progress {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf0f6;
+}
+
+.analytics-progress div {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #3157d5;
+    transition: width .3s ease;
+}
+
+
+/* =====================================
+   ANALYTICS LOWER GRID
+===================================== */
+
+.analytics-lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin-bottom: 17px;
+}
+
+.analytics-box {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e5eaf2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(25, 39, 75, .025);
+}
+
+.analytics-box-heading {
+    margin-bottom: 22px;
+}
+
+.analytics-box-heading h3 {
+    color: #1b263d;
+    font-size: 14px;
+    font-weight: 780;
+}
+
+.analytics-box-heading p {
+    margin-top: 5px;
+    color: #8993a6;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   SIX MONTH CREATION CHART
+===================================== */
+
+.monthly-chart {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    min-height: 190px;
+    padding-top: 5px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    height: 185px;
+}
+
+.chart-count {
+    color: #59657c;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.chart-bar-area {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 125px;
+    border-bottom: 1px solid #e9edf4;
+}
+
+.chart-bar {
+    width: min(32px, 75%);
+    min-height: 3px;
+    border-radius: 6px 6px 0 0;
+    background: #5475df;
+    transition: height .35s ease;
+}
+
+.chart-month {
+    color: #8993a6;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+
+/* =====================================
+   TEMPLATE USAGE
+===================================== */
+
+.template-usage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.template-usage-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.template-usage-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.template-usage-details strong {
+    overflow: hidden;
+    color: #34415a;
+    font-size: 11px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.template-usage-details span {
+    flex: 0 0 auto;
+    color: #8993a6;
+    font-size: 10px;
+}
+
+.template-usage-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf0f6;
+}
+
+.template-usage-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #5475df;
+    transition: width .3s ease;
+}
+
+
+/* =====================================
+   RESUME STATUS
+===================================== */
+
+.status-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #657087;
+    font-size: 11px;
+}
+
+.status-summary-row span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-summary-row strong {
+    color: #26334c;
+    font-size: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.completed-dot {
+    background: #18a878;
+}
+
+.draft-dot {
+    background: #e7a13a;
+}
+
+.status-bar {
+    width: 100%;
+    height: 7px;
+    margin-bottom: 21px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf0f6;
+}
+
+.status-bar div {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .3s ease;
+}
+
+#analyticsCompletedBar {
+    background: #18a878;
+}
+
+#analyticsDraftBar {
+    background: #e7a13a;
+}
+
+
+/* =====================================
+   RECENT ACTIVITY
+===================================== */
+
+.analytics-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.analytics-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.activity-item-icon {
+    display: grid;
+    flex: 0 0 auto;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border-radius: 10px;
+    background: #f1f4ff;
+    font-size: 15px;
+}
+
+.activity-item-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.activity-item-details strong {
+    overflow: hidden;
+    color: #29354c;
+    font-size: 10px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.activity-item-details span {
+    color: #8993a6;
+    font-size: 9px;
+}
+
+.activity-status {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 750;
+}
+
+.activity-completed {
+    color: #14835e;
+    background: #e8f8f1;
+}
+
+.activity-draft {
+    color: #a66b13;
+    background: #fff5e5;
+}
+
+.analytics-empty {
+    padding: 15px 0;
+    color: #8993a6;
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* =====================================
+   STORAGE OVERVIEW
+===================================== */
+
+.analytics-storage-box {
+    margin-bottom: 17px;
+}
+
+.storage-overview {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.storage-icon {
+    display: grid;
+    flex: 0 0 auto;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    border-radius: 12px;
+    background: #edf2ff;
+    color: #3157d5;
+    font-size: 21px;
+}
+
+.storage-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 110px;
+}
+
+.storage-details strong {
+    color: #1b263d;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.storage-details span {
+    color: #8993a6;
+    font-size: 10px;
+}
+
+.storage-note {
+    margin-top: 17px;
+    color: #8993a6;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   RESPONSIVE ANALYTICS
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .analytics-heading {
+        align-items: flex-start;
+    }
+
+    .analytics-heading h2 {
+        font-size: 17px;
+    }
+
+    .analytics-refresh {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .analytics-card {
+        padding: 17px;
+    }
+
+    .analytics-lower-grid {
+        gap: 12px;
+    }
+
+    .analytics-box {
+        padding: 17px;
+    }
+
+    .monthly-chart {
+        gap: 7px;
+    }
+
+    .chart-column {
+        height: 165px;
+    }
+
+    .chart-bar-area {
+        height: 110px;
+    }
+
+    .chart-month {
+        font-size: 9px;
+    }
+
+    .activity-status {
+        font-size: 7px;
+        padding: 4px 6px;
+    }
+
+    .storage-overview {
+        gap: 12px;
+    }
+
+    .storage-details strong {
+        font-size: 15px;
+    }
+
+}

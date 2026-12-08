@@ -1,0 +1,53 @@
+
+/* =====================================
+   RESUMEX - VALIDATION STYLES
+===================================== */
+
+/* Error message */
+
+.validation-error {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+
+/* Invalid input */
+
+.validation-invalid {
+    border-color: #dc2626 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10) !important;
+}
+
+
+/* Input focus */
+
+.validation-invalid:focus {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+
+/* Error message spacing for file inputs */
+
+input[type="file"].validation-invalid {
+    padding: 8px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+}
+
+
+/* Keep error messages readable on smaller screens */
+
+@media (max-width: 600px) {
+
+    .validation-error {
+        font-size: 11px;
+    }
+
+}

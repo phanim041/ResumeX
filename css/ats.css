@@ -1,0 +1,485 @@
+/* =========================================
+   RESUMEX - ATS ANALYZER STYLES
+   Phase 10.1
+========================================= */
+
+
+/* =========================================
+   SECTION TIPS AND FIELD HINTS
+========================================= */
+
+.section-tip {
+    margin-top: 10px;
+    padding: 9px 12px;
+    text-align: left;
+    background: #f1f5f9;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   TEMPLATE BADGE
+========================================= */
+
+.template-badge {
+    padding: 2px 8px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESUME SCORE BUTTON
+========================================= */
+
+.ats-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ats-badge:hover {
+    border-color: #2563eb;
+}
+
+.ats-badge[data-level="low"] strong {
+    color: #dc2626;
+}
+
+.ats-badge[data-level="mid"] strong {
+    color: #d97706;
+}
+
+.ats-badge[data-level="high"] strong {
+    color: #16a34a;
+}
+
+
+/* =========================================
+   ATS CHECKER PANEL
+========================================= */
+
+.ats-panel {
+    margin-bottom: 18px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+}
+
+.ats-panel[hidden] {
+    display: none;
+}
+
+.ats-level {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.ats-meter {
+    height: 8px;
+    background: #e5eaf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ats-meter-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: #dc2626;
+    transition: width 0.3s ease;
+}
+
+.ats-panel[data-level="mid"] .ats-meter-fill {
+    background: #d97706;
+}
+
+.ats-panel[data-level="high"] .ats-meter-fill {
+    background: #16a34a;
+}
+
+.ats-panel h3 {
+    margin: 22px 0 10px;
+    font-size: 14px;
+    color: #172033;
+}
+
+.ats-panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ats-panel li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+
+.ats-panel li strong {
+    color: #172033;
+}
+
+.ats-panel li span {
+    flex-basis: 100%;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.ats-panel li em {
+    margin-left: auto;
+    color: #2563eb;
+    font-style: normal;
+    font-weight: 700;
+}
+
+#atsIssues li::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#atsPassed li::before {
+    content: "\2713";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ats-score-description {
+    margin: 10px 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ats-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-radius: 6px;
+    color: #1e40af;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ats-disclaimer {
+    margin-top: 12px;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   SECTION COMPLETENESS
+========================================= */
+
+.ats-section-analysis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ats-section-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.ats-section-item span {
+    color: #334155;
+    font-weight: 600;
+}
+
+.ats-section-item strong {
+    font-size: 11px;
+}
+
+.ats-section-complete {
+    color: #15803d;
+}
+
+.ats-section-incomplete {
+    color: #d97706;
+}
+
+
+/* =========================================
+   JOB DESCRIPTION INPUT
+========================================= */
+
+.ats-help-text {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ats-job-description {
+    display: block;
+    width: 100%;
+    min-height: 125px;
+    padding: 12px;
+    resize: vertical;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    color: #334155;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: border-color 0.2s ease;
+}
+
+.ats-job-description:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.ats-job-description::placeholder {
+    color: #94a3b8;
+}
+
+.ats-analyze-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ats-analyze-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* =========================================
+   KEYWORD ANALYSIS RESULTS
+========================================= */
+
+.ats-keyword-results {
+    margin-top: 15px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.ats-keyword-results > p {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ats-keyword-results h4 {
+    margin: 12px 0 7px;
+    color: #172033;
+    font-size: 13px;
+}
+
+.ats-keyword-results h4:first-child {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.ats-keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ats-keyword {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ats-keyword.matched {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.ats-keyword.missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.ats-keyword-suggestion {
+    margin-top: 14px !important;
+    padding: 10px;
+    background: #eff6ff;
+    border-radius: 6px;
+    color: #1e40af !important;
+}
+
+
+/* =========================================
+   FORMATTING CHECKS
+========================================= */
+
+#atsFormattingChecks li {
+    padding: 9px 10px;
+    border-bottom: none;
+    border-radius: 6px;
+    margin-bottom: 7px;
+}
+
+#atsFormattingChecks li strong {
+    font-size: 12px;
+}
+
+#atsFormattingChecks li span {
+    font-size: 11px;
+}
+
+#atsFormattingChecks .ats-format-pass {
+    background: #f0fdf4;
+}
+
+#atsFormattingChecks .ats-format-warning {
+    background: #fffbeb;
+}
+
+
+/* =========================================
+   PDF DOWNLOAD TIPS DIALOG
+========================================= */
+
+.print-dialog {
+    width: min(440px, 92vw);
+    padding: 26px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    color: #172033;
+}
+
+.print-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.print-dialog h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.print-dialog p,
+.print-dialog li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.print-dialog ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.print-dialog-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-radius: 6px;
+    color: #1e40af;
+}
+
+.print-dialog-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.print-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .ats-panel {
+        padding: 13px;
+    }
+
+    .ats-section-analysis {
+        grid-template-columns: 1fr;
+    }
+
+    .ats-analyze-button {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,219 @@
+/* =========================================
+   RESUMEX - BACKUP & RESTORE CENTER
+========================================= */
+
+.backup-manager-page {
+    width: 100%;
+    padding: 10px 0 35px;
+}
+
+.backup-manager-heading {
+    margin-bottom: 25px;
+}
+
+.backup-manager-heading h1 {
+    color: #182238;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.backup-manager-heading p {
+    color: #748098;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.backup-manager-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.backup-manager-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(20, 35, 70, 0.04);
+}
+
+.backup-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf2ff;
+    color: #3157d5;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.backup-manager-card h2 {
+    color: #182238;
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.backup-manager-card p {
+    color: #748098;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.backup-manager-button {
+    min-height: 43px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #3157d5;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.backup-manager-button:hover {
+    background: #2446bd;
+    transform: translateY(-1px);
+}
+
+.backup-manager-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.backup-manager-button.secondary {
+    background: #edf2ff;
+    color: #3157d5;
+}
+
+.backup-manager-button.secondary:hover {
+    background: #dfe7ff;
+}
+
+.backup-file-input {
+    display: none;
+}
+
+.backup-manager-info {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.backup-manager-info h2 {
+    color: #182238;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.backup-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.backup-info-item {
+    padding: 17px;
+    border-radius: 10px;
+    background: #f7f9fd;
+}
+
+.backup-info-item span {
+    display: block;
+    color: #748098;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.backup-info-item strong {
+    display: block;
+    color: #182238;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.backup-manager-notice {
+    padding: 17px 19px;
+    border: 1px solid #dce5ff;
+    border-radius: 10px;
+    background: #f5f7ff;
+    color: #42547d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.backup-manager-notice strong {
+    color: #2446bd;
+}
+
+.backup-manager-message {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.backup-manager-message.show {
+    display: block;
+}
+
+.backup-manager-message.success {
+    color: #17643b;
+    background: #eaf8f0;
+    border: 1px solid #ccebd8;
+}
+
+.backup-manager-message.error {
+    color: #a52b2b;
+    background: #fff0f0;
+    border: 1px solid #f2d0d0;
+}
+
+.backup-manager-message.warning {
+    color: #805b12;
+    background: #fff8e8;
+    border: 1px solid #f0e0b8;
+}
+
+.backup-restore-details {
+    margin-top: 15px;
+    color: #748098;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .backup-manager-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .backup-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .backup-manager-card,
+    .backup-manager-info {
+        padding: 19px;
+    }
+
+    .backup-manager-heading h1 {
+        font-size: 23px;
+    }
+
+    .backup-manager-button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ResumeX</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/template-gallery.css">
+    <link rel="stylesheet" href="css/dashboard-analytics.css">
+    <link rel="stylesheet" href="css/backup-manager.css">
+    <link rel="stylesheet" href="css/resume-management.css">
+    <link rel="stylesheet" href="css/profile-settings.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="logo">
+                Resume<span>X</span>
+            </a>
+
+            <div class="sidebar-heading">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#resumes" class="nav-item" data-page="resumes">
+                    <span>▤</span>
+                    My Resumes
+                </a>
+
+                <a href="#create" class="nav-item" data-page="create">
+                    <span>＋</span>
+                    Create Resume
+                </a>
+
+                <a href="#templates" class="nav-item" data-page="templates">
+                    <span>▧</span>
+                    Templates
+                </a>
+
+                <div class="sidebar-heading account-heading">ACCOUNT</div>
+
+                <a href="#profile" class="nav-item" data-page="profile">
+                    <span>♙</span>
+                    My Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <h4>Need Help?</h4>
+                    <p>Manage your resumes easily with ResumeX.</p>
+                </div>
+
+                <button class="logout-button" id="logoutButton">
+                    <span>↪</span>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+
+                <button class="menu-button" id="menuButton"
+                    aria-label="Open sidebar"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Dashboard / <span id="currentPage">Overview</span>
+                </div>
+
+                <div class="header-profile">
+
+                    <div class="profile-avatar" id="headerAvatar">U</div>
+
+                    <div class="header-user">
+                        <h4 id="headerName">User</h4>
+                        <p>Free Account</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Page -->
+            <section class="page-content" id="dashboardPage">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <span class="welcome-label">YOUR WORKSPACE</span>
+
+                        <h1>
+                            Welcome back, <span id="welcomeName">User</span>!
+                        </h1>
+
+                        <p>
+                            Manage your resumes and take the next step
+                            towards your dream career.
+                        </p>
+                    </div>
+
+                    <button class="primary-button create-button"
+                        id="createResumeButton">
+                        + Create New Resume
+                    </button>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue-icon">▤</div>
+                        <div>
+                            <p>Total Resumes</p>
+                            <h2 id="totalResumes">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green-icon">✓</div>
+                        <div>
+                            <p>Completed</p>
+                            <h2 id="completedResumes">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange-icon">◷</div>
+                        <div>
+                            <p>Drafts</p>
+                            <h2 id="draftResumes">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple-icon">◈</div>
+                        <div>
+                            <p>Last Updated</p>
+                            <h2 class="last-updated" id="lastUpdated">--</h2>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Quick Action -->
+                <section class="quick-action">
+
+                    <div class="quick-action-text">
+
+                        <span>READY FOR YOUR NEXT OPPORTUNITY?</span>
+
+                        <h2>Build a Resume That Gets Noticed</h2>
+
+                        <p>
+                            Create a professional resume and showcase
+                            your skills with ResumeX.
+                        </p>
+
+                        <button class="primary-button" id="quickCreateButton">
+                            Start Building →
+                        </button>
+
+                    </div>
+
+                    <div class="quick-action-icon">📄</div>
+
+                </section>
+
+                <!-- Recent Resumes -->
+                <section class="resume-section">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>My Resumes</h2>
+                            <p>Manage all your created resumes here.</p>
+                        </div>
+
+                        <button class="text-button" id="viewAllButton">
+                            View All →
+                        </button>
+
+                    </div>
+
+                    <div class="resume-toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="searchResume"
+                                placeholder="Search resumes..."
+                                aria-label="Search resumes"
+                            >
+                        </div>
+
+                        <select id="statusFilter" aria-label="Filter resumes">
+                            <option value="all">All Resumes</option>
+                            <option value="completed">Completed</option>
+                            <option value="draft">Drafts</option>
+                        </select>
+
+                    </div>
+
+                    <div class="resume-grid" id="resumeGrid">
+                        <!-- Resume cards generated using JavaScript -->
+                    </div>
+
+                    <div class="empty-state" id="emptyState">
+
+                        <div class="empty-icon">📄</div>
+
+                        <h3>No Resumes Found</h3>
+
+                        <p>Create your first resume to get started.</p>
+
+                        <button class="primary-button" id="emptyCreateButton">
+                            Create My First Resume
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Professional Template Gallery -->
+            <section class="page-content secondary-page" id="templatesPage" hidden>
+
+                <div class="gallery-hero">
+                    <div>
+                        <span class="gallery-eyebrow">RESUMEX DESIGN LIBRARY</span>
+                        <h1>Choose your resume template</h1>
+                        <p>Explore all 10 designs. Preview a layout, then start a resume with your selected template.</p>
+                    </div>
+                    <div class="gallery-hero-mark" aria-hidden="true">✦</div>
+                </div>
+
+                <div class="gallery-toolbar">
+                    <label class="gallery-search">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="templateSearch"
+                            placeholder="Search templates..." aria-label="Search templates">
+                    </label>
+
+                    <label class="gallery-filter-label" for="templateCategory">
+                        Category
+                    </label>
+                    <select id="templateCategory" class="gallery-filter">
+                        <option value="all">All templates</option>
+                        <option value="professional">Professional</option>
+                        <option value="fresher">Fresher</option>
+                        <option value="developer">Developer</option>
+                        <option value="creative">Creative</option>
+                    </select>
+
+                    <span class="gallery-count" id="templateCount">10 templates</span>
+                </div>
+
+                <div class="template-gallery-grid" id="templateGalleryGrid">
+
+                    <article class="gallery-card" data-template="orange" data-category="professional"
+                        data-search="orange profile professional right column photo">
+                        <div class="gallery-preview gallery-preview-orange">
+                            <div class="mini-resume">
+                                <div class="mini-main">
+                                    <div class="mini-name"></div><div class="mini-subtitle"></div>
+                                    <div class="mini-rule"></div>
+                                    <div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div>
+                                    <div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line"></div>
+                                    <div class="mini-line short"></div>
+                                </div>
+                                <div class="mini-side"><div class="mini-photo"></div><div class="mini-side-line"></div><div class="mini-side-line"></div><div class="mini-side-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">01</span><span class="gallery-category">Professional</span></div>
+                            <h3>Orange Profile</h3><p>Right column with photo</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="orange">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="orange">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="navy" data-category="professional"
+                        data-search="navy sidebar professional dark left column">
+                        <div class="gallery-preview gallery-preview-navy">
+                            <div class="mini-resume">
+                                <div class="mini-side"><div class="mini-photo"></div><div class="mini-side-line"></div><div class="mini-side-line"></div><div class="mini-side-line"></div></div>
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">02</span><span class="gallery-category">Professional</span></div>
+                            <h3>Navy Sidebar</h3><p>Dark left column</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="navy">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="navy">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="teal" data-category="fresher"
+                        data-search="teal fresher column orange name box">
+                        <div class="gallery-preview gallery-preview-teal">
+                            <div class="mini-resume">
+                                <div class="mini-side"><div class="mini-photo"></div><div class="mini-side-line"></div><div class="mini-side-line"></div></div>
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">03</span><span class="gallery-category">Fresher</span></div>
+                            <h3>Teal Fresher</h3><p>Teal column, orange name box</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="teal">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="teal">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="blue" data-category="developer"
+                        data-search="blue programmer developer light blue column">
+                        <div class="gallery-preview gallery-preview-blue">
+                            <div class="mini-resume">
+                                <div class="mini-side"><div class="mini-side-line"></div><div class="mini-side-line"></div><div class="mini-side-line"></div></div>
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-section-title"></div><div class="mini-line short"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">04</span><span class="gallery-category">Developer</span></div>
+                            <h3>Blue Programmer</h3><p>Light blue column</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="blue">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="blue">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="charcoal" data-category="developer"
+                        data-search="charcoal timeline developer dark column">
+                        <div class="gallery-preview gallery-preview-charcoal">
+                            <div class="mini-resume mini-resume-single">
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-timeline"><i></i><i></i><i></i></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">05</span><span class="gallery-category">Developer</span></div>
+                            <h3>Charcoal Timeline</h3><p>Dark column, timeline</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="charcoal">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="charcoal">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="classic" data-category="professional"
+                        data-search="classic lines professional simple black white">
+                        <div class="gallery-preview gallery-preview-classic">
+                            <div class="mini-resume mini-resume-single">
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-section-title"></div><div class="mini-line short"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">06</span><span class="gallery-category">Professional</span></div>
+                            <h3>Classic Lines</h3><p>Simple black and white</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="classic">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="classic">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="purple" data-category="creative"
+                        data-search="purple designer creative script name rounded panel">
+                        <div class="gallery-preview gallery-preview-purple">
+                            <div class="mini-resume mini-resume-single">
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">07</span><span class="gallery-category">Creative</span></div>
+                            <h3>Purple Designer</h3><p>Script name, rounded panel</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="purple">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="purple">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="paper" data-category="fresher"
+                        data-search="fresher navy corners round photo">
+                        <div class="gallery-preview gallery-preview-paper">
+                            <div class="mini-resume">
+                                <div class="mini-side"><div class="mini-photo"></div><div class="mini-side-line"></div><div class="mini-side-line"></div></div>
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">08</span><span class="gallery-category">Fresher</span></div>
+                            <h3>Fresher Navy</h3><p>Navy corners, round photo</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="paper">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="paper">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="minimal" data-category="professional"
+                        data-search="minimal orange professional clean one column">
+                        <div class="gallery-preview gallery-preview-minimal">
+                            <div class="mini-resume mini-resume-single">
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">09</span><span class="gallery-category">Professional</span></div>
+                            <h3>Minimal Orange</h3><p>Clean one column</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="minimal">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="minimal">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-card" data-template="diagonal" data-category="creative"
+                        data-search="dark diagonal creative dark column bold name">
+                        <div class="gallery-preview gallery-preview-diagonal">
+                            <div class="mini-resume">
+                                <div class="mini-side"><div class="mini-side-line"></div><div class="mini-side-line"></div><div class="mini-side-line"></div></div>
+                                <div class="mini-main"><div class="mini-name"></div><div class="mini-subtitle"></div><div class="mini-rule"></div><div class="mini-section-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-section-title"></div><div class="mini-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-top"><span class="gallery-number">10</span><span class="gallery-category">Creative</span></div>
+                            <h3>Dark Diagonal</h3><p>Dark column, bold name</p>
+                            <div class="gallery-card-actions">
+                                <button type="button" class="gallery-preview-button" data-preview="diagonal">Preview</button>
+                                <button type="button" class="gallery-use-button" data-use-template="diagonal">Use template →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="gallery-no-results" id="templateNoResults" hidden>
+                    <span>⌕</span>
+                    <h3>No templates found</h3>
+                    <p>Try another search term or category.</p>
+                </div>
+
+            </section>
+
+            <div class="gallery-modal" id="templatePreviewModal" hidden
+                role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+                <div class="gallery-modal-backdrop" data-close-gallery-modal></div>
+                <div class="gallery-modal-card">
+                    <button type="button" class="gallery-modal-close"
+                        id="closeGalleryPreview" aria-label="Close preview">×</button>
+                    <span class="gallery-eyebrow">TEMPLATE PREVIEW</span>
+                    <h2 id="galleryModalTitle">Resume Template</h2>
+                    <p class="gallery-modal-description" id="galleryModalDescription"></p>
+                    <div class="gallery-modal-preview" id="galleryModalPreview"></div>
+                    <div class="gallery-modal-actions">
+                        <button type="button" class="secondary-button" id="closeGalleryPreviewBottom">Close</button>
+                        <button type="button" class="primary-button" id="usePreviewTemplate">Use this template</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Profile Page -->
+            <section class="page-content secondary-page" id="profilePage" hidden>
+
+                <div class="page-heading">
+                    <h1>My Profile</h1>
+                    <p>View your ResumeX account information.</p>
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="large-avatar" id="profileAvatar">U</div>
+
+                    <h2 id="profileName">User</h2>
+                    <p id="profileEmail">user@example.com</p>
+
+                    <span class="account-badge">ResumeX Member</span>
+
+                    <div class="profile-details">
+
+                        <div>
+                            <span>Full Name</span>
+                            <strong id="profileFullName">User</strong>
+                        </div>
+
+                        <div>
+                            <span>Email Address</span>
+                            <strong id="profileEmailDetails">user@example.com</strong>
+                        </div>
+
+                        <div>
+                            <span>Account Type</span>
+                            <strong>Free Account</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Create/Edit Resume Modal -->
+    <div class="modal-overlay" id="resumeModal" hidden>
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Resume</h2>
+
+                <button class="close-modal" id="closeModal"
+                    aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <form id="resumeForm">
+
+                <div class="form-group">
+
+                    <label for="resumeTitle">Resume Title</label>
+
+                    <input
+                        type="text"
+                        id="resumeTitle"
+                        placeholder="Example: Frontend Developer"
+                        maxlength="60"
+                        required
+                    >
+
+                    <small class="form-error" id="titleError"></small>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-button" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button" id="saveResumeButton">
+                        Save Resume
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal" hidden>
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h2>Delete Resume?</h2>
+
+                <button class="close-modal" id="closeDeleteModal"
+                    aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <p class="delete-description">
+                Are you sure you want to delete this resume?
+                This action cannot be undone.
+            </p>
+
+            <div class="modal-actions">
+
+                <button class="cancel-button" id="cancelDelete">
+                    Cancel
+                </button>
+
+                <button class="delete-confirm-button" id="confirmDelete">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toast Message -->
+    <div class="toast-message" id="toastMessage"
+        role="status" aria-live="polite"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/template-gallery.js"></script>
+    <script src="js/dashboard-analytics.js"></script>
+    <script src="js/backup-manager.js"></script>
+    <script src="js/resume-management.js"></script>
+    <script src="js/profile-settings.js"></script>
+
+</body>
+</html>

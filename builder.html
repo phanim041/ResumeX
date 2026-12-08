@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Create, edit and download your professional resume with ResumeX.">
+
+    <title>Resume Builder | ResumeX</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="data:,">
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/builder.css">
+    <link rel="stylesheet" href="css/templates.css">
+    <link rel="stylesheet" href="css/ats.css">
+    <link rel="stylesheet" href="css/validation.css">
+    <link rel="stylesheet" href="css/version-history.css">
+    <link rel="stylesheet" href="css/pdf-import.css">
+    <link rel="stylesheet" href="css/professional-review.css">
+    <link rel="stylesheet" href="css/export-center.css">
+    <link rel="stylesheet" href="css/pagination.css">
+    <link rel="stylesheet" href="css/ats-export.css">
+    <link rel="stylesheet" href="css/builder-responsive.css">
+
+</head>
+
+<body>
+
+    <!-- BUILDER HEADER -->
+
+    <header class="builder-header">
+
+        <a href="dashboard.html" class="logo">
+            Resume<span>X</span>
+        </a>
+
+        <nav class="builder-header-actions" aria-label="Builder actions">
+
+            <span id="saveStatus" role="status" aria-live="polite">
+                All changes saved
+            </span>
+
+            <button
+                type="button"
+                id="previewButton"
+                class="secondary-button"
+            >
+                Preview
+            </button>
+
+            <button
+                type="button"
+                id="downloadButton"
+                class="primary-button"
+            >
+                Download PDF
+            </button>
+
+            <a href="dashboard.html" class="back-link">
+                Dashboard
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN BUILDER -->
+
+    <main class="builder-container">
+
+        <div class="builder-heading">
+
+            <div>
+                <p class="eyebrow">RESUMEX WORKSPACE</p>
+
+                <h1>Resume Builder</h1>
+
+                <p>Build a professional resume step by step.</p>
+            </div>
+
+            <input
+                type="text"
+                id="resumeTitle"
+                class="resume-title-input"
+                placeholder="Resume title"
+                maxlength="60"
+                aria-label="Resume title"
+            >
+
+        </div>
+
+
+        <div class="builder-layout">
+
+
+            <!-- LEFT SIDE: RESUME FORM -->
+
+            <section class="editor-panel">
+
+
+                <!-- RESUME TEMPLATE SELECTION -->
+
+                <article class="form-card template-selection-card">
+
+                    <div class="section-heading">
+
+                        <h2>Choose Resume Template</h2>
+
+                        <p>Select a design for your resume.</p>
+
+                    </div>
+
+
+                    <div class="template-grid">
+
+                        <!-- TEMPLATE 01 -->
+
+                        <button
+                            type="button"
+                            class="template-card active"
+                            data-template="orange"
+                            aria-pressed="true"
+                        >
+                            <span class="template-number">01</span>
+                            <span class="template-name">Orange Profile</span>
+                            <span class="template-description">Right column with photo</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 02 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="navy"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">02</span>
+                            <span class="template-name">Navy Sidebar</span>
+                            <span class="template-description">Dark left column</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 03 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="teal"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">03</span>
+                            <span class="template-name">Teal Fresher</span>
+                            <span class="template-description">Teal column, orange name box</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 04 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="blue"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">04</span>
+                            <span class="template-name">Blue Programmer</span>
+                            <span class="template-description">Light blue column</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 05 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="charcoal"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">05</span>
+                            <span class="template-name">Charcoal Timeline</span>
+                            <span class="template-description">Dark column, timeline</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 06 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="classic"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">06</span>
+                            <span class="template-name">Classic Lines</span>
+                            <span class="template-description">Simple black and white</span>
+                            <span class="template-badge">ATS friendly</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 07 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="purple"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">07</span>
+                            <span class="template-name">Purple Designer</span>
+                            <span class="template-description">Script name, rounded panel</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 08 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="paper"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">08</span>
+                            <span class="template-name">Fresher Navy</span>
+                            <span class="template-description">Navy corners, round photo</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 09 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="minimal"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">09</span>
+                            <span class="template-name">Minimal Orange</span>
+                            <span class="template-description">Clean one column</span>
+                            <span class="template-badge">ATS friendly</span>
+                        </button>
+
+
+                        <!-- TEMPLATE 10 -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="diagonal"
+                            aria-pressed="false"
+                        >
+                            <span class="template-number">10</span>
+                            <span class="template-name">Dark Diagonal</span>
+                            <span class="template-description">Dark column, bold name</span>
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        class="template-status"
+                        id="templateStatus"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Orange Profile selected
+                    </p>
+
+                </article>
+
+
+                <!-- RESUME FORM -->
+
+                <form id="resumeForm">
+
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading">
+
+                            <h2>Personal Information</h2>
+
+                            <p>Enter your basic contact details.</p>
+
+                            <p class="section-tip">
+                                Tip: Use a professional email address and add your LinkedIn or GitHub link. Recruiters check them.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="fullName">
+                                    Full Name *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    placeholder="John Doe"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="jobTitle">
+                                    Professional Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="jobTitle"
+                                    placeholder="Frontend Developer"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Email *
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    placeholder="john@example.com"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    placeholder="+91 9876543210"
+                                    autocomplete="tel"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="location">
+                                    Location
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="location"
+                                    placeholder="Hyderabad, India"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="linkedin">
+                                    LinkedIn URL
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="linkedin"
+                                    placeholder="https://linkedin.com/in/username"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="portfolio">
+                                    Portfolio / GitHub URL
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="portfolio"
+                                    placeholder="https://github.com/username"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="photoInput">
+                                    Profile Photo (optional)
+                                </label>
+
+                                <div class="photo-upload-row">
+
+                                    <input
+                                        type="file"
+                                        id="photoInput"
+                                        accept="image/*"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        id="removePhoto"
+                                        class="secondary-button"
+                                    >
+                                        Remove Photo
+                                    </button>
+
+                                </div>
+
+                                <small>
+                                    Used by templates that have a photo.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROFESSIONAL SUMMARY -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading">
+
+                            <h2>Professional Summary</h2>
+
+                            <p>Write a short introduction about yourself.</p>
+
+                            <p class="section-tip">
+                                Tip: Write 2 to 3 sentences: who you are, your strongest skills and the role you want.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="summary">
+                                Summary
+                            </label>
+
+                            <textarea
+                                id="summary"
+                                rows="5"
+                                placeholder="Write your professional summary..."
+                            ></textarea>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- EDUCATION -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading section-heading-row">
+
+                            <div>
+
+                                <h2>Education</h2>
+
+                                <p>Add your educational qualifications.</p>
+
+                                <p class="section-tip">
+                                    Tip: List your latest qualification first. Add your CGPA or percentage if it is good.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addEducation"
+                            >
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="educationList"></div>
+
+                    </article>
+
+
+                    <!-- WORK EXPERIENCE -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading section-heading-row">
+
+                            <div>
+
+                                <h2>Work Experience</h2>
+
+                                <p>Add your internships and work experience.</p>
+
+                                <p class="section-tip">
+                                    Tip: Write one bullet per line. Start with an action verb and add numbers, like Reduced load time by 40%.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addExperience"
+                            >
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="experienceList"></div>
+
+                    </article>
+
+
+                    <!-- SKILLS -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading">
+
+                            <h2>Skills</h2>
+
+                            <p>Add technical and professional skills.</p>
+
+                            <p class="section-tip">
+                                Tip: List 8 to 12 skills that match the job description. Separate each one with a comma.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="skills">
+                                Your Skills
+                            </label>
+
+                            <textarea
+                                id="skills"
+                                rows="3"
+                                placeholder="HTML, CSS, JavaScript, React..."
+                            ></textarea>
+
+                            <small>
+                                Separate each skill using a comma.
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECTS -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading section-heading-row">
+
+                            <div>
+
+                                <h2>Projects</h2>
+
+                                <p>Showcase your important projects.</p>
+
+                                <p class="section-tip">
+                                    Tip: Freshers: projects count as experience. Mention the technologies and what you achieved.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addProject"
+                            >
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="projectList"></div>
+
+                    </article>
+
+
+                    <!-- CERTIFICATIONS -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading section-heading-row">
+
+                            <div>
+
+                                <h2>Certifications</h2>
+
+                                <p>Add your certificates and achievements.</p>
+
+                                <p class="section-tip">
+                                    Tip: Add only the certificates that are relevant to the job you want.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addCertification"
+                            >
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="certificationList"></div>
+
+                    </article>
+
+
+                    <!-- LANGUAGES -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading section-heading-row">
+
+                            <div>
+
+                                <h2>Languages</h2>
+
+                                <p>Add the languages you can speak or write.</p>
+
+                                <p class="section-tip">
+                                    Tip: Be honest about your level. Interviewers may test it.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addLanguage"
+                            >
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="languageList"></div>
+
+                    </article>
+
+
+                    <!-- ACHIEVEMENTS -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading">
+
+                            <h2>Achievements</h2>
+
+                            <p>Add awards, ranks and other wins.</p>
+
+                            <p class="section-tip">
+                                Tip: Write one achievement per line, like Winner, National Hackathon 2025.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="achievements">
+                                Your Achievements
+                            </label>
+
+                            <textarea
+                                id="achievements"
+                                rows="3"
+                                placeholder="Winner, College Hackathon 2025&#10;Top 5% in a coding contest"
+                            ></textarea>
+
+                            <small>
+                                Press Enter for each new achievement.
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- HOBBIES -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading">
+
+                            <h2>Hobbies</h2>
+
+                            <p>Add a few interests outside of work.</p>
+
+                            <p class="section-tip">
+                                Tip: Keep it short. Pick 3 or 4 hobbies that show teamwork or discipline.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="hobbies">
+                                Your Hobbies
+                            </label>
+
+                            <textarea
+                                id="hobbies"
+                                rows="2"
+                                placeholder="Reading, Chess, Photography..."
+                            ></textarea>
+
+                            <small>
+                                Separate each hobby using a comma.
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- REFERENCES -->
+
+                    <article class="form-card">
+
+                        <div class="section-heading section-heading-row">
+
+                            <div>
+
+                                <h2>References</h2>
+
+                                <p>Add people who can recommend you.</p>
+
+                                <p class="section-tip">
+                                    Tip: Ask for permission first. Use a mentor, manager or professor.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addReference"
+                            >
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="referenceList"></div>
+
+                    </article>
+
+
+                    <!-- SAVE BUTTON -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="saveButton"
+                            class="primary-button"
+                        >
+                            Save Resume
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+            </section>
+
+
+            <!-- RIGHT SIDE: LIVE PREVIEW -->
+
+            <aside class="preview-panel" id="previewPanel">
+
+                <div class="preview-heading">
+
+                    <h2>Live Preview</h2>
+
+                    <button
+                        type="button"
+                        id="atsToggle"
+                        class="ats-badge"
+                        data-level="low"
+                        aria-expanded="false"
+                        aria-controls="atsPanel"
+                    >
+                        Resume score <strong id="atsScore">0</strong>/100
+                    </button>
+
+                </div>
+
+
+                <!-- RESUME CHECKER -->
+
+                <section
+                    class="ats-panel"
+                    id="atsPanel"
+                    aria-label="Resume checker"
+                    hidden
+                >
+
+                    <p class="ats-level" id="atsLevel">
+                        Needs work
+                    </p>
+
+
+                    <div class="ats-meter">
+
+                        <div
+                            class="ats-meter-fill"
+                            id="atsMeterFill"
+                        ></div>
+
+                    </div>
+
+
+                    <p
+                        class="ats-score-description"
+                        id="atsScoreDescription"
+                    >
+                        Complete your resume to improve your ATS score.
+                    </p>
+
+
+                    <h3>Section completeness</h3>
+
+                    <div
+                        id="atsSectionAnalysis"
+                        class="ats-section-analysis"
+                    ></div>
+
+
+                    <h3>Job Description Keyword Analyzer</h3>
+
+                    <p class="ats-help-text">
+                        Paste a job description below to compare its important keywords
+                        with the content of your resume.
+                    </p>
+
+
+                    <textarea
+                        id="atsJobDescription"
+                        class="ats-job-description"
+                        rows="6"
+                        placeholder="Paste the job description here..."
+                    ></textarea>
+
+
+                    <button
+                        type="button"
+                        id="atsAnalyzeButton"
+                        class="ats-analyze-button"
+                    >
+                        Analyze Job Match
+                    </button>
+
+
+                    <div
+                        id="atsKeywordResults"
+                        class="ats-keyword-results"
+                        aria-live="polite"
+                    >
+                        <p>
+                            Paste a job description and click Analyze Job Match.
+                        </p>
+                    </div>
+
+
+                    <h3>Fix these</h3>
+
+                    <ul id="atsIssues"></ul>
+
+
+                    <h3>Looking good</h3>
+
+                    <ul id="atsPassed"></ul>
+
+
+                    <h3>Formatting and readability</h3>
+
+                    <ul id="atsFormattingChecks"></ul>
+
+
+                    <p
+                        class="ats-note"
+                        id="atsLayoutNote"
+                    ></p>
+
+
+                    <p class="ats-disclaimer">
+                        Note: This is an educational resume checker. Actual ATS systems
+                        may evaluate resumes differently.
+                    </p>
+
+                </section>
+
+
+                <!-- RESUME PAPER
+                     templates.js moves the blocks below
+                     into the top, side and main columns -->
+
+                <div
+                    id="resumePreview"
+                    class="resume-paper template-orange"
+                >
+
+
+                    <!-- TOP ROW (used by some templates) -->
+
+                    <div
+                        class="resume-top"
+                        id="resumeTop"
+                        hidden
+                    ></div>
+
+
+                    <!-- SIDE COLUMN (used by some templates) -->
+
+                    <aside
+                        class="resume-side"
+                        id="resumeSide"
+                        hidden
+                    ></aside>
+
+
+                    <!-- MAIN COLUMN -->
+
+                    <div class="resume-main" id="resumeMain">
+
+
+                        <!-- PROFILE PHOTO -->
+
+                        <div
+                            class="preview-photo"
+                            id="photoBox"
+                            hidden
+                        >
+
+                            <img
+                                id="previewPhoto"
+                                alt="Profile photo"
+                            >
+
+                        </div>
+
+
+                        <!-- CONTACT LIST (side column templates) -->
+
+                        <section
+                            class="preview-section preview-contact"
+                            id="contactBox"
+                            hidden
+                        >
+
+                            <h2>Contact</h2>
+
+                            <ul id="sideContactList"></ul>
+
+                        </section>
+
+
+                        <!-- PERSONAL DETAILS -->
+
+                        <header
+                            class="preview-personal"
+                            id="previewHeader"
+                        >
+
+                            <h1 id="previewName">
+                                Your Name
+                            </h1>
+
+                            <h3 id="previewJobTitle">
+                                Professional Title
+                            </h3>
+
+                            <p id="previewContact">
+                                Email | Phone | Location
+                            </p>
+
+                            <p id="previewLinks"></p>
+
+                        </header>
+
+
+                        <!-- SUMMARY -->
+
+                        <section
+                            class="preview-section"
+                            id="summaryPreviewSection"
+                        >
+
+                            <h2>Professional Summary</h2>
+
+                            <p id="previewSummary">
+                                Your professional summary will appear here.
+                            </p>
+
+                        </section>
+
+
+                        <!-- EDUCATION -->
+
+                        <section
+                            class="preview-section"
+                            id="educationPreviewSection"
+                        >
+
+                            <h2>Education</h2>
+
+                            <div id="previewEducation">
+
+                                <p>
+                                    Your education details will appear here.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- EXPERIENCE -->
+
+                        <section
+                            class="preview-section"
+                            id="experiencePreviewSection"
+                        >
+
+                            <h2>Work Experience</h2>
+
+                            <div id="previewExperience"></div>
+
+                        </section>
+
+
+                        <!-- SKILLS -->
+
+                        <section
+                            class="preview-section"
+                            id="skillsPreviewSection"
+                        >
+
+                            <h2>Skills</h2>
+
+                            <p id="previewSkills"></p>
+
+                        </section>
+
+
+                        <!-- PROJECTS -->
+
+                        <section
+                            class="preview-section"
+                            id="projectsPreviewSection"
+                        >
+
+                            <h2>Projects</h2>
+
+                            <div id="previewProjects"></div>
+
+                        </section>
+
+
+                        <!-- CERTIFICATIONS -->
+
+                        <section
+                            class="preview-section"
+                            id="certificationsPreviewSection"
+                        >
+
+                            <h2>Certifications</h2>
+
+                            <div id="previewCertifications"></div>
+
+                        </section>
+
+
+                        <!-- LANGUAGES -->
+
+                        <section
+                            class="preview-section"
+                            id="languagesPreviewSection"
+                        >
+
+                            <h2>Languages</h2>
+
+                            <div id="previewLanguages"></div>
+
+                        </section>
+
+
+                        <!-- ACHIEVEMENTS -->
+
+                        <section
+                            class="preview-section"
+                            id="achievementsPreviewSection"
+                        >
+
+                            <h2>Achievements</h2>
+
+                            <div id="previewAchievements"></div>
+
+                        </section>
+
+
+                        <!-- HOBBIES -->
+
+                        <section
+                            class="preview-section"
+                            id="hobbiesPreviewSection"
+                        >
+
+                            <h2>Hobbies</h2>
+
+                            <p id="previewHobbies"></p>
+
+                        </section>
+
+
+                        <!-- REFERENCES -->
+
+                        <section
+                            class="preview-section"
+                            id="referencesPreviewSection"
+                        >
+
+                            <h2>References</h2>
+
+                            <div id="previewReferences"></div>
+
+                        </section>
+
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- PDF DOWNLOAD TIPS -->
+
+    <dialog class="print-dialog" id="printDialog">
+
+        <h2>Download as PDF</h2>
+
+        <p>
+            Your browser print window will open. For the best result:
+        </p>
+
+        <ol>
+
+            <li>
+                Set <strong>Destination</strong> to
+                <strong>Save as PDF</strong>.
+            </li>
+
+            <li>
+                Turn <strong>on</strong> Background graphics,
+                so colored columns are kept.
+            </li>
+
+            <li>
+                Turn <strong>off</strong> Headers and footers.
+            </li>
+
+        </ol>
+
+
+        <p class="print-dialog-note">
+            The PDF keeps real text, so ATS systems can read it.
+        </p>
+
+
+        <label class="print-dialog-check">
+
+            <input type="checkbox" id="hidePrintTips">
+
+            Do not show this again
+
+        </label>
+
+
+        <div class="print-dialog-actions">
+
+            <button
+                type="button"
+                id="cancelPrint"
+                class="secondary-button"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                id="confirmPrint"
+                class="primary-button"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+
+    <!-- CORE STORAGE AND AUTHENTICATION -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+
+
+    <!-- RESUME BUILDER -->
+
+    <script src="js/builder.js"></script>
+
+
+    <!-- TEMPLATE ENGINE AND CUSTOMIZATION -->
+
+    <script src="js/templates.js"></script>
+    <script src="js/template-bridge.js"></script>
+
+
+    <!-- ATS CHECKER AND VALIDATION -->
+
+    <script src="js/ats.js"></script>
+    <script src="js/validation.js"></script>
+
+
+    <!-- CONTENT ASSISTANT -->
+
+    <script src="js/content-assistant.js"></script>
+
+
+    <!-- VERSION HISTORY -->
+
+    <script src="js/version-history.js"></script>
+
+
+    <!-- PDF IMPORT -->
+
+    <script src="js/pdf-import.js"></script>
+
+
+    <!-- PROFESSIONAL RESUME REVIEW -->
+
+    <script src="js/professional-review.js"></script>
+
+
+    <!-- PDF GENERATION LIBRARIES -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+
+    <!-- A4 LIVE PREVIEW PAGINATION -->
+
+    <script src="js/pagination.js"></script>
+
+
+    <!-- ATS COMPATIBLE PDF EXPORT -->
+
+    <script src="js/ats-export.js"></script>
+
+
+    <!-- EXPORT CENTER
+         Loaded after Design PDF and ATS PDF functionality -->
+
+    <script src="js/export-center.js"></script>
+
+    <script src="js/builder-responsive.js"></script>
+
+
+</body>
+
+</html>

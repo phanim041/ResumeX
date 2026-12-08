@@ -1,0 +1,49 @@
+/* RESUMEX - A4 PAGE GUIDES */
+
+#resumePreview.is-paginated {
+    overflow: visible;
+}
+
+#resumePreview.is-paginated::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+
+    /* a 12px grey gap centred on every page boundary */
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #e3e8f0 0,
+        #e3e8f0 6px,
+        transparent 6px,
+        transparent calc(var(--page-h, 1123px) - 6px),
+        #e3e8f0 calc(var(--page-h, 1123px) - 6px),
+        #e3e8f0 var(--page-h, 1123px)
+    );
+
+    /* no gap above page 1 or below the last page */
+    clip-path: inset(6px 0 6px 0);
+}
+
+#resumePreview.no-page-guides::after {
+    display: none !important;
+}
+
+#pageCountLabel {
+    margin-left: auto;
+    margin-right: 10px;
+    font-weight: 700;
+}
+
+@media print {
+
+    #resumePreview::after {
+        display: none !important;
+    }
+
+    #pageCountLabel {
+        display: none !important;
+    }
+
+}

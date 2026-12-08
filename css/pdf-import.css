@@ -1,0 +1,144 @@
+
+/* =====================================
+   RESUMEX - PDF RESUME IMPORT
+===================================== */
+
+.pdf-import-card {
+    margin: 22px 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.pdf-import-heading h2 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 19px;
+}
+
+.pdf-import-heading p {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pdf-upload-area {
+    padding: 25px;
+    text-align: center;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 11px;
+}
+
+.pdf-upload-area:hover {
+    border-color: #60a5fa;
+    background: #eff6ff;
+}
+
+.pdf-upload-area input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto 0;
+    font-size: 13px;
+}
+
+.pdf-upload-icon {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.pdf-import-status {
+    margin-top: 13px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pdf-import-status.success {
+    color: #15803d;
+}
+
+.pdf-import-status.error {
+    color: #dc2626;
+}
+
+.pdf-extracted-preview {
+    margin-top: 20px;
+}
+
+.pdf-extracted-preview h3 {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.pdf-extracted-preview textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.pdf-import-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pdf-import-button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pdf-import-button:hover {
+    background: #1d4ed8;
+}
+
+.pdf-import-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pdf-import-secondary {
+    padding: 11px 17px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pdf-import-note {
+    margin-top: 13px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .pdf-import-card {
+        padding: 16px;
+    }
+
+    .pdf-import-actions button {
+        width: 100%;
+    }
+}
