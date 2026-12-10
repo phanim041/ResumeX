@@ -1344,6 +1344,5 @@
 
     updateManagementInsights();
 
-    console.log("ResumeX Resume Management initialized.");
 
 })();

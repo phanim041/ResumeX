@@ -1,0 +1,298 @@
+
+/* =====================================================
+   RESUMEX - UNIFIED SECTION HEADER
+   PHASE 14.13
+===================================================== */
+
+/* SECTION HEADER */
+
+#resumeForm .rx-unified-section-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start !important;
+    justify-content: initial !important;
+    column-gap: 16px;
+    row-gap: 12px;
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 0;
+    text-align: left !important;
+    box-sizing: border-box;
+}
+
+/* HEADING CONTENT */
+
+#resumeForm .rx-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+    min-width: 0;
+    width: 100%;
+    text-align: left !important;
+}
+
+/* SECTION TITLE */
+
+#resumeForm .rx-header-content h2 {
+    display: block;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.4;
+    color: #182238;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+
+/* SECTION DESCRIPTION */
+
+#resumeForm .rx-header-content p {
+    display: block;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #748098;
+    text-align: left !important;
+}
+
+/* HEADER ACTIONS */
+
+#resumeForm .rx-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    flex-shrink: 0;
+}
+
+#resumeForm .rx-header-actions:empty {
+    display: none;
+}
+
+/* COMMON BUTTON DESIGN */
+
+#resumeForm .rx-header-actions .add-button,
+#resumeForm .rx-header-actions .rx-section-edit-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: auto !important;
+    min-width: 0;
+    height: 38px;
+    min-height: 38px;
+    padding: 8px 14px !important;
+    margin: 0 !important;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* ADD BUTTON */
+
+#resumeForm .rx-header-actions .add-button {
+    background: #eef2ff;
+    border: 1px solid #dbe3fa;
+    color: #3157d5;
+}
+
+#resumeForm .rx-header-actions .add-button:hover {
+    background: #e0e7ff;
+    border-color: #b8c7f5;
+}
+
+/* EDIT SECTION BUTTON */
+
+#resumeForm .rx-header-actions .rx-section-edit-button {
+    background: #ffffff;
+    border: 1px solid #3157d5;
+    color: #3157d5;
+}
+
+#resumeForm .rx-header-actions .rx-section-edit-button:hover {
+    background: #eef2ff;
+}
+
+/* ACTIVE EDITOR BUTTON */
+
+#resumeForm .rx-header-actions
+.rx-section-edit-button[aria-expanded="true"] {
+    background: #3157d5;
+    border-color: #3157d5;
+    color: #ffffff;
+}
+
+#resumeForm .rx-header-actions
+.rx-section-edit-button[aria-expanded="true"]:hover {
+    background: #2446bd;
+    border-color: #2446bd;
+}
+
+/* KEYBOARD FOCUS */
+
+#resumeForm .rx-header-actions button:focus-visible {
+    outline: 2px solid #3157d5;
+    outline-offset: 3px;
+}
+
+/* FULL-WIDTH TIP BOX */
+
+#resumeForm .rx-unified-section-header > .section-tip {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 11px 14px !important;
+    border: none;
+    border-left: 3px solid #93a8f4;
+    border-radius: 0 7px 7px 0;
+    background: #f2f5fd;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: left !important;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+/* TIP LABEL */
+
+#resumeForm .rx-unified-section-header
+.section-tip strong {
+    font-weight: 700;
+    color: #3157d5;
+}
+
+/* CUSTOM SECTION HEADER */
+
+#resumeForm .custom-resume-section
+.rx-unified-section-header {
+    margin-bottom: 20px;
+}
+
+#resumeForm .custom-resume-section
+.rx-header-content {
+    flex: initial;
+}
+
+/* CUSTOM SECTION DESCRIPTION */
+
+#resumeForm .rx-custom-section-description {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #748098;
+}
+
+/* CUSTOM SECTION TIP */
+
+#resumeForm .rx-custom-section-tip {
+    width: 100%;
+}
+
+/* HEADERS WITHOUT ACTION BUTTONS */
+
+#resumeForm .rx-unified-section-header.rx-header-no-actions {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    #resumeForm .rx-unified-section-header {
+        column-gap: 10px;
+        row-gap: 10px;
+    }
+
+    #resumeForm .rx-header-content h2 {
+        font-size: 18px;
+    }
+
+    #resumeForm .rx-header-actions {
+        gap: 6px;
+    }
+
+    #resumeForm .rx-header-actions .add-button,
+    #resumeForm .rx-header-actions .rx-section-edit-button {
+        padding: 8px 11px !important;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #resumeForm .rx-unified-section-header {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    #resumeForm .rx-header-content {
+        grid-column: 1 / -1;
+    }
+
+    #resumeForm .rx-header-content h2 {
+        font-size: 18px;
+    }
+
+    #resumeForm .rx-header-content p {
+        font-size: 12px;
+    }
+
+    #resumeForm .rx-header-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    #resumeForm .rx-header-actions .add-button,
+    #resumeForm .rx-header-actions .rx-section-edit-button {
+        min-height: 40px;
+        height: 40px;
+    }
+
+    #resumeForm .rx-unified-section-header > .section-tip {
+        font-size: 11px;
+        padding: 10px 12px !important;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 350px) {
+
+    #resumeForm .rx-header-actions {
+        justify-content: stretch;
+    }
+
+    #resumeForm .rx-header-actions button {
+        flex: 1;
+    }
+
+}

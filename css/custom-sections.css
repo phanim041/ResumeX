@@ -1,0 +1,274 @@
+/* =========================================
+   RESUMEX - CUSTOM RESUME SECTIONS
+   PHASE 14.3.3 - CONSISTENT SECTION UI
+========================================= */
+
+
+/* =========================================
+   CUSTOM SECTION HEADER
+========================================= */
+
+.custom-resume-section .custom-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.custom-section-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-resume-section .custom-section-heading-title {
+    margin: 0;
+    color: #182238;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   EDIT SECTION BUTTON ALIGNMENT
+========================================= */
+
+.custom-resume-section .custom-section-heading
+.rx-section-edit-button {
+    flex-shrink: 0;
+    margin: 0;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   CUSTOM SECTION INPUTS
+========================================= */
+
+.custom-section-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 12px 0;
+}
+
+.custom-section-field input,
+.custom-section-field textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.custom-section-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* =========================================
+   CUSTOM SECTION ENTRIES
+========================================= */
+
+.custom-section-entries {
+    min-width: 0;
+}
+
+.custom-section-entry {
+    margin: 14px 0;
+    padding: 16px;
+    background: #f8faff;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.custom-section-entry .custom-section-field:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   ENTRY HEADER
+========================================= */
+
+.custom-section-entry .custom-entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.custom-entry-heading {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: #182238;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   REMOVE ENTRY BUTTON
+========================================= */
+
+.custom-section-entry .custom-entry-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px 11px;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.custom-section-entry .custom-entry-remove:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   CUSTOM SECTION ACTIONS
+========================================= */
+
+.custom-section-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   ADD ENTRY BUTTON
+========================================= */
+
+.custom-section-actions .custom-add-entry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    background: #edf2ff;
+    border: 1px solid #dbe4ff;
+    border-radius: 7px;
+    color: #3157d5;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.custom-section-actions .custom-add-entry:hover {
+    background: #3157d5;
+    border-color: #3157d5;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   DELETE SECTION BUTTON
+========================================= */
+
+.custom-section-actions .custom-delete-section {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.custom-section-actions .custom-delete-section:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ADD NEW SECTION BUTTON
+========================================= */
+
+#addCustomSection {
+    width: 100%;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.custom-add-entry:focus-visible,
+.custom-delete-section:focus-visible,
+.custom-entry-remove:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   LIVE PREVIEW
+   Existing preview behavior preserved
+========================================= */
+
+.custom-preview-section {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .custom-resume-section .custom-section-heading {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .custom-resume-section .custom-section-heading-title {
+        font-size: 16px;
+    }
+
+    .custom-section-entry {
+        padding: 12px;
+    }
+
+    .custom-entry-header {
+        gap: 8px;
+    }
+
+    .custom-section-actions {
+        gap: 8px;
+    }
+
+    .custom-section-actions .custom-add-entry,
+    .custom-section-actions .custom-delete-section {
+        flex: 1;
+        padding: 10px;
+    }
+
+}

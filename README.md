@@ -1,3 +1,4 @@
+
 # ResumeX – Smart Resume Builder
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -5,7 +6,9 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=github&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Deployed-success?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
+
+> Build. Customize. Analyze. Export.
 
 ## Overview
 
@@ -13,29 +16,58 @@ ResumeX is a feature-rich, browser-based Smart Resume Builder designed
 to help students, fresh graduates, job seekers, and professionals create,
 customize, manage, analyze, and export professional resumes.
 
-The application provides 10 professional resume templates, real-time
-resume preview, ATS analysis, job description keyword matching, advanced
-customization, resume management, version history, backup and restore,
-and multi-page PDF export.
+The application combines 10 customizable resume templates, real-time
+multi-page A4 preview, advanced section-level text formatting, custom
+resume sections, rule-based ATS analysis, job description keyword
+matching, resume management, PDF import, and multiple export formats.
 
-ResumeX is developed entirely using HTML, CSS, and Vanilla JavaScript
+The advanced formatting engine supports character-level,
+paragraph-level, entry-level, and global document customization,
+including signed spacing and indentation values, customizable
+certificate bullets, and supported formatting translation into
+selectable text-based ATS PDF documents.
+
+ResumeX is developed entirely using HTML5, CSS3, and Vanilla JavaScript
 without requiring a backend server, database, or frontend framework.
 
-The project demonstrates practical frontend development, DOM manipulation,
-browser storage management, modular JavaScript architecture, responsive
-web design, document generation, and application deployment.
+The project demonstrates practical frontend engineering, modular
+JavaScript architecture, complex DOM manipulation, browser storage
+management, document formatting, PDF generation, responsive design,
+and static web application deployment.
 
 ---
 
 ## Live Demo
 
-Experience ResumeX directly in your browser.
+| Resource | Link |
+| --- | --- |
+| Live Application | [Launch ResumeX](https://phanim041.github.io/ResumeX/) |
+| Source Code | [GitHub Repository](https://github.com/phanim041/ResumeX) |
+| Deployment | [GitHub Actions](https://github.com/phanim041/ResumeX/actions) |
+| Hosting Platform | GitHub Pages |
 
-- **Live Website:** [Launch ResumeX](https://phanim041.github.io/ResumeX/)
-- **Source Code:** [GitHub Repository](https://github.com/phanim041/ResumeX)
-- **Hosting Platform:** GitHub Pages
-- **Deployment Branch:** main
-- **Project Status:** Completed and Deployed
+---
+
+## Project Highlights
+
+| Feature | Implementation |
+| --- | --- |
+| Resume Templates | 10 customizable professional designs |
+| Resume Sections | 8 standard sections and dynamic custom sections |
+| ATS Analysis | Rule-based scoring from 0 to 100 |
+| Document Layout | Multi-page A4 preview and export |
+| Export Formats | Design PDF, ATS-friendly PDF, TXT |
+| Text Formatting | Character-level and paragraph-level customization |
+| Version History | Up to 20 saved versions per resume |
+| Data Persistence | LocalStorage and SessionStorage |
+| Frontend Framework | None – Vanilla JavaScript |
+| Backend Dependency | None |
+| Formatting Scope | Character, paragraph, entry, section and global |
+| Bullet Styles | 11 customizable marker options |
+| Signed Formatting | Positive and negative spacing and indentation |
+| Certificate Formatting | Customizable certificate bullet markers |
+| Formatting Overrides | Individual formatting over global defaults |
+| ATS PDF Formatting | Supported global and individual formatting integration |
 
 ---
 
@@ -43,11 +75,14 @@ Experience ResumeX directly in your browser.
 
 - [Project Objectives](#project-objectives)
 - [Key Features](#key-features)
+- [Application Screenshots](#application-screenshots)
 - [Resume Templates](#resume-templates)
 - [Resume Sections](#resume-sections)
+- [Advanced Formatting](#advanced-formatting)
 - [Technology Stack](#technology-stack)
 - [Application Architecture](#application-architecture)
 - [Project Structure](#project-structure)
+- [JavaScript Modules](#javascript-modules)
 - [Application Workflow](#application-workflow)
 - [ATS Analysis](#ats-analysis)
 - [PDF Export System](#pdf-export-system)
@@ -60,24 +95,26 @@ Experience ResumeX directly in your browser.
 - [Technical Highlights](#technical-highlights)
 - [Limitations](#limitations)
 - [Future Enhancements](#future-enhancements)
+- [Learning Outcomes](#learning-outcomes)
 - [Author](#author)
+- [Acknowledgements](#acknowledgements)
+- [Project Status](#project-status)
 
 ---
 
 ## Project Objectives
 
-The primary objectives of ResumeX are:
-
-- Simplify the professional resume creation process.
-- Provide multiple customizable resume designs.
-- Display resume changes through a real-time preview.
-- Help users identify resume completeness and formatting issues.
-- Support job description keyword analysis.
-- Generate professional multi-page PDF resumes.
-- Provide browser-based resume management.
-- Demonstrate advanced frontend development using Vanilla JavaScript.
-- Build a responsive application without a backend dependency.
-- Provide an accessible online portfolio project.
+- Simplify professional resume creation.
+- Provide customizable resume templates for different career requirements.
+- Implement real-time document preview.
+- Support advanced text and document formatting.
+- Allow users to create their own resume sections.
+- Provide resume completeness and ATS-oriented analysis.
+- Support job description keyword matching.
+- Generate professional multi-page PDF documents.
+- Implement browser-based resume management and persistence.
+- Demonstrate advanced frontend development without a framework.
+- Deliver a complete, responsive frontend portfolio application.
 
 ---
 
@@ -88,163 +125,353 @@ The primary objectives of ResumeX are:
 ResumeX includes a browser-based authentication system for
 demonstrating account and session management.
 
-Features include:
-
-- User registration
-- User login
+- User registration and login
+- Password validation
+- Client-side password hashing
 - Remember Me functionality
-- Form validation
 - Session management
 - Protected application pages
 - User-specific resume storage
 - Logout functionality
 
-Authentication is implemented using LocalStorage and SessionStorage.
+Authentication uses LocalStorage and SessionStorage.
 
-This authentication system is intended for demonstration purposes
-and is not production-grade authentication.
+**This authentication system is intended for demonstration purposes
+and is not production-grade authentication.**
 
 ### 2. Professional Dashboard
 
 The dashboard provides a centralized workspace for managing resumes.
 
-Features include:
-
 - Personalized welcome message
 - User profile information
 - Total resume count
-- Completed resume count
-- Draft resume count
+- Completed and draft resume counts
 - Last updated information
 - Recent resumes
-- Resume search
-- Resume status filtering
+- Resume search and filtering
+- Dashboard analytics
 - Quick resume creation
 - Template gallery navigation
-- Dashboard analytics
 - Resume management tools
 
 ### 3. Smart Resume Builder
 
-The resume builder provides a structured interface for creating
-and editing professional resumes.
+The resume builder provides a structured editing interface.
 
-Features include:
-
-- Dynamic resume forms
 - Personal information management
-- Multiple education entries
-- Multiple experience entries
-- Multiple project entries
-- Skills management
-- Certification management
-- Language management
-- Achievements management
-- Hobbies and interests
-- Professional references
+- Professional summary
+- Dynamic education entries
+- Dynamic experience entries
+- Technical and professional skills
+- Academic and personal projects
+- Certifications
+- Languages
+- Custom resume sections
 - Resume title management
-- Automatic saving
 - Form validation
-- Real-time resume updates
+- Automatic saving
+- Real-time preview updates
 
-### 4. Real-Time Resume Preview
+### 4. Dynamic Custom Sections
 
-The live preview displays resume content as the user enters
-or modifies information.
+Users can create additional resume sections according to their
+individual requirements.
 
-Features include:
+- Add unlimited custom sections, subject to browser storage limits
+- Rename custom sections
+- Add multiple entries within a section
+- Remove individual entries
+- Delete custom sections
+- Dynamic section headings
+- Context-based section instructions
+- Custom section ordering
+- Section visibility management
+- Sidebar and main content placement
+- Integration with resume templates
+- Integration with PDF export
+- Custom section formatting
+
+Examples of custom sections include:
+
+- Internships
+- Achievements
+- Workshops
+- Seminars
+- Publications
+- Volunteer Experience
+- Leadership
+- Awards
+- Hobbies
+- References
+- Industrial Training
+- Extracurricular Activities
+
+Users are not restricted to predefined section names.
+
+### 5. Enter-Based Skills Management
+
+ResumeX uses newline-based skill separation.
+
+Each line represents one skill entry, allowing users to group
+related technologies without splitting commas inside the entry.
+
+Example:
+
+```text
+Frontend: HTML, CSS, JavaScript, ReactJS
+Backend: Python, Django, FastAPI
+Database: MySQL, PostgreSQL
+Tools: Git, GitHub, VS Code
+```
+
+The example produces four separate skill entries.
+
+- Enter-based skill separation
+- Commas preserved within entries
+- Empty lines ignored
+- Compatibility with saved skill arrays
+- ATS analysis integration
+- Content suggestion integration
+- Professional review integration
+- PDF import and export integration
+- Version history compatibility
+
+### 6. Real-Time Resume Preview
+
+The live preview displays resume changes as users edit information.
 
 - Instant content updates
 - Dynamic template rendering
 - Live typography updates
 - Real-time color customization
 - Dynamic section arrangement
-- Professional document layout
 - Profile photo support
-- Multi-page resume preview
-- A4 page boundaries
+- Multi-page A4 document preview
+- Visible page boundaries
+- Automatic pagination
 - Responsive preview interface
+- Preview scroll position preservation during section editing
 
-### 5. Professional Resume Templates
+The live preview remains separate from the editing interface.
 
-ResumeX provides 10 professionally designed resume templates
-for different career requirements.
+### 7. Professional Resume Templates
 
-Features include:
+ResumeX provides 10 professional resume templates.
 
-- Template gallery
 - Instant template switching
 - Sidebar-based layouts
 - Single-column layouts
-- Modern professional layouts
+- Modern professional designs
 - Traditional resume layouts
 - ATS-oriented template options
-- Customizable template colors
-- Dynamic content placement
+- Customizable colors and typography
+- Dynamic section placement
+- Custom section support
 
-### 6. Advanced Resume Customization
+Users can switch templates without re-entering resume information.
 
-Users can personalize the appearance and structure of their resumes.
+### 8. Advanced Resume Customization
 
-Customization options include:
+Users can personalize the overall appearance and structure
+of individual resumes.
 
 - Font family selection
 - Font size adjustment
 - Theme color selection
+- Preset theme colors
+- Custom HEX color input
 - Section spacing adjustment
 - Page margin adjustment
-- Section visibility controls
+- Numerical controls with increment and decrement buttons
+- Global heading spacing
+- Global entry spacing
+- Global text alignment
+- Global left indentation
+- Global right indentation
+- Global first-line indentation
+- Global hanging indentation
+- Positive and negative indentation values
+- Individual formatting priority over global settings
+- Independent global alignment reset
 - Drag-and-drop section ordering
+- Section visibility management
 - Sidebar and main content placement
 - Profile photo customization
-- Template-specific layouts
+- Reset customization settings
 
-Customization preferences are saved for individual resumes.
+Customization preferences are stored separately for individual resumes.
 
-### 7. ATS Resume Checker
+### 9. Section-Level Rich Text Editing
+
+Each supported resume section includes an individual editing interface.
+
+- Edit Section controls
+- Grouped dynamic entry editors
+- Rich text editing interface
+- Selected text formatting
+- Whole-section formatting when no text is selected
+- Font family customization
+- Font size customization
+- Font weight customization
+- Text color customization
+- Bold
+- Italic
+- Underline
+- Strikethrough
+- Remove default bold formatting
+- Remove default italic formatting
+- Explicit normal font weight
+- Explicit normal font style
+- Override template-provided bold and italic styles
+- Clear text formatting
+
+Formatting is applied through the editing interface while the
+live preview remains display-only.
+
+### 10. Advanced Bullet Customization
+
+Supported description fields and certification entries
+provide customizable bullet points.
+
+Bullet formatting is available for supported education,
+experience, project, certification, and custom section content.
+
+Certification bullet markers can be customized independently
+and translated into supported ATS PDF bullet styles.
+
+Available bullet styles include:
+
+- Standard disc
+- Filled circle
+- Hollow circle
+- Small square
+- Large square
+- Dash
+- Check mark
+- Arrow
+- Numbered list
+- Alphabetical list
+- No bullet marker
+
+Additional bullet controls include:
+
+- Bullet size
+- Bullet color
+- Bullet indentation
+- Bullet spacing
+- Positive and negative bullet indentation
+- Positive and negative bullet spacing
+- Certificate bullet customization
+- Numbered and alphabetical certificate markers
+- Real-time updates
+- Reset bullet formatting
+
+### 11. Advanced Text Spacing
+
+ResumeX provides character-level and paragraph-level spacing controls.
+
+- Letter spacing
+- Word spacing
+- Line height
+- Paragraph spacing
+- Individual entry spacing
+- Negative letter spacing
+- Negative word spacing
+- Reduced line height
+- Negative paragraph spacing
+- Positive and negative entry spacing
+- Real-time formatting updates
+- Selected text customization
+- Paragraph-level formatting
+- Whole-section customization
+- Reset spacing controls
+
+Individual entry spacing controls the vertical distance
+between entries in supported education, experience,
+project, certification, and custom sections.
+
+Entry-level spacing is stored separately for each resume.
+Explicit individual entry spacing takes priority over
+global entry spacing.
+
+### 12. Text Alignment and Indentation
+
+Supported resume content can be customized using:
+
+- Left alignment
+- Center alignment
+- Right alignment
+- Justified alignment
+- Left indentation
+- Right indentation
+- First-line indentation
+- Hanging indentation
+- Positive and negative left indentation
+- Positive and negative right indentation
+- Positive and negative first-line indentation
+- Positive and negative hanging indentation
+- Global alignment customization
+- Global indentation customization
+- Individual paragraph formatting overrides
+- Real-time preview updates
+- Reset alignment and indentation
+
+### 13. Compact Formatting Toolbar
+
+The formatting interface organizes advanced controls into
+a compact, section-specific toolbar.
+
+- Font formatting controls
+- Text color controls
+- Bullet customization
+- Text spacing controls
+- Alignment and indentation controls
+- Expandable formatting panels
+- Non-sticky toolbar layout
+- Selection-aware formatting
+- Responsive editing controls
+
+### 14. ATS Resume Checker
 
 ResumeX includes a rule-based Applicant Tracking System
 analysis module.
 
-Features include:
-
 - Resume score from 0 to 100
 - Resume completeness analysis
 - Contact information checks
+- Professional summary checks
 - Education checks
 - Skills checks
 - Experience and project checks
-- Formatting recommendations
 - Missing section identification
+- Formatting recommendations
 - Passed checks
 - Improvement suggestions
 - Job description keyword analysis
-- Matched keyword identification
-- Missing keyword identification
+- Matched and missing keyword identification
 
 The ATS score is an indicative score generated by ResumeX.
-It does not represent an official employer ATS score.
+It is not an official employer ATS score.
 
-### 8. Content Assistant
+### 15. Content Assistant
 
-The content assistant helps users improve resume content.
+The content assistant provides rule-based writing guidance.
 
-Features include:
-
-- Resume writing assistance
-- Professional content suggestions
-- Resume section guidance
-- Content improvement support
+- Resume content suggestions
+- Professional writing assistance
+- Section-specific guidance
+- Suggested skills
+- Duplicate skill prevention
+- Content improvement recommendations
 
 The content assistant uses client-side logic and does not
 require an external AI service.
 
-### 9. Professional Resume Review
+### 16. Professional Resume Review
 
 The professional review module provides additional feedback
-on resume quality and presentation.
-
-Features include:
+on resume quality.
 
 - Resume quality assessment
 - Section completeness review
@@ -252,13 +479,11 @@ Features include:
 - Content improvement recommendations
 - Formatting guidance
 - Resume readiness checks
+- Custom section analysis
 
-### 10. Resume Validation
+### 17. Resume Validation
 
-ResumeX includes validation mechanisms to improve data quality
-and identify missing information.
-
-Features include:
+Validation mechanisms help identify incomplete or invalid information.
 
 - Required information checks
 - Contact information validation
@@ -267,11 +492,9 @@ Features include:
 - Missing content identification
 - Export readiness validation
 
-### 11. Resume Management
+### 18. Resume Management
 
-Users can manage multiple resumes from a centralized workspace.
-
-Features include:
+Users can manage multiple resumes from the dashboard.
 
 - Create resumes
 - Edit existing resumes
@@ -280,133 +503,161 @@ Features include:
 - Delete resumes
 - Search resumes
 - Filter resumes
-- Manage completed resumes
-- Manage draft resumes
-- Resume-specific customization
+- Manage completed and draft resumes
 - Resume-specific template selection
+- Resume-specific customization
 
-### 12. Automatic Saving
+### 19. Automatic Saving
 
 ResumeX automatically saves resume information during editing.
 
-Features include:
-
-- Automatic resume data saving
+- Automatic data persistence
 - Save status indicators
-- Resume data persistence
-- Restoration of saved resume information
+- Resume data restoration
 - Individual resume storage
+- Resume-specific formatting preferences
 
-Users can continue editing previously saved resumes in the
-same browser.
+Users can continue editing previously saved resumes within
+the same browser and website origin.
 
-### 13. Version History
+### 20. Version History
 
-Version history helps users manage previous resume versions.
+Version history allows users to save and restore important
+resume revisions.
 
-Features include:
+- Save resume versions
+- Preview previous versions
+- Restore previous versions
+- Delete saved versions
+- Display saved version timestamps
+- Maintain up to 20 versions per resume
+- Preserve newline-based skills data
 
-- Resume version management
-- Previous version viewing
-- Version restoration
-- Resume revision tracking
+Version history primarily preserves resume content.
+Advanced formatting is stored separately.
 
-### 14. PDF Import
+### 21. PDF Resume Import
 
-ResumeX provides PDF import functionality to assist users
-with existing resume documents.
+ResumeX supports importing existing text-based PDF resumes.
 
-Features include:
+- PDF text extraction
+- Contact information extraction
+- Resume section detection
+- Education and experience extraction
+- Skills extraction
+- Project and certification extraction
+- Additional section detection
+- Custom section import
+- Extracted content review
+- Transfer extracted information into the resume builder
 
-- Import existing PDF resumes
-- Extract available text from PDF documents
-- Assist with transferring resume information
-- Reduce manual data entry
+Import accuracy depends on the original PDF structure.
+Users should review imported content before exporting.
 
-Import accuracy depends on the structure and text content
-of the original PDF.
-
-### 15. Export and Sharing Center
+### 22. Export and Sharing Center
 
 The Export Center provides a centralized interface for
 resume export operations.
-
-Features include:
 
 - Design PDF export
 - ATS-friendly PDF export
 - Plain text export
 - File name customization
-- Page size options
-- Margin options
-- Export quality checks
-- Resume completeness checks
+- Export configuration controls
+- Resume quality checks
 - Export readiness feedback
 
-### 16. Multi-Page PDF Export
+### 23. High-Resolution Design PDF
 
-ResumeX supports professional resume documents that extend
-beyond a single page.
+The design export captures the appearance of the live resume preview.
 
-Features include:
+- High-resolution image capture
+- Target rendering resolution of approximately 300 DPI
+- Multi-page A4 document generation
+- Template color preservation
+- Typography preservation
+- Advanced formatting preservation
+- Profile photo support
+- Consistent PDF export pipeline
 
-- A4-oriented document pagination
-- Automatic page count calculation
-- Multi-page resume generation
-- Content continuation across pages
-- Page boundary management
-- Template styling preservation
-- Prevention of unnecessary trailing pages
-- Consistent export behavior
+Design PDFs prioritize visual appearance.
 
-### 17. ATS-Friendly PDF Export
+### 24. Independent ATS PDF Customization
 
-A dedicated ATS-friendly export option provides a
-text-based resume document.
-
-Features include:
+ResumeX includes a dedicated ATS-friendly PDF export system.
 
 - Selectable PDF text
-- Structured resume sections
-- Simplified formatting
-- Professional document presentation
-- ATS-oriented content organization
-- Export preview
+- Structured document layout
+- Independent ATS section ordering
+- Independent section visibility controls
+- Copy normal resume section order
+- Drag-and-drop section arrangement
+- Section movement controls
+- Reset ATS section order
+- Multi-page A4 export
+- Interactive PDF preview
+- Open preview in a separate tab
+- Download the generated preview document
 
-This option is designed to improve machine readability
-compared with image-based PDF exports.
+Supported text formatting, bullet customization, spacing,
+alignment, and indentation are translated into the ATS PDF
+where compatible with the PDF rendering engine.
 
-### 18. Backup and Restore
+The ATS PDF formatting integration also supports:
 
-ResumeX includes browser-based backup management.
+- Global font family and font size
+- Global theme color
+- Global page margins
+- Global section spacing
+- Global heading spacing
+- Global entry spacing
+- Individual entry spacing
+- Global text alignment
+- Global indentation
+- Individual alignment and indentation
+- Explicit removal of default bold and italic
+- Signed letter and word spacing
+- Reduced line height
+- Signed paragraph spacing
+- Signed bullet indentation and spacing
+- Certificate bullet customization
+- Numbered and alphabetical certificate markers
+- Individual formatting priority over global settings
 
-Features include:
+The ATS PDF retains selectable text and an independent
+section management interface.
+
+Supported formatting is translated into PDF drawing and
+text operations rather than capturing the visual resume
+as an image.
+
+### 25. Backup and Restore
+
+ResumeX provides browser-based backup management.
 
 - Resume data backup
 - Backup file export
 - Backup restoration
 - Resume data recovery
-- Data portability between browsers through backup files
+- Data portability through backup files
 
-### 19. Profile and Account Settings
+Some advanced formatting preferences are stored separately
+and may not be included in every backup or version snapshot.
+
+### 26. Profile and Account Settings
 
 Users can manage their application profile and preferences.
 
-Features include:
-
-- User profile information
-- Profile customization
-- Profile avatar management
+- Profile information
+- Profile avatar
 - Account settings
 - Application preferences
 - Default template preferences
 - Account-related actions
 
-### 20. Responsive Web Design
+### 27. Responsive Web Design
 
-ResumeX is designed for different screen sizes.
-
-Features include:
+ResumeX supports different screen sizes.
 
 - Desktop layouts
 - Laptop layouts
@@ -415,13 +666,59 @@ Features include:
 - Responsive dashboard
 - Responsive resume editor
 - Mobile editor and preview navigation
-- Responsive forms and controls
+- Responsive forms and formatting controls
+
+---
+
+## Application Screenshots
+
+Application screenshots can be added to demonstrate
+the completed frontend application.
+
+Recommended screenshots:
+
+| Screenshot | Demonstrates |
+| --- | --- |
+| Landing Page | Application introduction and navigation |
+| Registration and Login | Demonstration authentication |
+| Dashboard | Resume management and analytics |
+| Resume Builder | Dynamic forms and live preview |
+| Template Gallery | Available professional templates |
+| Customize Resume | Global document customization |
+| Section Editor | Advanced individual formatting |
+| ATS Checker | Resume score and keyword analysis |
+| Professional Review | Resume quality recommendations |
+| ATS PDF Preview | Selectable PDF and section management |
+| Design PDF | High-resolution visual export |
+| Mobile Interface | Responsive application behavior |
+
+Suggested screenshot directory:
+
+```text
+assets/
+    screenshots/
+        landing-page.png
+        dashboard.png
+        resume-builder.png
+        templates.png
+        customization.png
+        section-editor.png
+        ats-checker.png
+        ats-preview.png
+        mobile-view.png
+```
+
+Screenshots should use demonstration resume information
+rather than real personal contact details.
+
+Actual screenshots can be added after the final
+deployment verification.
 
 ---
 
 ## Resume Templates
 
-ResumeX includes the following 10 resume templates:
+ResumeX includes the following 10 professional resume templates.
 
 | No. | Template | Design Style |
 | --- | --- | --- |
@@ -436,34 +733,251 @@ ResumeX includes the following 10 resume templates:
 | 09 | Minimal Orange | Minimal ATS-oriented design |
 | 10 | Dark Diagonal | Creative professional layout |
 
-Templates support different content arrangements, colors,
-typography, and section placement.
-
-Users can switch templates without re-entering their
-resume information.
+All templates support customizable resume content,
+typography, colors, spacing, and supported section placement.
 
 ---
 
 ## Resume Sections
 
-The resume builder supports the following content sections:
+### Standard Sections
 
 | Section | Description |
 | --- | --- |
-| Personal Information | Name, contact details and professional information |
+| Personal Information | Name, contact details, professional title and links |
 | Professional Summary | Career introduction and professional objectives |
 | Education | Academic qualifications |
-| Experience | Employment and internship experience |
+| Experience | Employment and professional experience |
 | Skills | Technical and professional skills |
 | Projects | Academic and personal projects |
 | Certifications | Courses and professional certifications |
-| Languages | Known languages |
-| Achievements | Academic and professional accomplishments |
-| Hobbies | Interests and extracurricular activities |
-| References | Professional references |
+| Languages | Known languages and proficiency |
 
-Users can customize the visibility, ordering, and placement
-of supported resume sections.
+### Custom Sections
+
+Users can create additional sections using the Add Custom Section feature.
+
+Each custom section supports:
+
+| Field | Purpose |
+| --- | --- |
+| Section Title | Name of the custom section |
+| Entry Title | Name or heading of an individual entry |
+| Subtitle | Supporting information |
+| Date | Relevant date or duration |
+| Description | Detailed information and bullet points |
+
+Achievements, hobbies, internships, references, workshops,
+and other additional information can be created as custom sections.
+
+---
+
+## Advanced Formatting
+
+ResumeX provides multiple levels of document customization.
+
+### Global Customization
+
+Applies to the overall resume design.
+
+| Property | Supported Control |
+| --- | --- |
+| Font Family | Font selection |
+| Font Size | Numerical adjustment |
+| Theme Color | Preset colors and custom HEX |
+| Section Spacing | Numerical adjustment |
+| Page Margin | Numerical adjustment |
+| Section Order | Drag-and-drop |
+| Section Visibility | Show or hide |
+| Section Placement | Sidebar or main content |
+| Heading Spacing | Signed numerical adjustment |
+| Entry Spacing | Signed numerical adjustment |
+| Global Alignment | Default, left, center, right, justify |
+| Left Indentation | Signed numerical adjustment |
+| Right Indentation | Signed numerical adjustment |
+| First-Line Indentation | Signed numerical adjustment |
+| Hanging Indentation | Signed numerical adjustment |
+
+### Character-Level Formatting
+
+Applies to selected text or supported section content.
+
+| Property | Supported Control |
+| --- | --- |
+| Bold | Toggle |
+| Italic | Toggle |
+| Underline | Toggle |
+| Strikethrough | Toggle |
+| Font Family | Font selection |
+| Font Size | Numerical selection |
+| Font Weight | Weight selection |
+| Text Color | Color picker and HEX input |
+| Letter Spacing | Numerical adjustment |
+| Word Spacing | Numerical adjustment |
+| Remove Default Bold | Explicit normal font weight |
+| Remove Default Italic | Explicit normal font style |
+
+### Paragraph-Level Formatting
+
+Applies to supported paragraphs and description entries.
+
+| Property | Supported Control |
+| --- | --- |
+| Line Height | Numerical adjustment |
+| Paragraph Spacing | Numerical adjustment |
+| Text Alignment | Left, center, right, justify |
+| Left Indentation | Numerical adjustment |
+| Right Indentation | Numerical adjustment |
+| First-Line Indentation | Numerical adjustment |
+| Hanging Indentation | Numerical adjustment |
+| Individual Entry Spacing | Signed numerical adjustment |
+
+### Bullet Formatting
+
+| Property | Supported Control |
+| --- | --- |
+| Bullet Shape | Multiple marker styles |
+| Bullet Size | Numerical adjustment |
+| Bullet Color | Color picker |
+| Bullet Indentation | Numerical adjustment |
+| Bullet Spacing | Numerical adjustment |
+
+Formatting preferences are associated with individual resumes
+and applied to supported content during preview and export.
+
+### Supported Numerical Formatting Ranges
+
+#### Individual Text Formatting
+
+| Property | Minimum | Maximum | Unit |
+| --- | ---: | ---: | --- |
+| Font Size | 8 | 72 | px |
+| Font Weight | 300 | 900 | CSS weight |
+| Letter Spacing | -3 | 5 | px |
+| Word Spacing | -5 | 12 | px |
+| Line Height | 0.8 | 3 | Unitless |
+| Paragraph Spacing | -10 | 30 | px |
+| Entry Spacing | -10 | 40 | px |
+
+#### Individual Bullet Formatting
+
+| Property | Minimum | Maximum | Unit |
+| --- | ---: | ---: | --- |
+| Bullet Size | 6 | 32 | px |
+| Bullet Indentation | -20 | 60 | px |
+| Bullet Spacing | -10 | 30 | px |
+
+#### Individual Indentation
+
+| Property | Minimum | Maximum | Unit |
+| --- | ---: | ---: | --- |
+| Left Indentation | -20 | 60 | px |
+| Right Indentation | -20 | 60 | px |
+| First-Line Indentation | -20 | 60 | px |
+| Hanging Indentation | -20 | 60 | px |
+
+#### Global Resume Customization
+
+| Property | Minimum | Maximum | Unit |
+| --- | ---: | ---: | --- |
+| Font Size | 10 | 16 | px |
+| Section Spacing | 0 | 35 | px |
+| Page Margin | 18 | 50 | px |
+| Heading Spacing | -10 | 30 | px |
+| Entry Spacing | -10 | 40 | px |
+| Left Indentation | -20 | 60 | px |
+| Right Indentation | -20 | 60 | px |
+| First-Line Indentation | -20 | 60 | px |
+| Hanging Indentation | -20 | 60 | px |
+
+Negative values allow compact resume layouts and
+controlled reductions in spacing and indentation.
+
+Extreme negative values can cause overlapping content
+or reduced readability. Users should review the live
+preview and exported PDFs after applying these values.
+
+### Formatting Scope and Priority
+
+ResumeX supports several levels of formatting:
+
+| Scope | Behavior |
+| --- | --- |
+| Template Defaults | Original visual template styling |
+| Global Customization | Overall resume appearance |
+| Section Formatting | Supported content within the opened section |
+| Selected Text Formatting | Specific selected text |
+| Paragraph Formatting | Individual paragraphs and description lines |
+| Entry Formatting | Spacing between supported resume entries |
+| Bullet Formatting | Individual supported bullet markers and spacing |
+
+Explicit individual formatting takes priority over
+corresponding global settings where supported.
+
+Removing default bold or italic formatting explicitly
+overrides the corresponding inherited template style.
+
+Resetting a supported formatting property allows the
+appropriate default or inherited styling to apply.
+
+### Real-Time Formatting
+
+Supported formatting controls update the resume preview
+without requiring a separate Apply action.
+
+The formatting toolbar remains non-sticky and is located
+inside the individual section editing interface.
+
+The resume preview remains display-only.
+
+### Formatting Persistence
+
+Formatting settings are stored separately for individual
+users and resumes using browser storage.
+
+Supported settings remain available when reopening
+the corresponding saved resume.
+
+Editing previously formatted text may require
+reapplying some formatting.
+
+### Certificate Bullet Formatting
+
+Certification entries support customizable bullet markers.
+
+Supported controls include:
+
+- Marker shape
+- Marker size
+- Marker color
+- Signed indentation
+- Signed spacing
+- Numbered markers
+- Alphabetical markers
+- Marker removal
+- Reset formatting
+
+Certificate formatting is supported in the visual
+resume preview and the text-based ATS PDF export.
+
+### Entry Spacing
+
+Entry spacing controls the vertical distance between
+consecutive entries within a resume section.
+
+Supported entry sections include:
+
+- Education
+- Experience
+- Projects
+- Certifications
+- Dynamic custom sections
+
+Global entry spacing applies to supported entries
+throughout the resume.
+
+Individual entry spacing overrides the corresponding
+global entry spacing for the selected section.
 
 ---
 
@@ -477,20 +991,48 @@ of supported resume sections.
 | CSS3 | Styling, layouts and responsive design |
 | Vanilla JavaScript | Application logic and interactivity |
 
+### Browser APIs
+
+| API | Purpose |
+| --- | --- |
+| DOM API | Dynamic content rendering |
+| LocalStorage | Persistent application data |
+| SessionStorage | Temporary session management |
+| Selection API | Selected text detection |
+| Range API | Character-level formatting |
+| MutationObserver | Dynamic interface and preview updates |
+| ResizeObserver | Responsive layout monitoring |
+| Web Crypto API | Client-side password hashing |
+| File API | Local file reading |
+| Blob API | Downloadable file generation |
+| Canvas API | Image-based document rendering |
+
+### External Libraries
+
+| Library | Purpose |
+| --- | --- |
+| html2canvas-pro | High-resolution resume design capture |
+| jsPDF | Design and text-based PDF generation |
+| PDF.js | PDF text extraction and import |
+
 ### JavaScript Concepts
 
 - DOM manipulation
 - Event handling
-- Functions
+- Event delegation
+- Functions and closures
 - Arrays and objects
 - Array methods
+- Maps and Sets
 - JSON serialization
-- Form handling
 - Dynamic element creation
 - Browser storage APIs
-- Asynchronous operations
+- Asynchronous programming
+- Promises
+- Async and await
 - Modular application logic
 - Event-driven programming
+- State management
 
 ### CSS Concepts
 
@@ -499,26 +1041,12 @@ of supported resume sections.
 - CSS custom properties
 - Media queries
 - Responsive layouts
-- Transitions
 - Pseudo-classes
 - Pseudo-elements
+- Transitions
 - Dynamic theme styling
 - Document layout styling
-
-### Browser Storage
-
-| Technology | Purpose |
-| --- | --- |
-| LocalStorage | Persistent application and resume data |
-| SessionStorage | Browser session management |
-
-### External Libraries
-
-| Library | Purpose |
-| --- | --- |
-| html2canvas-pro | Capture rendered resume designs |
-| jsPDF | Generate downloadable PDF documents |
-| PDF.js | PDF text extraction and import |
+- Print-oriented styling
 
 ### Development and Deployment Tools
 
@@ -537,47 +1065,59 @@ of supported resume sections.
 ResumeX follows a modular, client-side application architecture.
 
 ```text
-                 USER
-                   |
-                   v
-          USER INTERFACE
-        HTML + CSS + JavaScript
-                   |
-                   v
-          AUTHENTICATION LAYER
-                   |
-                   v
-             DASHBOARD
-                   |
-                   v
-           RESUME BUILDER
-                   |
-        +----------+----------+
-        |          |          |
-        v          v          v
-     Template     ATS      Resume
-      Engine    Analyzer  Validation
-        |          |          |
-        +----------+----------+
-                   |
-                   v
-           LIVE RESUME PREVIEW
-                   |
-        +----------+----------+
-        |                     |
-        v                     v
-    Design PDF          ATS-Friendly PDF
-        |                     |
-        +----------+----------+
-                   |
-                   v
-             EXPORT SYSTEM
+                        USER
+                          |
+                          v
+                  USER INTERFACE
+              HTML + CSS + JavaScript
+                          |
+                          v
+              DEMO AUTHENTICATION
+                          |
+                          v
+                      DASHBOARD
+                          |
+                          v
+                   RESUME BUILDER
+                          |
+        +-----------------+-----------------+
+        |                 |                 |
+        v                 v                 v
+   Dynamic Forms     Custom Sections     Validation
+        |                 |                 |
+        +-----------------+-----------------+
+                          |
+                          v
+                  RESUME DATA MODEL
+                          |
+        +-----------------+-----------------+
+        |                 |                 |
+        v                 v                 v
+   Template Engine   Formatting Engine   ATS Analyzer
+        |                 |                 |
+        +-----------------+-----------------+
+                          |
+                          v
+                  LIVE RESUME PREVIEW
+                          |
+                          v
+                   A4 PAGINATION
+                          |
+        +-----------------+-----------------+
+        |                 |                 |
+        v                 v                 v
+    Design PDF      ATS-Friendly PDF     TXT Export
+        |                 |                 |
+        +-----------------+-----------------+
+                          |
+                          v
+                     DOWNLOAD
 ```
 
-Browser storage supports authentication, resume data,
-customization, application preferences, and version management.
+Browser storage supports resume persistence, account sessions,
+customization, formatting preferences, and version history.
 
-No backend server is required for the current application.
+The application does not require a backend server.
 
 ---
 
@@ -586,6 +1126,8 @@ No backend server is required for the current application.
 ```text
 ResumeX/
 |
+|-- assets/
+|
 |-- css/
 |   |-- ats-export.css
 |   |-- ats.css
@@ -593,6 +1135,8 @@ ResumeX/
 |   |-- backup-manager.css
 |   |-- builder-responsive.css
 |   |-- builder.css
+|   |-- compact-toolbar.css
+|   |-- custom-sections.css
 |   |-- dashboard-analytics.css
 |   |-- dashboard.css
 |   |-- export-center.css
@@ -602,9 +1146,15 @@ ResumeX/
 |   |-- profile-settings.css
 |   |-- responsive.css
 |   |-- resume-management.css
+|   |-- rich-text-editor.css
+|   |-- section-editor.css
+|   |-- section-header.css
 |   |-- style.css
 |   |-- template-gallery.css
 |   |-- templates.css
+|   |-- text-alignment.css
+|   |-- text-formatting.css
+|   |-- text-spacing.css
 |   |-- validation.css
 |   |-- version-history.css
 |
@@ -615,30 +1165,42 @@ ResumeX/
 |   |-- backup-manager.js
 |   |-- builder-responsive.js
 |   |-- builder.js
+|   |-- bullet-realtime.js
+|   |-- compact-toolbar.js
 |   |-- content-assistant.js
+|   |-- custom-sections.js
+|   |-- custom-template-integration.js
 |   |-- dashboard-analytics.js
 |   |-- dashboard.js
 |   |-- export-center.js
+|   |-- formatting-toolbar-fix.js
 |   |-- main.js
 |   |-- pagination.js
 |   |-- pdf-import.js
 |   |-- professional-review.js
 |   |-- profile-settings.js
 |   |-- resume-management.js
+|   |-- rich-text-editor.js
+|   |-- section-editor.js
+|   |-- section-header.js
 |   |-- storage.js
 |   |-- template-bridge.js
 |   |-- template-gallery.js
 |   |-- templates.js
+|   |-- text-alignment.js
+|   |-- text-formatting.js
+|   |-- text-spacing.js
 |   |-- validation.js
 |   |-- version-history.js
 |
 |-- .gitignore
 |-- README.md
-|-- builder.html
-|-- dashboard.html
+|-- favicon.svg
 |-- index.html
 |-- login.html
 |-- register.html
+|-- dashboard.html
+|-- builder.html
 ```
 
 ### HTML Pages
@@ -651,28 +1213,68 @@ ResumeX/
 | dashboard.html | User workspace and resume management |
 | builder.html | Resume creation, customization and export |
 
-### JavaScript Modules
+---
+
+## JavaScript Modules
+
+### Core Application
 
 | Module | Responsibility |
 | --- | --- |
-| auth.js | Authentication and session management |
-| storage.js | Browser storage operations |
 | main.js | Landing page interactions |
+| auth.js | Authentication demonstration |
+| storage.js | Browser storage and session operations |
 | dashboard.js | Dashboard functionality |
 | dashboard-analytics.js | Dashboard statistics |
 | builder.js | Core resume builder logic |
-| builder-responsive.js | Responsive builder interactions |
-| templates.js | Template rendering and customization |
+| builder-responsive.js | Responsive navigation and preview scroll stability |
+| validation.js | Resume validation |
+
+### Template and Section Management
+
+| Module | Responsibility |
+| --- | --- |
+| templates.js | Template rendering, global typography, spacing, alignment and indentation |
 | template-gallery.js | Template gallery management |
 | template-bridge.js | Template selection integration |
+| custom-sections.js | Dynamic custom resume sections |
+| custom-template-integration.js | Custom section template integration |
+| section-header.js | Unified section headers and contextual guidance |
+
+### Formatting Engine
+
+| Module | Responsibility |
+| --- | --- |
+| section-editor.js | Individual section editing |
+| rich-text-editor.js | Rich text editing and selection management |
+| text-formatting.js | Character formatting, explicit style overrides and certificate bullet customization |
+| formatting-toolbar-fix.js | Unified section formatting toolbar |
+| bullet-realtime.js | Real-time bullet formatting |
+| text-spacing.js | Character, paragraph and individual entry spacing |
+| text-alignment.js | Alignment and indentation |
+| compact-toolbar.js | Expandable formatting control panels |
+
+### Analysis and Review
+
+| Module | Responsibility |
+| --- | --- |
 | ats.js | ATS scoring and keyword analysis |
-| ats-export.js | ATS-friendly PDF generation |
-| validation.js | Resume validation |
-| content-assistant.js | Resume content assistance |
+| content-assistant.js | Rule-based content assistance |
 | professional-review.js | Professional resume feedback |
+
+### Document Processing
+
+| Module | Responsibility |
+| --- | --- |
 | pagination.js | A4 pagination and page boundaries |
 | export-center.js | Resume export operations |
+| ats-export.js | Text-based ATS PDF generation and supported global and individual formatting integration |
 | pdf-import.js | PDF import and text extraction |
+
+### Resume and Account Management
+
+| Module | Responsibility |
+| --- | --- |
 | resume-management.js | Resume management operations |
 | version-history.js | Resume version management |
 | backup-manager.js | Backup and restore operations |
@@ -698,13 +1300,19 @@ Create or Edit Resume
 Enter Resume Information
      |
      v
+Add Custom Sections
+     |
+     v
 Select Professional Template
      |
      v
 Customize Resume Design
      |
      v
-Review Live Preview
+Apply Advanced Text Formatting
+     |
+     v
+Review Multi-Page Live Preview
      |
      v
 Analyze ATS Score
@@ -713,14 +1321,14 @@ Analyze ATS Score
 Review and Improve Resume
      |
      v
-Export Resume
+Select Export Format
      |
      v
 Download PDF / TXT
 ```
 
-Resume data and customization preferences are automatically
-saved in browser storage during the editing process.
+Resume information and supported customization preferences
+are saved in browser storage during the editing process.
 
 ---
 
@@ -741,11 +1349,12 @@ The system evaluates factors such as:
 - Project information
 - Resume completeness
 - Formatting considerations
+- Additional relevant content
 
 ### Job Description Analysis
 
-Users can provide a job description to compare relevant
-keywords against their resume content.
+Users can enter a job description to compare relevant
+keywords against resume content.
 
 The analysis helps identify:
 
@@ -757,78 +1366,212 @@ The analysis helps identify:
 ### ATS Score
 
 The application generates a score between 0 and 100
-based on its internal evaluation rules.
+based on internal evaluation rules.
 
-The score is intended to help users improve their resumes
-and should not be considered a guarantee of shortlisting
-or compatibility with every recruitment system.
+The score is intended to support resume improvement.
+
+It does not guarantee:
+
+- Compatibility with every recruitment system
+- Employer shortlisting
+- Interview selection
+- Job placement
+
+ResumeX does not connect to external employer ATS platforms.
 
 ---
 
 ## PDF Export System
 
-ResumeX provides multiple resume export formats.
+ResumeX provides three resume export formats.
+
+### Export Comparison
+
+| Feature | Design PDF | ATS-Friendly PDF | TXT |
+| --- | --- | --- | --- |
+| Professional layout | Yes | Yes | No |
+| Selected visual template | Yes | No | No |
+| Selectable text | No | Yes | Yes |
+| Multi-page A4 | Yes | Yes | Not applicable |
+| Profile photo | Supported | Omitted | No |
+| Advanced formatting | Visual capture | Supported subset | No |
+| Independent section management | No | Yes | No |
+| Machine-readable content | Limited | Yes | Yes |
 
 ### Design PDF
 
-The Design PDF export captures the visual appearance
-of the selected resume template.
+Design PDF export captures the visual appearance of the
+selected resume template.
 
 It is designed to preserve:
 
 - Template colors
 - Resume typography
 - Font sizes
+- Text formatting
+- Bullet formatting
 - Section spacing
 - Sidebar layouts
 - Profile photos
-- Resume styling
+- Alignment and indentation
 - Multi-page document structure
 
 Design PDF generation uses html2canvas-pro and jsPDF.
 
+The rendering pipeline targets approximately 300 DPI
+for high-resolution output.
+
 Because the visual resume is captured as an image,
-its text may not be selectable or machine-readable.
+its text is generally not selectable or directly machine-readable.
+
+### Design PDF Workflow
+
+```text
+Live Resume Preview
+        |
+        v
+Refresh A4 Pagination
+        |
+        v
+Wait for Fonts and Images
+        |
+        v
+High-Resolution Canvas Capture
+        |
+        v
+Split Capture into A4 Pages
+        |
+        v
+Generate PDF using jsPDF
+        |
+        v
+Download Design PDF
+```
 
 ### ATS-Friendly PDF
 
 The ATS-friendly export generates a text-based document
 with a simplified professional layout.
 
-It is suitable for applications where machine-readable
-resume content is preferred.
+It supports:
+
+- Selectable PDF text
+- Structured resume sections
+- Independent section ordering
+- Independent section visibility
+- Supported font formatting
+- Text colors
+- Custom bullet markers
+- Text spacing
+- Paragraph alignment
+- Indentation
+- Global document customization
+- Global heading and entry spacing
+- Individual entry spacing
+- Global alignment and indentation
+- Individual formatting overrides
+- Explicit normal bold and italic overrides
+- Positive and negative spacing
+- Positive and negative indentation
+- Certificate bullet formatting
+- Multi-page document generation
+- PDF preview before download
+
+The ATS export translates supported formatting into PDF
+text and drawing operations.
+
+Some browser fonts are mapped to available PDF fonts.
+The ATS document may therefore differ visually from
+the selected design template.
+
+### ATS Formatting Compatibility
+
+| Formatting Category | Design PDF | ATS PDF |
+| --- | --- | --- |
+| Font Family | Visual capture | Supported PDF font mapping |
+| Font Size | Visual capture | Supported |
+| Font Weight | Visual capture | Supported PDF font styles |
+| Text Color | Visual capture | Supported |
+| Bold and Italic | Visual capture | Supported |
+| Remove Default Bold and Italic | Visual capture | Supported |
+| Underline and Strikethrough | Visual capture | Supported |
+| Letter and Word Spacing | Visual capture | Supported |
+| Line Height | Visual capture | Supported within rendering limits |
+| Paragraph Spacing | Visual capture | Supported |
+| Individual Entry Spacing | Visual capture | Supported |
+| Global Heading Spacing | Visual capture | Supported |
+| Global Entry Spacing | Visual capture | Supported |
+| Global Alignment | Visual capture | Supported |
+| Individual Alignment | Visual capture | Supported |
+| Global Indentation | Visual capture | Supported |
+| Individual Indentation | Visual capture | Supported |
+| Custom Bullet Markers | Visual capture | Supported drawing operations |
+| Certificate Bullets | Visual capture | Supported |
+| Profile Photo | Supported | Omitted |
+| Visual Template Layout | Supported | Simplified layout |
+| Selectable Text | No | Yes |
+
+ATS PDF formatting is designed to preserve supported
+document formatting while maintaining selectable text.
+
+It does not attempt to reproduce the complete visual
+template or every browser-specific font characteristic.
+
+### ATS PDF Workflow
+
+```text
+Resume Information
+        |
+        v
+Read Saved Formatting
+        |
+        v
+Apply ATS Section Preferences
+        |
+        v
+Calculate Text and Paragraph Layout
+        |
+        v
+Generate Text-Based A4 Pages
+        |
+        v
+Display PDF Preview
+        |
+        v
+Download Previewed PDF
+```
 
 ### Plain Text Export
 
-Users can export resume content in TXT format for
-copying, editing, or transferring information.
+Users can export resume content in TXT format for:
+
+- Copying resume information
+- Editing content in text editors
+- Transferring resume information
+- Applications requiring plain text
 
 ### A4 Pagination
 
-ResumeX includes a dedicated pagination module that
-manages resume content across A4 pages.
+ResumeX includes a dedicated pagination module.
 
-```text
-Resume Content
-      |
-      v
-Calculate Page Dimensions
-      |
-      v
-Determine Required Pages
-      |
-      v
-Arrange Content Across Pages
-      |
-      v
-Render Multi-Page Preview
-      |
-      v
-Generate PDF Document
-```
+Standard A4 dimensions:
 
-The pagination system is designed to reduce content
-clipping and unnecessary blank pages.
+| Property | Value |
+| --- | --- |
+| Width | 210 mm |
+| Height | 297 mm |
+| Orientation | Portrait |
+| Aspect Ratio | 210:297 |
+
+The pagination system is designed to:
+
+- Calculate required page count
+- Maintain A4 page dimensions
+- Arrange content across multiple pages
+- Reduce content clipping
+- Reduce unnecessary trailing pages
+- Recalculate layout after formatting changes
+- Preserve preview scroll stability during editing
 
 ---
 
@@ -839,19 +1582,29 @@ traditional backend database.
 
 ### LocalStorage
 
-LocalStorage is used for persistent data such as:
+LocalStorage is used for persistent information such as:
 
-- User registration information
+- Demonstration user accounts
+- Remembered sessions
 - Saved resumes
-- Resume templates
-- Customization preferences
+- Template preferences
+- Global customization
+- Text formatting
+- Bullet formatting
+- Text spacing
+- Individual entry spacing
+- Global heading and entry spacing
+- Global alignment and indentation
+- Alignment and indentation
+- ATS export preferences
 - Profile information
 - Version history
 - Application preferences
 
 ### SessionStorage
 
-SessionStorage is used for temporary session-related data.
+SessionStorage is used for temporary session-related information
+when persistent login is not selected.
 
 ### Storage Architecture
 
@@ -860,17 +1613,58 @@ Browser Storage
 |
 |-- User Accounts
 |-- Session Information
+|
 |-- User Resumes
-|-- Template Preferences
-|-- Resume Customization
-|-- Profile Photos
+|   |-- Personal Information
+|   |-- Professional Summary
+|   |-- Education
+|   |-- Experience
+|   |-- Skills
+|   |-- Projects
+|   |-- Certifications
+|   |-- Languages
+|   |-- Custom Sections
+|
+|-- Resume Preferences
+|   |-- Selected Template
+|   |-- Global Customization
+|   |-- Profile Photo
+|   |-- Text Formatting
+|   |-- Bullet Formatting
+|   |-- Text Spacing
+|   |-- Individual Entry Spacing
+|   |-- Alignment and Indentation
+|   |-- ATS Section Preferences
+|
 |-- Version History
+|-- Profile Information
 |-- Application Preferences
 ```
 
-### Data Privacy
+### Example Storage Keys
 
-Resume information is stored in the user's browser.
+| Storage Key | Purpose |
+| --- | --- |
+| resumex_users | Demonstration user accounts |
+| resumex_session | Session information |
+| resumex_resumes_USERID | User-specific resumes |
+| resumex_template_USERID_RESUMEID | Selected resume template |
+| resumex_custom_USERID_RESUMEID | Global customization |
+| resumex_photo_USERID_RESUMEID | Resume profile photo |
+| resumex_text_formatting_USERID_RESUMEID | Text formatting |
+| resumex_bullet_formatting_USERID_RESUMEID | Bullet customization |
+| resumex_text_spacing_USERID_RESUMEID | Text spacing |
+| resumex_entry_spacing_USERID_RESUMEID | Individual entry spacing |
+| resumex_text_alignment_USERID_RESUMEID | Alignment and indentation |
+| resumex_ats_settings_USERID_RESUMEID | ATS export preferences |
+| resumex_versions_USERID_RESUMEID | Resume version history |
+
+USERID and RESUMEID represent the corresponding
+user and resume identifiers.
+
+### Data Privacy and Security
+
+Resume information is stored locally within the user's browser.
 
 Important considerations:
 
@@ -878,11 +1672,16 @@ Important considerations:
 - Data is not automatically synchronized across devices.
 - Clearing browser storage may remove saved resumes.
 - Localhost data does not automatically transfer to GitHub Pages.
-- Users should export backups to preserve important information.
-- Browser-based authentication is not a secure replacement
-  for server-side authentication.
+- Browser storage has capacity limitations.
+- Browser data can be accessed or modified through developer tools.
+- Client-side password hashing is not sufficient for secure authentication.
+- Client-side protected pages do not provide server-enforced access control.
+- External PDF libraries are loaded from third-party resources.
+- Backup files should be handled carefully because they may contain personal data.
 
-Use demonstration data when evaluating the application.
+Use demonstration information when evaluating the application.
+
+Do not reuse important account passwords.
 
 ---
 
@@ -897,6 +1696,7 @@ or a backend server.
 - Git
 - Visual Studio Code (recommended)
 - Live Server extension (recommended)
+- Internet connection for external PDF libraries
 
 ### Step 1: Clone the Repository
 
@@ -934,12 +1734,9 @@ http://127.0.0.1:5500/
 
 The port may differ depending on the local configuration.
 
-An internet connection may be required to load
-external libraries used by PDF-related features.
-
 ### Alternative: Use the Hosted Version
 
-Open the live application directly:
+Open the live application:
 
 https://phanim041.github.io/ResumeX/
 
@@ -951,8 +1748,7 @@ No installation is required.
 
 ### Step 1: Create an Account
 
-Open ResumeX and register using demonstration
-account information.
+Register using demonstration account information.
 
 ### Step 2: Login
 
@@ -960,7 +1756,7 @@ Login using the registered account credentials.
 
 ### Step 3: Open Dashboard
 
-Access the dashboard to view and manage resumes.
+Access the dashboard to create and manage resumes.
 
 ### Step 4: Create a Resume
 
@@ -968,36 +1764,79 @@ Select the Create Resume option.
 
 ### Step 5: Enter Resume Information
 
-Complete the relevant resume sections, including:
+Complete the relevant standard resume sections.
 
-- Personal information
-- Professional summary
-- Education
-- Experience
-- Skills
-- Projects
-- Certifications
-- Additional information
+### Step 6: Enter Skills
 
-### Step 6: Select a Template
+Enter one skill or skill category per line.
+
+```text
+Programming: Python, JavaScript
+Frontend: HTML, CSS, ReactJS
+Backend: Django, FastAPI
+Database: MySQL, PostgreSQL
+```
+
+Press Enter to create another skill entry.
+
+Commas inside each line remain part of that entry.
+
+### Step 7: Add Custom Sections
+
+Create additional sections such as Internships,
+Achievements, Workshops, or References.
+
+### Step 8: Select a Template
 
 Choose one of the 10 available professional templates.
 
-### Step 7: Customize the Resume
+### Step 9: Customize the Resume
 
-Adjust fonts, colors, spacing, margins,
-and supported section arrangements.
+Adjust global fonts, colors, spacing, margins,
+section ordering, visibility, and placement.
 
-### Step 8: Analyze Resume Quality
+Global customization also includes heading spacing,
+entry spacing, text alignment, and four indentation controls.
 
-Use the ATS checker and professional review tools
-to identify potential improvements.
+Use the numerical controls to increase or decrease
+supported spacing and indentation values.
 
-### Step 9: Review the Resume
+### Step 10: Apply Advanced Formatting
 
-Check the live preview and document pagination.
+Select Edit Section for the required resume section.
 
-### Step 10: Export the Resume
+Select specific text to format only that text.
+
+When no text is selected, formatting can apply to
+supported content throughout the opened section.
+
+Available controls include:
+
+- Font formatting
+- Text color
+- Bullet customization
+- Text spacing
+- Alignment
+- Indentation
+
+Individual section controls also support entry spacing,
+certificate bullet formatting, and explicit removal of
+default bold and italic formatting.
+
+Use negative spacing and indentation values carefully
+to create compact layouts without overlapping content.
+
+### Step 11: Analyze Resume Quality
+
+Use the ATS checker, job description analysis,
+content assistant, and professional review tools.
+
+### Step 12: Review the Resume
+
+Check the live preview, formatting, content,
+and multi-page A4 layout.
+
+### Step 13: Export the Resume
 
 Choose the preferred export format:
 
@@ -1005,7 +1844,18 @@ Choose the preferred export format:
 - ATS-Friendly PDF
 - Plain Text
 
-### Step 11: Manage Saved Resumes
+For ATS export, users can independently customize
+section ordering and visibility before downloading.
+
+### Step 14: Save Important Versions
+
+Use Version History to preserve important resume revisions.
+
+### Step 15: Backup Resume Data
+
+Export a backup file to preserve supported resume data.
+
+### Step 16: Manage Saved Resumes
 
 Return to the dashboard to edit, duplicate,
 organize, or delete existing resumes.
@@ -1014,7 +1864,7 @@ organize, or delete existing resumes.
 
 ## Deployment
 
-ResumeX is deployed using GitHub Pages.
+ResumeX uses GitHub Pages for static application hosting.
 
 ### Deployment Configuration
 
@@ -1022,11 +1872,10 @@ ResumeX is deployed using GitHub Pages.
 | --- | --- |
 | Platform | GitHub Pages |
 | Repository | phanim041/ResumeX |
-| Visibility | Public |
-| Deployment source | Deploy from a branch |
+| Deployment Source | Deploy from a branch |
 | Branch | main |
 | Directory | / (root) |
-| Build and deployment | GitHub Actions |
+| Build and Deployment | GitHub Actions |
 
 ### Deployment Process
 
@@ -1050,16 +1899,20 @@ https://phanim041.github.io/ResumeX/
 
 ## Updating the Application
 
-ResumeX supports automatic redeployment through GitHub Pages.
-
-After making changes to the local project, review the
-modified files using:
+After making changes to the local project, review
+the modified files using:
 
 ```bash
 git status
 ```
 
-Stage the required changes:
+Review the changes:
+
+```bash
+git diff
+```
+
+Stage the required files:
 
 ```bash
 git add .
@@ -1074,57 +1927,156 @@ git commit -m "Describe your changes"
 Push the changes to GitHub:
 
 ```bash
-git push
+git push origin main
 ```
 
-GitHub Pages automatically starts a new deployment
-after changes are pushed to the main branch.
+GitHub Pages can automatically redeploy the application
+after changes are pushed to the configured deployment branch.
 
 Deployment status can be checked at:
 
 https://github.com/phanim041/ResumeX/actions
 
 After deployment succeeds, refresh the live website
-to view the latest changes.
+and verify the updated functionality.
+
+Avoid committing temporary updater files, personal resumes,
+backup files, credentials, and unnecessary development files.
 
 ---
 
 ## Testing
 
-ResumeX has undergone manual development testing
-and live deployment verification.
+ResumeX has undergone iterative manual development
+and functional regression testing.
 
 ### Functional Testing Areas
 
 | Module | Test Coverage |
 | --- | --- |
-| Authentication | Registration, login, session and logout |
+| Authentication | Registration, login, Remember Me and logout |
 | Dashboard | Navigation, statistics and resume access |
 | Resume Builder | Resume creation and editing |
 | Dynamic Forms | Adding and removing resume entries |
-| Templates | Template selection and rendering |
-| Customization | Fonts, colors, spacing and layout |
-| Live Preview | Real-time resume updates |
-| ATS Analysis | Resume score and keyword analysis |
+| Custom Sections | Creation, renaming, editing and removal |
+| Skills | Newline separation and comma preservation |
+| Templates | Selection and rendering of 10 templates |
+| Global Customization | Fonts, colors, spacing and margins |
+| Section Editor | Individual section editing |
+| Text Formatting | Selected text and whole-section formatting |
+| Bullet Formatting | Shape, size, color, indentation and spacing |
+| Text Spacing | Letter, word, line and paragraph spacing |
+| Text Alignment | Left, center, right and justify |
+| Indentation | Left, right, first-line and hanging indentation |
+| Formatting Toolbar | Expandable panels and selection handling |
+| Live Preview | Real-time content and formatting updates |
+| Preview Stability | Scroll preservation during section editing |
+| ATS Analysis | Resume scoring and keyword analysis |
+| Professional Review | Resume quality and improvement feedback |
+| Content Assistant | Content and skill suggestions |
 | Validation | Resume information checks |
-| PDF Export | Design and text-based PDF generation |
-| Pagination | Multi-page resume handling |
+| Design PDF | High-resolution visual document generation |
+| ATS PDF | Selectable text and formatting translation |
+| ATS Section Manager | Independent ordering and visibility |
+| Pagination | Multi-page A4 document handling |
+| PDF Import | Text extraction and resume data transfer |
 | Resume Management | Create, edit, duplicate and delete |
-| Version History | Version management and restoration |
+| Version History | Saving, previewing and restoring versions |
 | Backup | Backup export and restoration |
 | Profile Settings | Profile and account preferences |
 | Responsive Design | Desktop and mobile layouts |
-| Deployment | GitHub Pages and automatic redeployment |
+| Code Quality | JavaScript syntax and dependency review |
+| Signed Text Spacing | Positive and negative spacing values |
+| Signed Bullet Formatting | Positive and negative bullet indentation and spacing |
+| Signed Indentation | Four signed indentation controls |
+| Default Style Overrides | Removal of inherited bold and italic |
+| Individual Entry Spacing | Entry spacing in supported sections |
+| Global Heading Spacing | Resume-wide heading spacing |
+| Global Entry Spacing | Resume-wide entry spacing |
+| Global Alignment | Four global text alignment options |
+| Global Indentation | Four global indentation controls |
+| Certificate Bullets | Marker shape, size, color, spacing and indentation |
+| Formatting Priority | Individual settings over corresponding global settings |
+| ATS Formatting Integration | Supported global and individual formatting |
+| ATS Certificate Bullets | Custom certificate marker rendering |
+| PDF Consistency | Preview and downloaded document consistency |
 
-### Deployment Verification
+### Regression Testing
 
-- Initial GitHub Pages deployment completed successfully.
-- Subsequent CSS changes were committed and pushed.
-- Automatic redeployment completed successfully.
-- Updated live application was manually verified.
+Regression testing has focused on:
 
-Testing has primarily been performed manually.
+- Existing feature compatibility
+- Resume data persistence
+- Template switching
+- Advanced formatting persistence
+- Custom section integration
+- PDF generation
+- Multi-page pagination
+- Skills separation
+- Responsive layout behavior
+- Browser console cleanup
+
+### Latest Development Test Results
+
+The following manual test groups were reported as
+passed during iterative project development.
+
+| Test Group | Reported Result |
+| --- | --- |
+| Advanced Formatting Regression | 62 / 62 passed |
+| Pagination Stability | 14 / 14 passed |
+| Application Regression | 76 / 76 passed |
+| Signed Text Spacing | 10 / 10 passed |
+| Global Alignment and Indentation | 16 / 16 passed |
+| Certificate Bullet Formatting | 13 / 13 passed |
+| Final ATS Formatting Integration | 23 / 23 passed |
+
+These results represent developer-reported manual
+functional testing during different development stages.
+
+Test groups may contain overlapping scenarios and
+should not be interpreted as a count of unique
+automated test cases.
+
+### Final ATS Formatting Regression
+
+The final ATS formatting test group covered:
+
+1. Global font family and size
+2. Global theme color
+3. Global page margin
+4. Global section and heading spacing
+5. Global entry spacing
+6. Individual entry spacing
+7. Negative letter and word spacing
+8. Negative paragraph spacing
+9. Reduced line height
+10. Four signed indentation controls
+11. Four alignment options
+12. Individual formatting priority
+13. Remove default bold and italic
+14. Certificate bullet customization
+15. Numbered and alphabetical certificates
+16. Existing project and experience bullets
+17. Custom section formatting
+18. Independent ATS section management
+19. Multi-page A4 document generation
+20. Selectable PDF text
+21. ATS preview and download consistency
+22. Normal resume preview compatibility
+23. Normal PDF compatibility
+
+All 23 scenarios were reported as passed by
+the project developer.
+
+### Testing Approach
+
+Testing has primarily been performed manually during development.
+
 A dedicated automated testing suite is not included.
+
+The latest deployment should be verified after pushing
+the final local changes to GitHub.
 
 ---
 
@@ -1134,46 +2086,104 @@ ResumeX demonstrates practical implementation of:
 
 - Modular frontend application architecture
 - Dynamic DOM manipulation
-- Client-side form management
+- Client-side state management
+- Dynamic form generation
 - Browser-based authentication demonstrations
 - User-specific data persistence
 - Dynamic resume template rendering
+- Custom resume section management
 - Real-time document preview
-- Customizable document layouts
+- Selection-aware rich text editing
+- Character-level formatting
+- Paragraph-level formatting
+- Advanced bullet customization
+- Certificate bullet formatting
+- Signed character and paragraph spacing
+- Signed indentation controls
+- Explicit inherited style overrides
+- Individual entry spacing
+- Global heading and entry spacing
+- Global alignment and indentation
+- Formatting inheritance and override management
+- Supported formatting translation into ATS PDFs
+- Independent ATS export configuration
 - Rule-based ATS scoring
 - Job description keyword analysis
-- PDF document generation
-- Text-based PDF export
+- High-resolution PDF generation
+- Selectable text-based PDF generation
 - Multi-page A4 pagination
+- PDF text extraction
 - Resume version management
 - Backup and restore functionality
 - Responsive web application design
 - Git version control
 - GitHub Pages deployment
-- Automatic deployment through GitHub Actions
 
 The project demonstrates how a feature-rich application
-can be developed using core frontend technologies
-without relying on a frontend framework.
+can be developed using core frontend technologies without
+relying on a frontend framework.
 
 ---
 
 ## Limitations
 
-The current version of ResumeX has the following limitations:
+The current frontend-only version has the following limitations:
+
+### Authentication and Security
 
 - No backend server or centralized database.
 - Authentication is browser-based and not production-secure.
-- Resume data is stored locally in the browser.
+- Client-side password hashing does not replace secure server-side authentication.
+- Browser storage is not a secure credential or sensitive-data vault.
+
+### Data Management
+
+- Resume data is stored locally within the browser.
 - No automatic cross-device synchronization.
 - Browser storage limits may affect available storage.
 - Clearing browser data may remove saved information.
+- Advanced formatting may not be fully included in backups or version snapshots.
+- Editing previously formatted text may require reapplying some formatting.
+
+### Advanced Formatting
+
+- Extreme negative spacing can cause content overlap.
+- Reduced line height may affect readability.
+- Large indentation values may reduce available content width.
+- Some formatting settings depend on the original field content.
+- Editing or rearranging entries may require formatting adjustments.
+- Individual formatting support depends on the selected field.
+- Advanced formatting undo and redo are not fully implemented.
+- Advanced formatting backup and version restoration are limited.
+
+### ATS Analysis
+
 - ATS analysis uses internal rule-based evaluation.
-- ATS scores do not guarantee employer acceptance.
+- No external AI service is integrated.
+- ATS scores do not guarantee employer acceptance or shortlisting.
+- Grouped skill entries may affect skill-count-based scoring.
+
+### PDF Processing
+
 - Design PDFs are image-based and may not be machine-readable.
-- PDF import accuracy depends on the original document.
+- ATS PDFs may use substitute fonts supported by the PDF library.
+- ATS PDFs do not reproduce every visual template element.
+- Some browser font families map to Times, Helvetica, or Courier.
+- Font weights may map to available normal and bold PDF styles.
+- Some personal information uses fixed default PDF font sizes.
+- Center or right-aligned bullet markers may not follow text positioning exactly.
+- Extreme signed spacing values may affect PDF layout and pagination.
+- Selectable PDF text does not guarantee compatibility with every employer ATS.
+- PDF import accuracy depends on the original document structure.
+- Scanned PDFs without readable text require separate OCR processing.
+- Wrapped PDF text may require manual correction after importing.
 - External PDF libraries may require an internet connection.
-- No automated testing suite is included.
+
+### Testing
+
+- Testing is primarily manual.
+- No dedicated automated testing suite is included.
+- Compatibility with every browser and recruitment system is not guaranteed.
 
 These limitations reflect the intentional frontend-only
 scope of the project.
@@ -1182,16 +2192,12 @@ scope of the project.
 
 ## Future Enhancements
 
-The current frontend version is complete.
+Potential enhancements for a separate future version include:
 
-Possible future enhancements for a separate full-stack
-version include:
-
-- Backend API integration
-- FastAPI or Django backend
+- FastAPI or Django backend integration
 - PostgreSQL database integration
 - Secure server-side authentication
-- Password hashing
+- Production-grade password hashing
 - Email verification
 - Password recovery
 - Cloud-based resume storage
@@ -1201,11 +2207,20 @@ version include:
 - Additional resume templates
 - Cover letter generation
 - Public resume sharing links
+- Vector-based design PDF generation
+- Advanced formatting undo and redo
+- Complete formatting backup and version restoration
+- OCR-based scanned PDF import
 - Automated testing
 - Enhanced accessibility
+- Optional three-panel professional builder workspace
+- Dedicated feature navigation and collapsible editor panels
+- Resizable editor and preview workspaces
+- Expanded PDF font embedding
+- Improved advanced formatting compatibility
 
-These enhancements are potential future improvements
-and are not required for the current version.
+These enhancements are optional future improvements
+and are not required for the current frontend version.
 
 ---
 
@@ -1213,19 +2228,47 @@ and are not required for the current version.
 
 Developing ResumeX provided practical experience in:
 
+### Frontend Development
+
 - Building a complete frontend web application
-- Structuring HTML pages using semantic elements
+- Structuring semantic HTML pages
 - Designing responsive interfaces using CSS
 - Implementing application logic using Vanilla JavaScript
-- Managing complex DOM interactions
-- Handling browser storage and application state
 - Creating reusable JavaScript modules
+- Managing complex DOM interactions
 - Developing dynamic form interfaces
-- Implementing document customization
+
+### Application Engineering
+
+- Managing browser storage and application state
+- Implementing client-side authentication demonstrations
+- Developing dynamic template systems
+- Implementing custom section management
+- Building selection-aware text formatting
+- Managing character-level and paragraph-level styles
+- Implementing signed numerical formatting controls
+- Managing global and individual formatting priorities
+- Implementing explicit inherited style overrides
+- Managing entry-level spacing
+- Developing global alignment and indentation controls
+- Maintaining compatibility across multiple application modules
+
+### Document Processing
+
 - Generating downloadable PDF documents
-- Managing multi-page document layouts
+- Managing multi-page A4 layouts
+- Rendering high-resolution document images
+- Generating selectable PDF text
+- Implementing PDF text extraction
+- Handling document formatting and pagination
+
+### Development Workflow
+
 - Debugging frontend application issues
-- Testing application functionality
+- Performing manual functional testing
+- Reviewing JavaScript syntax
+- Cleaning unused dependencies
+- Managing project structure
 - Using Git for version control
 - Publishing source code on GitHub
 - Deploying applications using GitHub Pages
@@ -1281,14 +2324,71 @@ Special thanks to the developers and communities behind:
 
 ## Project Status
 
-**Completed and Successfully Deployed**
+**Frontend Development Completed**
 
 ResumeX is a completed frontend portfolio project
-developed using HTML, CSS, and Vanilla JavaScript.
+developed using HTML5, CSS3, and Vanilla JavaScript.
 
-The application is available online through GitHub Pages
-and supports automatic deployment whenever updates are
-pushed to the main branch.
+The project includes professional resume creation,
+advanced document customization, custom resume sections,
+rule-based ATS analysis, resume management, PDF import,
+and multiple document export formats.
+
+The application uses GitHub Pages for hosting and supports
+redeployment when updates are pushed to the configured branch.
+
+### Final Feature Status
+
+| Development Area | Status |
+| --- | --- |
+| Authentication Demonstration | Completed |
+| Dashboard and Resume Management | Completed |
+| Dynamic Resume Builder | Completed |
+| 10 Professional Templates | Completed |
+| Custom Resume Sections | Completed |
+| Enter-Based Skills Management | Completed |
+| Real-Time Multi-Page Preview | Completed |
+| Advanced Character Formatting | Completed |
+| Advanced Bullet Formatting | Completed |
+| Certificate Bullet Formatting | Completed |
+| Signed Text Spacing | Completed |
+| Signed Indentation | Completed |
+| Default Style Overrides | Completed |
+| Individual Entry Spacing | Completed |
+| Global Heading and Entry Spacing | Completed |
+| Global Alignment and Indentation | Completed |
+| ATS Analysis and Keyword Matching | Completed |
+| Professional Review | Completed |
+| Content Assistant | Completed |
+| PDF Resume Import | Completed |
+| High-Resolution Design PDF | Completed |
+| Text-Based ATS PDF | Completed |
+| ATS Formatting Integration | Completed |
+| Version History | Completed |
+| Basic Backup and Restore | Completed |
+| Responsive Application Design | Completed |
+| Development Regression Testing | Completed |
+| Final Documentation | Updated |
+| Latest GitHub Deployment Verification | Pending |
+| Final Live Website Testing | Pending |
+
+### Scope Decisions
+
+The following optional enhancements were intentionally
+deferred to preserve the completed frontend project scope:
+
+- Vector-based visual template PDF generation
+- Dedicated advanced formatting undo and redo
+- Complete advanced formatting backup integration
+- Three-panel professional workspace redesign
+- Backend and database integration
+
+The existing resume builder interface remains in use.
+
+ResumeX is complete within its intended frontend
+portfolio scope. Final repository updates and live
+deployment verification should be performed before
+announcing the latest release.
 
 ---
 
@@ -1296,7 +2396,7 @@ pushed to the main branch.
 
 ### ResumeX – Smart Resume Builder
 
-Build. Customize. Analyze. Export.
+**Build. Customize. Analyze. Export.**
 
 Developed by Mallipudi Hema Sai Phanendra
 

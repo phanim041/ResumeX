@@ -1246,6 +1246,5 @@
     window.refreshResumeAnalytics = updateAnalytics;
 
 
-    console.log("ResumeX Advanced Dashboard Analytics initialized.");
 
 })();

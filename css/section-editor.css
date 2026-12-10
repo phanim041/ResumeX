@@ -1,0 +1,327 @@
+/* =========================================
+   RESUMEX - INDIVIDUAL SECTION EDITOR
+   PHASE 14.3.2 - GROUPED ENTRY EDITOR
+========================================= */
+
+/* =========================================
+   EDIT SECTION BUTTON
+========================================= */
+
+.rx-section-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin-top: 10px;
+    border: 1px solid #3157d5;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #3157d5;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.rx-section-edit-button:hover,
+.rx-section-edit-button.active {
+    background: #3157d5;
+    color: #ffffff;
+}
+
+.rx-section-edit-button:focus-visible {
+    outline: 2px solid #3157d5;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   HIDE ORIGINAL FIELDS AND ENTRY CARDS
+========================================= */
+
+.rx-original-field-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   EDITOR PANEL
+========================================= */
+
+.rx-section-editor {
+    margin: 12px 0;
+    padding: 16px;
+    background: #f8faff;
+    border: 1px solid #dbe4ff;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.rx-section-editor[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   EDITOR HEADER
+========================================= */
+
+.rx-section-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.rx-section-editor-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #182238;
+}
+
+.rx-section-editor-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #64748b;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.rx-section-editor-close:hover {
+    background: #e8edf5;
+    color: #182238;
+}
+
+/* =========================================
+   GROUPED DYNAMIC ENTRY
+========================================= */
+
+.rx-editor-entry {
+    margin-bottom: 16px;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.rx-editor-entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #dbe2ea;
+}
+
+.rx-editor-entry-header h4 {
+    margin: 0;
+    color: #182238;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rx-editor-entry-body {
+    padding: 14px;
+}
+
+.rx-editor-entry-body .rx-section-editor-field:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   ENTRY REMOVE BUTTON
+========================================= */
+
+.rx-editor-entry-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.rx-editor-entry-remove:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.rx-editor-entry-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rx-editor-entry-remove:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   EDITOR FIELDS
+========================================= */
+
+.rx-section-editor-field {
+    margin-bottom: 14px;
+}
+
+.rx-section-editor-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.rx-section-editor-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 75px;
+    padding: 10px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #182238;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.rx-section-editor-field textarea:focus {
+    outline: none;
+    border-color: #3157d5;
+    box-shadow: 0 0 0 3px #edf2ff;
+}
+
+.rx-section-editor-field textarea[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   HIDE UNNECESSARY MESSAGES
+========================================= */
+
+.rx-section-editor .rx-section-editor-description,
+.rx-section-editor .rx-rich-text-footer,
+.rx-section-editor .rx-format-status {
+    display: none !important;
+}
+
+/* =========================================
+   RICH TEXT EDITOR
+========================================= */
+
+.rx-section-editor .rx-rich-text-container {
+    margin: 0;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.rx-section-editor .rx-rich-text-content {
+    min-height: 100px;
+    padding: 12px;
+}
+
+.rx-section-editor .rx-rich-text-content[aria-multiline="false"] {
+    min-height: 45px;
+}
+
+.rx-section-editor .rx-format-toolbar {
+    margin: 0;
+    padding: 8px;
+}
+
+/* =========================================
+   DONE BUTTON
+========================================= */
+
+.rx-section-editor-done {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 15px;
+    background: #3157d5;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.rx-section-editor-done:hover {
+    background: #2446bd;
+}
+
+.rx-section-editor-done:focus-visible {
+    outline: 2px solid #3157d5;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   EMPTY SECTION
+========================================= */
+
+.rx-section-editor-empty {
+    margin: 0;
+    padding: 15px;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .rx-section-editor {
+        margin: 10px 0;
+        padding: 12px;
+    }
+
+    .rx-section-editor-header {
+        margin-bottom: 12px;
+    }
+
+    .rx-editor-entry-header {
+        padding: 10px;
+    }
+
+    .rx-editor-entry-body {
+        padding: 10px;
+    }
+
+    .rx-section-editor-field {
+        margin-bottom: 12px;
+    }
+
+    .rx-section-editor .rx-rich-text-content {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .rx-section-editor-done {
+        padding: 12px;
+    }
+
+}

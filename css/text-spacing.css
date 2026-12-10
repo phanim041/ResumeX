@@ -1,0 +1,286 @@
+
+/* =====================================================
+   RESUMEX - ADVANCED TEXT SPACING
+   PHASE 15.1.7.5 - ENTRY SPACING
+===================================================== */
+
+/* SPACING CONTAINER */
+
+.rx-spacing-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid #dbe2ea;
+    box-sizing: border-box;
+}
+
+/* HEADING */
+
+.rx-spacing-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+/* INPUT GRID */
+
+.rx-spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* LABELS */
+
+.rx-spacing-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* NUMBER INPUTS */
+
+.rx-spacing-grid input {
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #182238;
+    font-family: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.rx-spacing-grid input:focus {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 2px rgba(49, 87, 213, 0.12);
+}
+
+.rx-spacing-grid input::placeholder {
+    color: #94a3b8;
+}
+
+/* ACTION BUTTONS */
+
+.rx-spacing-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rx-spacing-actions button {
+    min-height: 34px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* APPLY BUTTON */
+
+.rx-spacing-actions .rx-spacing-apply {
+    background: #3157d5;
+    border: 1px solid #3157d5;
+    color: #ffffff;
+}
+
+.rx-spacing-actions .rx-spacing-apply:hover {
+    background: #2446bd;
+    border-color: #2446bd;
+}
+
+/* RESET BUTTON */
+
+.rx-spacing-actions .rx-spacing-reset {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+.rx-spacing-actions .rx-spacing-reset:hover {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #dc2626;
+}
+
+/* DISABLED CONTROLS */
+
+.rx-spacing-controls input:disabled,
+.rx-spacing-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* STATUS MESSAGE */
+
+.rx-spacing-status {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.rx-spacing-status:empty {
+    display: none;
+}
+
+/* PREVIEW CHARACTER SPACING */
+
+#resumePreview [data-rx-spacing="true"] {
+    display: inline;
+}
+
+
+/* =====================================================
+   INDEPENDENT PARAGRAPH AND BULLET SPACING
+===================================================== */
+
+#resumePreview [style*="--rx-paragraph-spacing:"] {
+    margin-bottom:
+        var(--rx-paragraph-spacing, 0px) !important;
+}
+
+#resumePreview li[data-rx-custom-bullet="true"] {
+    margin-bottom: calc(
+        var(--rx-bullet-spacing, 0px) +
+        var(--rx-paragraph-spacing, 0px)
+    ) !important;
+}
+
+
+/* =====================================================
+   ADVANCED ENTRY SPACING CONTROLS
+===================================================== */
+
+.rx-entry-spacing-control {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding-top: 10px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.rx-entry-spacing-control[hidden] {
+    display: none !important;
+}
+
+.rx-entry-spacing-control label {
+    flex: 1;
+    min-width: 0;
+}
+
+.rx-entry-spacing-control input {
+    width: 100%;
+}
+
+.rx-entry-spacing-reset {
+    min-height: 35px;
+    padding: 7px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: #475569;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.rx-entry-spacing-reset:hover {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #dc2626;
+}
+
+
+/* =====================================================
+   LIVE PREVIEW ENTRY SPACING
+===================================================== */
+
+#resumePreview .preview-entry[data-rx-entry-spacing="true"] {
+
+    margin-bottom:
+        var(--rx-entry-spacing, 0px) !important;
+
+}
+
+
+/* =====================================================
+   PRINT AND PDF COMPATIBILITY
+===================================================== */
+
+@media print {
+
+    #resumePreview [style*="--rx-paragraph-spacing:"] {
+        margin-bottom:
+            var(--rx-paragraph-spacing, 0px) !important;
+    }
+
+    #resumePreview li[data-rx-custom-bullet="true"] {
+        margin-bottom: calc(
+            var(--rx-bullet-spacing, 0px) +
+            var(--rx-paragraph-spacing, 0px)
+        ) !important;
+    }
+
+    #resumePreview .preview-entry[data-rx-entry-spacing="true"] {
+        margin-bottom:
+            var(--rx-entry-spacing, 0px) !important;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .rx-spacing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .rx-spacing-actions button {
+        flex: 1;
+    }
+
+    .rx-entry-spacing-control {
+        gap: 8px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .rx-spacing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rx-entry-spacing-control {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rx-entry-spacing-reset {
+        width: 100%;
+    }
+
+}

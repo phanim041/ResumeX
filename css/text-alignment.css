@@ -1,0 +1,262 @@
+
+/* =========================================================
+   RESUMEX - ADVANCED ALIGNMENT AND INDENTATION
+   PHASE 15.1.7.3 - NEGATIVE INDENTATION SUPPORT
+========================================================= */
+
+.rx-alignment-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px solid #dbe3ef;
+    position: relative;
+}
+
+.rx-alignment-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.rx-alignment-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.rx-alignment-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 52px;
+    padding: 8px 4px;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.rx-alignment-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.rx-alignment-button:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+
+.rx-alignment-button.active {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.rx-alignment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.rx-alignment-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.rx-alignment-grid input {
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #182238;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.rx-alignment-grid input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.rx-alignment-reset {
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rx-alignment-reset:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+.rx-alignment-controls button:disabled,
+.rx-alignment-controls input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rx-alignment-status {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.rx-alignment-status:empty {
+    display: none;
+}
+
+
+/* =====================================
+   LIVE PREVIEW ALIGNMENT
+===================================== */
+
+#resumePreview [data-rx-alignment="true"] {
+
+    text-align: var(--rx-text-align, inherit) !important;
+
+    text-align-last: auto !important;
+
+    text-justify: inter-word;
+
+    word-break: normal !important;
+
+    overflow-wrap: break-word !important;
+
+    hyphens: auto;
+
+    text-wrap: pretty;
+
+}
+
+
+/* =====================================
+   POSITIVE AND NEGATIVE INDENTATION
+===================================== */
+
+#resumePreview [data-rx-indentation="true"] {
+
+    /* Calculate total left indentation */
+
+    --rx-effective-left: calc(
+        var(--rx-base-padding-left, 0px) +
+        var(--rx-left-indent, 0px) +
+        var(--rx-hanging-indent, 0px)
+    );
+
+
+    /* Calculate total right indentation */
+
+    --rx-effective-right: calc(
+        var(--rx-base-padding-right, 0px) +
+        var(--rx-right-indent, 0px)
+    );
+
+
+    /* Positive indentation uses padding */
+
+    padding-left: max(
+        0px,
+        var(--rx-effective-left)
+    ) !important;
+
+    padding-right: max(
+        0px,
+        var(--rx-effective-right)
+    ) !important;
+
+
+    /* Negative indentation uses margins */
+
+    margin-left: calc(
+        var(--rx-base-margin-left, 0px) +
+        min(0px, var(--rx-effective-left))
+    ) !important;
+
+    margin-right: calc(
+        var(--rx-base-margin-right, 0px) +
+        min(0px, var(--rx-effective-right))
+    ) !important;
+
+
+    /* First-line and hanging indentation */
+
+    text-indent: calc(
+        var(--rx-base-text-indent, 0px) +
+        var(--rx-first-line-indent, 0px) -
+        var(--rx-hanging-indent, 0px)
+    ) !important;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================
+   CUSTOM BULLET COMPATIBILITY
+===================================== */
+
+#resumePreview li[data-rx-custom-bullet="true"][data-rx-alignment="true"] {
+
+    overflow-wrap: anywhere;
+
+}
+
+#resumePreview li[data-rx-indentation="true"]::before {
+
+    text-indent: 0 !important;
+
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .rx-alignment-controls {
+        position: relative;
+        top: auto;
+    }
+
+    .rx-alignment-grid {
+        gap: 8px;
+    }
+
+    .rx-alignment-button {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .rx-alignment-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

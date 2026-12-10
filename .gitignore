@@ -1,3 +1,7 @@
+# =====================================
+# RESUMEX - GIT IGNORE
+# =====================================
+
 # Operating system files
 .DS_Store
 Thumbs.db
@@ -6,15 +10,20 @@ desktop.ini
 # Editor settings
 .vscode/
 .idea/
+*.swp
+*.swo
 
 # Temporary files
 *.tmp
 *.temp
 *.log
+*.bak
+*.old
 
 # Environment files
 .env
 .env.*
+!.env.example
 
 # Dependencies
 node_modules/
@@ -22,7 +31,27 @@ node_modules/
 # Compressed files
 *.zip
 *.rar
+*.7z
+
+# Temporary development utilities
+update-*.html
+cleanup-*.html
+test-*.html
 
 # Private resume exports and backups
 *.pdf
 backups/
+exports/
+downloads/
+
+# Testing and coverage
+coverage/
+test-results/
+playwright-report/
+
+# Build directories
+dist/
+build/
+
+# Browser cache
+.cache/

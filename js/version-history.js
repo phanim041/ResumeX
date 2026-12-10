@@ -437,7 +437,7 @@
                     <p>
                         ${escapeHTML(
                             Array.isArray(data.skills)
-                                ? data.skills.join(", ")
+                                ? data.skills.join("\n")
                                 : ""
                         ) || "No skills added."}
                     </p>

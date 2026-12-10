@@ -1,7 +1,6 @@
-
 /* ==========================================
    RESUMEX - RESUME CONTENT ASSISTANT
-   Phase 10.3 - Optimized Version
+   Dynamic Custom Section Support
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -19,7 +18,6 @@ function initializeContentAssistant() {
         return;
     }
 
-    // Prevent duplicate initialization
     if (document.getElementById("contentAssistant")) {
         return;
     }
@@ -119,6 +117,7 @@ function initializeContentAssistant() {
 
 
     const actionVerbs = [
+
         "Developed",
         "Designed",
         "Implemented",
@@ -135,11 +134,57 @@ function initializeContentAssistant() {
         "Collaborated",
         "Delivered",
         "Managed"
+
     ];
 
 
     /* ======================================
-       2. ADD ASSISTANT STYLES
+       2. CUSTOM SECTION SELECTORS
+    ====================================== */
+
+    const descriptionSelectors = [
+
+        ".exp-description",
+
+        ".project-description",
+
+        ".edu-description",
+
+        '#customResumeSections textarea[data-field="description"]'
+
+    ].join(", ");
+
+
+    const duplicateSelectors = [
+
+        "#summary",
+
+        "#skills",
+
+        ".exp-description",
+
+        ".project-description",
+
+        ".edu-description",
+
+        ".cert-name",
+
+        ".cert-organization",
+
+        '#customResumeSections [data-field="title"]',
+
+        '#customResumeSections [data-field="subtitle"]',
+
+        '#customResumeSections [data-field="description"]'
+
+    ].join(", ");
+
+
+    let improvedBullet = "";
+
+
+    /* ======================================
+       3. ADD ASSISTANT STYLES
     ====================================== */
 
     function addAssistantStyles() {
@@ -207,6 +252,7 @@ function initializeContentAssistant() {
                 background: #ffffff;
                 color: #1e293b;
                 font-size: 13px;
+                box-sizing: border-box;
             }
 
             .assistant-example {
@@ -341,6 +387,7 @@ function initializeContentAssistant() {
                 background: #fff7ed;
                 color: #9a3412;
                 font-size: 12px;
+                overflow-wrap: anywhere;
             }
 
             @media (max-width: 600px) {
@@ -363,7 +410,7 @@ function initializeContentAssistant() {
 
 
     /* ======================================
-       3. CREATE ASSISTANT PANEL
+       4. CREATE ASSISTANT PANEL
     ====================================== */
 
     function createAssistantPanel() {
@@ -383,6 +430,7 @@ function initializeContentAssistant() {
         const panel = document.createElement("article");
 
         panel.className = "content-assistant";
+
         panel.id = "contentAssistant";
 
         panel.innerHTML = `
@@ -404,26 +452,39 @@ function initializeContentAssistant() {
                 <h3>1. Professional Summary Suggestions</h3>
 
                 <p>
-                    Select your target role to see a sample professional summary.
-                    Edit the example to reflect your real experience and skills.
+                    Select your target role to see a sample professional
+                    summary. Edit the example to reflect your real
+                    experience and skills.
                 </p>
 
                 <select class="assistant-select" id="assistantRole">
 
                     <option>Python Developer</option>
+
                     <option>Frontend Developer</option>
+
                     <option>Full Stack Developer</option>
+
                     <option>Backend Developer</option>
+
                     <option>JavaScript Developer</option>
+
                     <option>Software Developer</option>
 
                 </select>
 
-                <div class="assistant-example" id="summaryExample"></div>
+                <div
+                    class="assistant-example"
+                    id="summaryExample"
+                ></div>
 
                 <div class="assistant-actions">
 
-                    <button type="button" class="assistant-button" id="useSummaryExample">
+                    <button
+                        type="button"
+                        class="assistant-button"
+                        id="useSummaryExample"
+                    >
                         Use This Example
                     </button>
 
@@ -437,15 +498,21 @@ function initializeContentAssistant() {
                 <h3>2. Action Verb Suggestions</h3>
 
                 <p>
-                    Start your project and experience bullet points with
-                    strong action verbs.
+                    Start your project, experience and custom section
+                    bullet points with strong action verbs.
                 </p>
 
-                <div class="assistant-chips" id="actionVerbList"></div>
+                <div
+                    class="assistant-chips"
+                    id="actionVerbList"
+                ></div>
 
                 <p class="assistant-tip">
+
                     Select a verb to insert it into the description
-                    field you last clicked.
+                    field you last clicked. Custom section descriptions
+                    are also supported.
+
                 </p>
 
             </div>
@@ -456,8 +523,8 @@ function initializeContentAssistant() {
                 <h3>3. Bullet Point Writing Helper</h3>
 
                 <p>
-                    Describe what you actually did. The helper will organize
-                    your statement into a clearer resume bullet.
+                    Describe what you actually did. The helper will
+                    organize your statement into a resume bullet.
                 </p>
 
                 <input
@@ -469,19 +536,30 @@ function initializeContentAssistant() {
 
                 <div class="assistant-actions">
 
-                    <button type="button" class="assistant-button" id="improveBullet">
+                    <button
+                        type="button"
+                        class="assistant-button"
+                        id="improveBullet"
+                    >
                         Improve Bullet Point
                     </button>
 
                 </div>
 
-                <div class="assistant-result" id="bulletResult">
+                <div
+                    class="assistant-result"
+                    id="bulletResult"
+                >
                     Your improved bullet point will appear here.
                 </div>
 
                 <div class="assistant-actions">
 
-                    <button type="button" class="assistant-button secondary" id="copyBullet">
+                    <button
+                        type="button"
+                        class="assistant-button secondary"
+                        id="copyBullet"
+                    >
                         Copy Bullet
                     </button>
 
@@ -495,15 +573,23 @@ function initializeContentAssistant() {
                 <h3>4. Role-Based Skills Suggestions</h3>
 
                 <p>
-                    Select relevant skills and add them to your existing
-                    skills list.
+                    Select relevant skills and add them to your
+                    existing skills list. Only select skills you
+                    actually possess.
                 </p>
 
-                <div class="assistant-skill-list" id="skillSuggestions"></div>
+                <div
+                    class="assistant-skill-list"
+                    id="skillSuggestions"
+                ></div>
 
                 <div class="assistant-actions">
 
-                    <button type="button" class="assistant-button" id="addSelectedSkills">
+                    <button
+                        type="button"
+                        class="assistant-button"
+                        id="addSelectedSkills"
+                    >
                         Add Selected Skills
                     </button>
 
@@ -514,29 +600,38 @@ function initializeContentAssistant() {
 
             <div class="assistant-section">
 
-                <h3>5. Achievement Writing Tips</h3>
+                <h3>5. Result-Oriented Writing Tips</h3>
 
                 <div class="assistant-tip">
 
-                    Whenever possible, describe the result of your work
-                    using real numbers.
+                    Whenever possible, describe the result of your
+                    work using real numbers.
 
                     <br><br>
 
                     Examples:
 
                     <br>
+
                     • Developed 3 responsive web pages for a project.
 
                     <br>
+
                     • Reduced manual steps from 5 to 2 through automation.
 
                     <br>
+
                     • Collaborated with a team of 4 members.
 
                     <br><br>
 
-                    Only include numbers and results that you can honestly support.
+                    Apply these tips to projects, internships,
+                    experience and relevant custom sections.
+
+                    <br><br>
+
+                    Only include numbers and results that you can
+                    honestly support.
 
                 </div>
 
@@ -548,19 +643,27 @@ function initializeContentAssistant() {
                 <h3>6. Duplicate Phrase Checker</h3>
 
                 <p>
-                    Check your summary, skills, achievements, projects and
-                    experience descriptions for repeated phrases.
+                    Check your summary, skills, education, projects,
+                    experience, certifications and custom sections
+                    for repeated phrases.
                 </p>
 
                 <div class="assistant-actions">
 
-                    <button type="button" class="assistant-button" id="checkDuplicates">
+                    <button
+                        type="button"
+                        class="assistant-button"
+                        id="checkDuplicates"
+                    >
                         Check Resume Content
                     </button>
 
                 </div>
 
-                <div id="duplicateResults" class="assistant-result">
+                <div
+                    id="duplicateResults"
+                    class="assistant-result"
+                >
                     Click the button to check for repeated phrases.
                 </div>
 
@@ -576,19 +679,32 @@ function initializeContentAssistant() {
                     ✓ Use clear and professional language.
 
                     <br>
+
                     ✓ Start bullets with action verbs.
 
                     <br>
+
                     ✓ Mention relevant technologies.
 
                     <br>
+
                     ✓ Include measurable results when available.
 
                     <br>
+
                     ✓ Avoid unsupported claims.
 
                     <br>
+
                     ✓ Keep descriptions concise and easy to scan.
+
+                    <br>
+
+                    ✓ Give custom sections clear and relevant headings.
+
+                    <br>
+
+                    ✓ Remove empty or unnecessary sections.
 
                 </div>
 
@@ -596,32 +712,77 @@ function initializeContentAssistant() {
 
         `;
 
-        summaryCard.insertAdjacentElement("afterend", panel);
+        summaryCard.insertAdjacentElement(
+            "afterend",
+            panel
+        );
 
     }
 
 
     /* ======================================
-       4. SUMMARY EXAMPLES
+       5. TRIGGER BUILDER UPDATE
+    ====================================== */
+
+    function notifyFieldChange(field) {
+
+        if (!field) {
+            return;
+        }
+
+        field.dispatchEvent(
+
+            new Event("input", {
+
+                bubbles: true
+
+            })
+
+        );
+
+    }
+
+
+    /* ======================================
+       6. SUMMARY EXAMPLES
     ====================================== */
 
     function showSummaryExample() {
 
-        const role = document.getElementById("assistantRole").value;
+        const roleField = document.getElementById(
+            "assistantRole"
+        );
 
-        document.getElementById("summaryExample").textContent =
-            roleSuggestions[role].summary;
+        const example = document.getElementById(
+            "summaryExample"
+        );
+
+        if (!roleField || !example) {
+            return;
+        }
+
+        const suggestion = roleSuggestions[roleField.value];
+
+        example.textContent = suggestion
+            ? suggestion.summary
+            : "";
 
     }
 
 
     /* ======================================
-       5. ACTION VERBS
+       7. ACTION VERB SUGGESTIONS
     ====================================== */
 
     function showActionVerbs() {
 
-        const container = document.getElementById("actionVerbList");
+        const container = document.getElementById(
+            "actionVerbList"
+        );
+
+        if (!container) {
+            return;
+        }
 
         container.innerHTML = "";
 
@@ -630,7 +791,9 @@ function initializeContentAssistant() {
             const button = document.createElement("button");
 
             button.type = "button";
+
             button.className = "assistant-chip";
+
             button.textContent = verb;
 
             button.addEventListener("click", function () {
@@ -646,54 +809,117 @@ function initializeContentAssistant() {
     }
 
 
+    /* ======================================
+       8. INSERT ACTION VERB
+    ====================================== */
+
     function insertActionVerb(verb) {
 
         const target = window.resumeAssistantTarget;
 
-        if (!target || !document.contains(target)) {
+        if (
 
-            alert("First click a project, education or experience description field.");
+            !target ||
+
+            !resumeForm.contains(target) ||
+
+            !target.matches(descriptionSelectors) ||
+
+            target.disabled ||
+
+            target.readOnly
+
+        ) {
+
+            alert(
+                "First click an education, project, experience or custom section description field."
+            );
 
             return;
 
         }
 
-        const start = target.selectionStart ?? target.value.length;
-        const end = target.selectionEnd ?? target.value.length;
+        const start = target.selectionStart
+            ?? target.value.length;
 
-        const before = target.value.substring(0, start);
+        const end = target.selectionEnd
+            ?? target.value.length;
+
+        const before = target.value.substring(
+            0,
+            start
+        );
+
         const after = target.value.substring(end);
 
         const needsSpace =
-            before.length > 0 && !before.endsWith(" ");
+
+            before.length > 0 &&
+
+            !/\s$/.test(before);
 
         const insertion =
-            (needsSpace ? " " : "") + verb + " ";
 
-        target.value = before + insertion + after;
+            (needsSpace ? " " : "") +
 
-        const cursorPosition = before.length + insertion.length;
+            verb +
+
+            " ";
+
+        target.value =
+
+            before +
+
+            insertion +
+
+            after;
+
+        const cursorPosition =
+
+            before.length +
+
+            insertion.length;
 
         target.focus();
 
-        target.setSelectionRange(cursorPosition, cursorPosition);
+        if (typeof target.setSelectionRange === "function") {
 
-        target.dispatchEvent(new Event("input", {
-            bubbles: true
-        }));
+            target.setSelectionRange(
+
+                cursorPosition,
+
+                cursorPosition
+
+            );
+
+        }
+
+        notifyFieldChange(target);
 
     }
 
 
     /* ======================================
-       6. BULLET POINT HELPER
+       9. BULLET POINT WRITING HELPER
     ====================================== */
 
     function improveBulletPoint() {
 
-        const input = document.getElementById("bulletInput").value.trim();
+        const inputField = document.getElementById(
+            "bulletInput"
+        );
 
-        const result = document.getElementById("bulletResult");
+        const result = document.getElementById(
+            "bulletResult"
+        );
+
+        if (!inputField || !result) {
+            return;
+        }
+
+        const input = inputField.value.trim();
+
+        improvedBullet = "";
 
         if (!input) {
 
@@ -704,56 +930,67 @@ function initializeContentAssistant() {
 
         }
 
-        let improved = input;
+        let improved = input
 
-        improved = improved.replace(/^(i|we)\s+/i, "");
+            .replace(/^[•●▪◦\-–—]+\s*/, "")
+
+            .replace(/^(i|we)\s+/i, "")
+
+            .replace(/\s+/g, " ")
+
+            .trim();
+
+        if (!improved) {
+
+            result.textContent =
+                "Please enter a meaningful description.";
+
+            return;
+
+        }
+
+
+        // Improve common informal openings without
+        // inventing achievements or responsibilities.
+
+        improved = improved
+
+            .replace(/^helped\s+with\s+/i, "Assisted with ")
+
+            .replace(/^helped\s+to\s+/i, "Helped ")
+
+            .replace(/^worked\s+on\s+/i, "Contributed to ")
+
+            .replace(/^was\s+responsible\s+for\s+/i, "Responsible for ")
+
+            .replace(/^were\s+responsible\s+for\s+/i, "Responsible for ");
+
+
+        // Capitalize the first character.
 
         improved =
-            improved.charAt(0).toUpperCase() + improved.slice(1);
 
-        const firstWord = improved
-            .split(/\s+/)[0]
-            .replace(/[.,:;]/g, "");
+            improved.charAt(0).toUpperCase() +
 
-        const weakOpenings = [
-            "worked",
-            "helped",
-            "did",
-            "made",
-            "responsible",
-            "was",
-            "were"
-        ];
+            improved.slice(1);
 
-        if (weakOpenings.includes(firstWord.toLowerCase())) {
 
-            improved = improved.replace(
-                new RegExp("^" + firstWord, "i"),
-                "Contributed to"
-            );
+        // Add a bullet marker.
 
-        }
+        improvedBullet = "• " + improved;
 
-        if (!/^[•\-]/.test(improved)) {
-
-            improved = "• " + improved;
-
-        }
-
-        result.textContent = improved;
+        result.textContent = improvedBullet;
 
     }
 
 
+    /* ======================================
+       10. COPY IMPROVED BULLET
+    ====================================== */
+
     async function copyImprovedBullet() {
 
-        const text = document.getElementById("bulletResult").textContent;
-
-        if (
-            !text ||
-            text === "Your improved bullet point will appear here." ||
-            text === "Please enter a project or work description first."
-        ) {
+        if (!improvedBullet) {
 
             alert("Create a bullet point before copying.");
 
@@ -763,13 +1000,25 @@ function initializeContentAssistant() {
 
         try {
 
-            await navigator.clipboard.writeText(text);
+            if (!navigator.clipboard) {
+
+                throw new Error(
+                    "Clipboard API unavailable."
+                );
+
+            }
+
+            await navigator.clipboard.writeText(
+                improvedBullet
+            );
 
             alert("Bullet point copied.");
 
         } catch (error) {
 
-            alert("Unable to copy automatically. Please select and copy the text.");
+            alert(
+                "Unable to copy automatically. Please select and copy the text."
+            );
 
         }
 
@@ -777,29 +1026,61 @@ function initializeContentAssistant() {
 
 
     /* ======================================
-       7. ROLE-BASED SKILLS
+       11. ROLE-BASED SKILLS
     ====================================== */
 
     function showRoleSkills() {
 
-        const role = document.getElementById("assistantRole").value;
+        const roleField = document.getElementById(
+            "assistantRole"
+        );
 
-        const container = document.getElementById("skillSuggestions");
+        const container = document.getElementById(
+            "skillSuggestions"
+        );
+
+        if (!roleField || !container) {
+            return;
+        }
 
         container.innerHTML = "";
 
-        roleSuggestions[role].skills.forEach(function (skill) {
+        const suggestion = roleSuggestions[roleField.value];
+
+        if (!suggestion) {
+            return;
+        }
+
+        suggestion.skills.forEach(function (skill) {
 
             const button = document.createElement("button");
 
             button.type = "button";
+
             button.className = "assistant-skill";
+
             button.textContent = skill;
+
             button.dataset.skill = skill;
+
+            button.setAttribute(
+                "aria-pressed",
+                "false"
+            );
 
             button.addEventListener("click", function () {
 
-                button.classList.toggle("selected");
+                const selected = button.classList.toggle(
+                    "selected"
+                );
+
+                button.setAttribute(
+
+                    "aria-pressed",
+
+                    String(selected)
+
+                );
 
             });
 
@@ -810,13 +1091,25 @@ function initializeContentAssistant() {
     }
 
 
+    /* ======================================
+       12. ADD SELECTED SKILLS
+    ====================================== */
+
     function addSelectedSkills() {
 
         const selected = document.querySelectorAll(
+
             "#skillSuggestions .assistant-skill.selected"
+
         );
 
-        const skillsField = document.getElementById("skills");
+        const skillsField = document.getElementById(
+            "skills"
+        );
+
+        if (!skillsField) {
+            return;
+        }
 
         if (selected.length === 0) {
 
@@ -826,22 +1119,45 @@ function initializeContentAssistant() {
 
         }
 
-        const existingSkills = skillsField.value
-            .split(",")
-            .map(function (skill) {
-                return skill.trim().toLowerCase();
-            })
-            .filter(Boolean);
+        const existingSkills = new Set(
+
+            skillsField.value
+
+                .split(/\r?\n/)
+
+                .map(function (skill) {
+
+                    return skill.trim().toLowerCase();
+
+                })
+
+                .filter(Boolean)
+
+        );
 
         const newSkills = [];
 
         selected.forEach(function (button) {
 
-            const skill = button.dataset.skill;
+            const skill = String(
 
-            if (!existingSkills.includes(skill.toLowerCase())) {
+                button.dataset.skill || ""
+
+            ).trim();
+
+            const normalizedSkill = skill.toLowerCase();
+
+            if (
+
+                skill &&
+
+                !existingSkills.has(normalizedSkill)
+
+            ) {
 
                 newSkills.push(skill);
+
+                existingSkills.add(normalizedSkill);
 
             }
 
@@ -849,25 +1165,38 @@ function initializeContentAssistant() {
 
         if (newSkills.length === 0) {
 
-            alert("All selected skills are already in your skills list.");
+            alert(
+                "All selected skills are already in your skills list."
+            );
 
             return;
 
         }
 
-        const currentValue = skillsField.value.trim();
+        const currentValue = skillsField.value
+
+            .trim()
+
+            
+
+            .trim();
 
         skillsField.value = currentValue
-            ? currentValue + ", " + newSkills.join(", ")
-            : newSkills.join(", ");
 
-        skillsField.dispatchEvent(new Event("input", {
-            bubbles: true
-        }));
+            ? currentValue + "\n" + newSkills.join("\n")
+
+            : newSkills.join("\n");
+
+        notifyFieldChange(skillsField);
 
         selected.forEach(function (button) {
 
             button.classList.remove("selected");
+
+            button.setAttribute(
+                "aria-pressed",
+                "false"
+            );
 
         });
 
@@ -875,7 +1204,7 @@ function initializeContentAssistant() {
 
 
     /* ======================================
-       8. WORD AND CHARACTER COUNTERS
+       13. WORD AND CHARACTER COUNTERS
     ====================================== */
 
     function isCountableField(field) {
@@ -884,10 +1213,26 @@ function initializeContentAssistant() {
             return false;
         }
 
+        if (!resumeForm.contains(field)) {
+            return false;
+        }
+
+        if (field.closest("#contentAssistant")) {
+            return false;
+        }
+
         return field.matches(
-            "#summary, #skills, #achievements, " +
-            ".exp-description, .project-description, " +
-            ".edu-description, textarea"
+
+            "#summary, #skills, " +
+
+            ".exp-description, " +
+
+            ".project-description, " +
+
+            ".edu-description, " +
+
+            "textarea"
+
         );
 
     }
@@ -895,34 +1240,78 @@ function initializeContentAssistant() {
 
     function updateCounter(field) {
 
-        if (!field || !isCountableField(field)) {
+        if (!isCountableField(field)) {
             return;
         }
 
         let counter = field.nextElementSibling;
 
-        if (!counter || !counter.classList.contains("assistant-counter")) {
+        if (
+
+            !counter ||
+
+            !counter.classList.contains("assistant-counter")
+
+        ) {
 
             counter = document.createElement("div");
 
             counter.className = "assistant-counter";
 
-            field.insertAdjacentElement("afterend", counter);
+            field.insertAdjacentElement(
+
+                "afterend",
+
+                counter
+
+            );
 
         }
 
         const text = field.value.trim();
 
         const words = text
+
             ? text.split(/\s+/).filter(Boolean).length
+
             : 0;
 
         const characters = field.value.length;
 
-        counter.textContent =
-            words + " words • " + characters + " characters";
+        const wordLabel = words === 1
 
-        counter.classList.remove("warning", "good");
+            ? " word"
+
+            : " words";
+
+        const characterLabel = characters === 1
+
+            ? " character"
+
+            : " characters";
+
+        counter.textContent =
+
+            words +
+
+            wordLabel +
+
+            " • " +
+
+            characters +
+
+            characterLabel;
+
+        counter.classList.remove(
+
+            "warning",
+
+            "good"
+
+        );
+
+
+        // Summary length guidance.
 
         if (field.id === "summary") {
 
@@ -941,9 +1330,17 @@ function initializeContentAssistant() {
     }
 
 
+    /* ======================================
+       14. UPDATE ALL COUNTERS
+    ====================================== */
+
     function updateAllCounters() {
 
-        const fields = resumeForm.querySelectorAll("textarea");
+        const fields = resumeForm.querySelectorAll(
+
+            "#summary, #skills, textarea"
+
+        );
 
         fields.forEach(function (field) {
 
@@ -954,12 +1351,17 @@ function initializeContentAssistant() {
     }
 
 
+    /* ======================================
+       15. SETUP COUNTER EVENTS
+    ====================================== */
+
     function setupCounters() {
 
-        // Add counters to textareas already created by builder.js.
         updateAllCounters();
 
-        // Update existing counters when the user types.
+
+        // Update counters when content changes.
+
         resumeForm.addEventListener("input", function (event) {
 
             if (isCountableField(event.target)) {
@@ -970,7 +1372,9 @@ function initializeContentAssistant() {
 
         });
 
-        // New dynamic textareas get counters when focused.
+
+        // Support newly created dynamic fields.
+
         resumeForm.addEventListener("focusin", function (event) {
 
             if (isCountableField(event.target)) {
@@ -981,59 +1385,209 @@ function initializeContentAssistant() {
 
         });
 
-    }
+
+        // Support imported and programmatically loaded values.
+
+        resumeForm.addEventListener("change", function (event) {
+
+            if (isCountableField(event.target)) {
+
+                updateCounter(event.target);
+
+            } else if (event.target === resumeForm) {
+
+                updateAllCounters();
+
+            }
+
+        });
 
 
-    /* ======================================
-       9. DUPLICATE PHRASE CHECKER
-    ====================================== */
+        // Automatically add counters to new dynamic sections.
 
-    function checkDuplicatePhrases() {
+        const observer = new MutationObserver(function (records) {
 
-        const fields = resumeForm.querySelectorAll(
-            "#summary, #skills, #achievements, " +
-            ".exp-description, .project-description, " +
-            ".edu-description, .cert-name, .cert-organization"
-        );
+            records.forEach(function (record) {
 
-        const phraseCounts = {};
+                record.addedNodes.forEach(function (node) {
 
-        fields.forEach(function (field) {
+                    if (node.nodeType !== 1) {
+                        return;
+                    }
 
-            const sentences = field.value
-                .toLowerCase()
-                .replace(/[^\w\s]/g, " ")
-                .split(/[.!?\n,]+/);
+                    if (isCountableField(node)) {
 
-            sentences.forEach(function (sentence) {
+                        updateCounter(node);
 
-                const phrase = sentence.trim().replace(/\s+/g, " ");
+                    }
 
-                if (phrase.length < 15) {
-                    return;
-                }
+                    if (typeof node.querySelectorAll === "function") {
 
-                phraseCounts[phrase] =
-                    (phraseCounts[phrase] || 0) + 1;
+                        const fields = node.querySelectorAll(
+
+                            "#summary, #skills, textarea"
+
+                        );
+
+                        fields.forEach(function (field) {
+
+                            updateCounter(field);
+
+                        });
+
+                    }
+
+                });
 
             });
 
         });
 
-        const duplicates = Object.entries(phraseCounts).filter(
-            function (item) {
-                return item[1] > 1;
+
+        const dynamicContainers = [
+
+            "educationList",
+
+            "experienceList",
+
+            "projectList",
+
+            "customResumeSections"
+
+        ];
+
+        dynamicContainers.forEach(function (id) {
+
+            const container = document.getElementById(id);
+
+            if (container) {
+
+                observer.observe(container, {
+
+                    childList: true,
+
+                    subtree: true
+
+                });
+
             }
+
+        });
+
+    }
+
+
+    /* ======================================
+       16. NORMALIZE PHRASES
+    ====================================== */
+
+    function normalizePhrase(text) {
+
+        return String(text || "")
+
+            .toLowerCase()
+
+            .replace(/[^\p{L}\p{N}\s]/gu, " ")
+
+            .replace(/\s+/g, " ")
+
+            .trim();
+
+    }
+
+
+    /* ======================================
+       17. DUPLICATE PHRASE CHECKER
+    ====================================== */
+
+    function checkDuplicatePhrases() {
+
+        const fields = resumeForm.querySelectorAll(
+
+            duplicateSelectors
+
         );
 
-        const result = document.getElementById("duplicateResults");
+        const phraseCounts = new Map();
+
+        fields.forEach(function (field) {
+
+            if (typeof field.value !== "string") {
+                return;
+            }
+
+
+            // Split sentences before removing punctuation.
+
+            const sentences = field.value.split(
+
+                /[.!?\n,;]+/
+
+            );
+
+            sentences.forEach(function (sentence) {
+
+                const phrase = normalizePhrase(sentence);
+
+                if (phrase.length < 15) {
+                    return;
+                }
+
+                const currentCount =
+
+                    phraseCounts.get(phrase) || 0;
+
+                phraseCounts.set(
+
+                    phrase,
+
+                    currentCount + 1
+
+                );
+
+            });
+
+        });
+
+
+        // Find repeated phrases.
+
+        const duplicates = Array.from(
+
+            phraseCounts.entries()
+
+        ).filter(function (item) {
+
+            return item[1] > 1;
+
+        });
+
+
+        // Show frequently repeated phrases first.
+
+        duplicates.sort(function (a, b) {
+
+            return b[1] - a[1];
+
+        });
+
+        const result = document.getElementById(
+
+            "duplicateResults"
+
+        );
+
+        if (!result) {
+            return;
+        }
 
         result.innerHTML = "";
 
         if (duplicates.length === 0) {
 
             result.textContent =
-                "No repeated phrases were detected in the checked fields.";
+
+                "No repeated phrases were detected in the checked standard and custom sections.";
 
             return;
 
@@ -1041,7 +1595,15 @@ function initializeContentAssistant() {
 
         const heading = document.createElement("p");
 
-        heading.textContent = "Repeated phrases found:";
+        heading.textContent =
+
+            duplicates.length +
+
+            (duplicates.length === 1
+
+                ? " repeated phrase found:"
+
+                : " repeated phrases found:");
 
         result.appendChild(heading);
 
@@ -1052,7 +1614,16 @@ function initializeContentAssistant() {
             message.className = "assistant-duplicate";
 
             message.textContent =
-                '"' + item[0] + '" appears ' + item[1] + " times.";
+
+                '"' +
+
+                item[0] +
+
+                '" appears ' +
+
+                item[1] +
+
+                " times.";
 
             result.appendChild(message);
 
@@ -1062,7 +1633,7 @@ function initializeContentAssistant() {
 
 
     /* ======================================
-       10. REMEMBER DESCRIPTION FIELD
+       18. REMEMBER DESCRIPTION FIELD
     ====================================== */
 
     function setupDescriptionTracking() {
@@ -1072,9 +1643,13 @@ function initializeContentAssistant() {
             const field = event.target;
 
             if (
-                field.matches(
-                    ".exp-description, .project-description, .edu-description"
-                )
+
+                field &&
+
+                field.matches &&
+
+                field.matches(descriptionSelectors)
+
             ) {
 
                 window.resumeAssistantTarget = field;
@@ -1087,12 +1662,13 @@ function initializeContentAssistant() {
 
 
     /* ======================================
-       11. ASSISTANT EVENT LISTENERS
+       19. ASSISTANT EVENT LISTENERS
     ====================================== */
 
     function setupAssistantEvents() {
 
         document.getElementById("assistantRole")
+
             .addEventListener("change", function () {
 
                 showSummaryExample();
@@ -1103,17 +1679,48 @@ function initializeContentAssistant() {
 
 
         document.getElementById("useSummaryExample")
+
             .addEventListener("click", function () {
 
-                const summary = document.getElementById("summary");
+                const summary = document.getElementById(
 
-                const example = document.getElementById("summaryExample");
+                    "summary"
+
+                );
+
+                const example = document.getElementById(
+
+                    "summaryExample"
+
+                );
+
+                if (!summary || !example) {
+                    return;
+                }
+
+                if (
+
+                    summary.value.trim() &&
+
+                    summary.value.trim() !== example.textContent.trim()
+
+                ) {
+
+                    const confirmed = window.confirm(
+
+                        "Replace your existing professional summary with this example?"
+
+                    );
+
+                    if (!confirmed) {
+                        return;
+                    }
+
+                }
 
                 summary.value = example.textContent;
 
-                summary.dispatchEvent(new Event("input", {
-                    bubbles: true
-                }));
+                notifyFieldChange(summary);
 
                 summary.focus();
 
@@ -1121,34 +1728,78 @@ function initializeContentAssistant() {
 
 
         document.getElementById("improveBullet")
-            .addEventListener("click", improveBulletPoint);
+
+            .addEventListener(
+
+                "click",
+
+                improveBulletPoint
+
+            );
 
 
         document.getElementById("copyBullet")
-            .addEventListener("click", copyImprovedBullet);
+
+            .addEventListener(
+
+                "click",
+
+                copyImprovedBullet
+
+            );
 
 
         document.getElementById("addSelectedSkills")
-            .addEventListener("click", addSelectedSkills);
+
+            .addEventListener(
+
+                "click",
+
+                addSelectedSkills
+
+            );
 
 
         document.getElementById("checkDuplicates")
-            .addEventListener("click", checkDuplicatePhrases);
+
+            .addEventListener(
+
+                "click",
+
+                checkDuplicatePhrases
+
+            );
+
+
+        document.getElementById("bulletInput")
+
+            .addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    improveBulletPoint();
+
+                }
+
+            });
 
     }
 
 
     /* ======================================
-       12. INITIALIZE ASSISTANT
+       20. INITIALIZE CONTENT ASSISTANT
     ====================================== */
 
     addAssistantStyles();
 
     createAssistantPanel();
 
-    // Stop if the panel could not be created.
     if (!document.getElementById("contentAssistant")) {
+
         return;
+
     }
 
     showSummaryExample();
@@ -1162,5 +1813,7 @@ function initializeContentAssistant() {
     setupCounters();
 
     setupDescriptionTracking();
+
+
 
 }

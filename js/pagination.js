@@ -1,290 +1,763 @@
+
 /* =========================================================
-   RESUMEX - A4 PAGINATION
-   Makes the live preview behave like real A4 paper:
-   - the sheet is always a whole number of A4 pages tall
-   - a line or bullet that would cross the bottom of a page is
-     moved to the top of the next page
-   - a thin gap marks where one page ends and the next begins
+   RESUMEX - STABLE A4 PAGINATION
+   PHASE 14.12.2
 ========================================================= */
 
 (function () {
+
     "use strict";
 
     const paper = document.getElementById("resumePreview");
 
-    if (!paper) {
-        return;
-    }
+    if (!paper) return;
 
     const A4_RATIO = 297 / 210;
     const SHIFT_ATTRIBUTE = "data-pg-shift";
+    const TOLERANCE = 1;
+
+    const originalMargins = new Map();
 
     let observer = null;
     let scheduled = false;
+    let frameId = null;
     let paginating = false;
+    let printing = false;
+
     let lastWidth = 0;
     let pageCount = 1;
     let pageHeight = 0;
 
 
+    // =====================================
+    // 1. PAGE PADDING
+    // =====================================
+
     function getPagePadding() {
 
         const value = parseFloat(
-            getComputedStyle(paper).getPropertyValue("--page-margin")
+            getComputedStyle(paper)
+                .getPropertyValue("--page-margin")
         );
 
-        return Math.min(Math.max(value || 32, 20), 48);
+        return Number.isFinite(value)
+            ? Math.max(0, Math.min(value, 60))
+            : 32;
 
     }
 
+
+    // =====================================
+    // 2. ELEMENT VISIBILITY
+    // =====================================
+
+    function isVisible(element) {
+
+        if (!element) return false;
+
+        if (
+            element.hidden ||
+            element.closest("[hidden]")
+        ) return false;
+
+        const style = getComputedStyle(element);
+
+        if (
+            style.display === "none" ||
+            style.visibility === "hidden"
+        ) return false;
+
+        return element.getClientRects().length > 0;
+
+    }
+
+
+    // =====================================
+    // 3. BLOCK ELEMENT DETECTION
+    // =====================================
 
     function isBlockLike(display) {
 
-        return (
-            display === "block" ||
-            display === "list-item" ||
-            display === "flex" ||
-            display === "grid" ||
-            display === "table"
-        );
+        return [
+            "block",
+            "list-item",
+            "flex",
+            "grid",
+            "table",
+            "flow-root"
+        ].includes(display);
 
     }
 
 
-    // An "atom" is the smallest block that should never be split:
-    // a heading, a paragraph, a single bullet, a skills row, a photo.
+    // =====================================
+    // 4. COLLECT PAGINATION ELEMENTS
+    // =====================================
+
     function collectAtoms(column) {
 
         const atoms = [];
 
-        column.querySelectorAll("*").forEach(function (element) {
+        function visit(element) {
 
-            if (element.hidden || element.closest("[hidden]")) {
-                return;
-            }
+            if (!isVisible(element)) return;
 
             const style = getComputedStyle(element);
 
-            if (style.display === "none" || style.display === "contents") {
-                return;
-            }
-
-            if (!isBlockLike(style.display) && element.tagName !== "IMG") {
-                return;
-            }
-
-            // Children of a flex/grid row move together with their row.
-            const parentDisplay = getComputedStyle(element.parentElement).display;
-
             if (
-                element.parentElement !== column &&
-                (parentDisplay === "flex" || parentDisplay === "grid")
-            ) {
+                style.position === "absolute" ||
+                style.position === "fixed"
+            ) return;
+
+            const rect =
+                element.getBoundingClientRect();
+
+            if (rect.height < TOLERANCE) return;
+
+            const tag = element.tagName;
+
+            const isContentBlock = [
+                "H1",
+                "H2",
+                "H3",
+                "H4",
+                "H5",
+                "H6",
+                "P",
+                "LI",
+                "IMG",
+                "TABLE"
+            ].includes(tag);
+
+            const isSkillRow =
+                element.classList.contains(
+                    "preview-skills"
+                );
+
+            if (isContentBlock || isSkillRow) {
+
+                atoms.push(element);
+
                 return;
+
             }
 
-            // Rows made with flex or grid are moved as one piece.
-            const isRow = style.display === "flex" || style.display === "grid";
+            const children = Array.from(
+                element.children
+            ).filter(isVisible);
 
-            const hasBlockChild = !isRow && Array.from(element.children).some(
-                function (child) {
-                    return isBlockLike(getComputedStyle(child).display);
+            const blockChildren = children.filter(
+                child => {
+
+                    const display =
+                        getComputedStyle(child).display;
+
+                    return (
+                        isBlockLike(display) ||
+                        display === "contents" ||
+                        child.tagName === "IMG"
+                    );
+
                 }
             );
 
-            if (hasBlockChild) {
+            if (
+                isBlockLike(style.display) &&
+                !blockChildren.length
+            ) {
+
+                atoms.push(element);
+
                 return;
+
             }
 
-            if (element.getBoundingClientRect().height < 1) {
-                return;
-            }
+            children.forEach(visit);
 
-            atoms.push(element);
+        }
 
-        });
+        Array.from(column.children).forEach(visit);
 
         return atoms;
 
     }
 
 
+    // =====================================
+    // 5. RESTORE ORIGINAL MARGINS
+    // =====================================
+
     function clearShifts() {
 
-        paper.querySelectorAll("[" + SHIFT_ATTRIBUTE + "]").forEach(
-            function (element) {
-                element.style.removeProperty("margin-top");
-                element.removeAttribute(SHIFT_ATTRIBUTE);
+        originalMargins.forEach(
+            (original, element) => {
+
+                if (original.value) {
+
+                    element.style.setProperty(
+                        "margin-top",
+                        original.value,
+                        original.priority
+                    );
+
+                } else {
+
+                    element.style.removeProperty(
+                        "margin-top"
+                    );
+
+                }
+
+                element.removeAttribute(
+                    SHIFT_ATTRIBUTE
+                );
+
             }
         );
 
+        originalMargins.clear();
+
+        paper.querySelectorAll(
+            "[" + SHIFT_ATTRIBUTE + "]"
+        ).forEach(element => {
+
+            element.style.removeProperty(
+                "margin-top"
+            );
+
+            element.removeAttribute(
+                SHIFT_ATTRIBUTE
+            );
+
+        });
+
         paper.style.removeProperty("height");
+
         paper.style.removeProperty("min-height");
+
         paper.style.removeProperty("aspect-ratio");
+
         paper.style.removeProperty("--page-h");
 
     }
 
 
-    function relativeTop(element, paperTop) {
-        return element.getBoundingClientRect().top - paperTop;
+    // =====================================
+    // 6. RELATIVE ELEMENT POSITION
+    // =====================================
+
+    function getPosition(element) {
+
+        const paperRect =
+            paper.getBoundingClientRect();
+
+        const rect =
+            element.getBoundingClientRect();
+
+        return {
+
+            top: rect.top - paperRect.top,
+
+            bottom: rect.bottom - paperRect.top,
+
+            height: rect.height
+
+        };
+
     }
 
 
-    function pushToNextPage(element, targetTop, paperTop) {
+    // =====================================
+    // 7. PRESERVE ORIGINAL MARGIN
+    // =====================================
 
-        // Margins can collapse with a parent, so check the result
-        // and add what is still missing (up to a few times).
-        for (let attempt = 0; attempt < 4; attempt++) {
+    function rememberMargin(element) {
 
-            const missing = targetTop - relativeTop(element, paperTop);
+        if (originalMargins.has(element)) return;
 
-            if (missing < 0.5) {
-                return;
-            }
+        originalMargins.set(element, {
 
-            const current = parseFloat(element.style.marginTop) || 0;
+            value: element.style.getPropertyValue(
+                "margin-top"
+            ),
 
-            element.style.setProperty("margin-top", (current + missing) + "px");
+            priority: element.style.getPropertyPriority(
+                "margin-top"
+            )
 
-            element.setAttribute(SHIFT_ATTRIBUTE, "1");
+        });
+
+    }
+
+
+    // =====================================
+    // 8. RESTORE INDIVIDUAL ELEMENT
+    // =====================================
+
+    function restoreMargin(element) {
+
+        const original =
+            originalMargins.get(element);
+
+        if (!original) return;
+
+        if (original.value) {
+
+            element.style.setProperty(
+                "margin-top",
+                original.value,
+                original.priority
+            );
+
+        } else {
+
+            element.style.removeProperty(
+                "margin-top"
+            );
 
         }
 
+        element.removeAttribute(SHIFT_ATTRIBUTE);
+
+        originalMargins.delete(element);
+
     }
 
 
-    function paginateColumn(column, pagePadding, state) {
+    // =====================================
+    // 9. MOVE ELEMENT SAFELY
+    // =====================================
+
+    function pushToNextPage(element, targetTop) {
+
+        const originalPosition =
+            getPosition(element);
+
+        const requiredShift =
+            targetTop - originalPosition.top;
+
+        if (requiredShift <= TOLERANCE) {
+
+            return true;
+
+        }
+
+        if (requiredShift > pageHeight) {
+
+            return false;
+
+        }
+
+        rememberMargin(element);
+
+        const computedMargin = parseFloat(
+            getComputedStyle(element).marginTop
+        ) || 0;
+
+        let newMargin =
+            computedMargin + requiredShift;
+
+        // Use bounded corrections.
+        // Never keep adding margins without checking
+        // whether the element actually moved.
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+
+            element.style.setProperty(
+                "margin-top",
+                newMargin + "px",
+                "important"
+            );
+
+            const position = getPosition(element);
+
+            const remaining =
+                targetTop - position.top;
+
+            if (
+                Math.abs(remaining) <= TOLERANCE
+            ) {
+
+                element.setAttribute(
+                    SHIFT_ATTRIBUTE,
+                    "1"
+                );
+
+                return true;
+
+            }
+
+            if (
+                position.top <=
+                originalPosition.top + TOLERANCE
+            ) {
+
+                break;
+
+            }
+
+            newMargin += remaining;
+
+            if (
+                Math.abs(newMargin - computedMargin) >
+                pageHeight
+            ) {
+
+                break;
+
+            }
+
+        }
+
+        // Do not leave an unsuccessful artificial gap.
+
+        restoreMargin(element);
+
+        return false;
+
+    }
+
+
+    // =====================================
+    // 10. HEADING DETECTION
+    // =====================================
+
+    function isHeading(element) {
+
+        return /^H[1-6]$/.test(
+            element.tagName
+        );
+
+    }
+
+
+    // =====================================
+    // 11. PAGINATE INDIVIDUAL COLUMN
+    // =====================================
+
+    function paginateColumn(
+        column,
+        pagePadding,
+        state
+    ) {
 
         const atoms = collectAtoms(column);
 
-        for (let index = 0; index < atoms.length; index++) {
+        const availableHeight =
+            pageHeight - pagePadding * 2;
+
+        for (
+            let index = 0;
+            index < atoms.length;
+            index++
+        ) {
 
             const atom = atoms[index];
 
-            const paperTop = paper.getBoundingClientRect().top;
+            if (!isVisible(atom)) continue;
 
-            let rect = atom.getBoundingClientRect();
-            let top = rect.top - paperTop;
-            let height = rect.height;
+            let position = getPosition(atom);
 
-            const pageIndex = Math.floor((top + 0.5) / pageHeight);
+            if (
+                position.height >
+                availableHeight + TOLERANCE
+            ) {
 
-            const limit = (pageIndex + 1) * pageHeight - pagePadding;
+                state.maxBottom = Math.max(
+                    state.maxBottom,
+                    position.bottom
+                );
 
-            let bottom = top + height;
-
-            // Keep a section heading together with the line after it.
-            const isHeading = /^H[1-4]$/.test(atom.tagName);
-
-            if (isHeading && atoms[index + 1]) {
-
-                const nextRect = atoms[index + 1].getBoundingClientRect();
-
-                bottom = Math.max(bottom, nextRect.bottom - paperTop);
+                continue;
 
             }
 
-            const fitsOnOnePage = height <= pageHeight - (pagePadding * 2);
+            const pageIndex = Math.max(
+                0,
+                Math.floor(
+                    (position.top + 0.01) /
+                    pageHeight
+                )
+            );
 
-            if (bottom > limit && fitsOnOnePage) {
+            const pageStart =
+                pageIndex * pageHeight;
+
+            const contentStart =
+                pageStart + pagePadding;
+
+            const contentEnd =
+                pageStart +
+                pageHeight -
+                pagePadding;
+
+            let requiredBottom =
+                position.bottom;
+
+            // Keep headings with the following content
+            // only when the complete group can fit.
+
+            if (
+                isHeading(atom) &&
+                atoms[index + 1]
+            ) {
+
+                const nextPosition = getPosition(
+                    atoms[index + 1]
+                );
+
+                const groupHeight =
+                    nextPosition.bottom -
+                    position.top;
+
+                if (
+                    groupHeight > 0 &&
+                    groupHeight <= availableHeight
+                ) {
+
+                    requiredBottom = Math.max(
+                        requiredBottom,
+                        nextPosition.bottom
+                    );
+
+                }
+
+            }
+
+            let targetTop = null;
+
+            // Content must not start inside the
+            // top margin of a continuation page.
+
+            if (
+                pageIndex > 0 &&
+                position.top <
+                contentStart - TOLERANCE
+            ) {
+
+                const adjustment =
+                    contentStart - position.top;
+
+                if (
+                    requiredBottom + adjustment <=
+                    contentEnd + TOLERANCE
+                ) {
+
+                    targetTop = contentStart;
+
+                } else {
+
+                    targetTop =
+                        (pageIndex + 1) *
+                        pageHeight +
+                        pagePadding;
+
+                }
+
+            } else if (
+                requiredBottom >
+                contentEnd + TOLERANCE
+            ) {
+
+                targetTop =
+                    (pageIndex + 1) *
+                    pageHeight +
+                    pagePadding;
+
+            }
+
+            if (targetTop !== null) {
 
                 pushToNextPage(
                     atom,
-                    (pageIndex + 1) * pageHeight + pagePadding,
-                    paperTop
+                    targetTop
                 );
 
-                rect = atom.getBoundingClientRect();
+                position = getPosition(atom);
 
             }
 
-            state.maxBottom = Math.max(state.maxBottom, rect.bottom - paperTop);
+            state.maxBottom = Math.max(
+                state.maxBottom,
+                position.bottom
+            );
 
         }
 
     }
 
 
+    // =====================================
+    // 12. UPDATE PAGE COUNTER
+    // =====================================
+
+    function updatePageCounter() {
+
+        const counter =
+            document.getElementById(
+                "pageCountLabel"
+            );
+
+        if (!counter) return;
+
+        const text =
+            pageCount +
+            (pageCount === 1
+                ? " page"
+                : " pages");
+
+        if (counter.textContent !== text) {
+
+            counter.textContent = text;
+
+        }
+
+    }
+
+
+    // =====================================
+    // 13. MAIN PAGINATION ENGINE
+    // =====================================
+
     function paginate() {
 
-        if (paginating) {
-            return;
+        if (paginating || printing) return;
+
+        if (frameId !== null) {
+
+            cancelAnimationFrame(frameId);
+
+            frameId = null;
+
         }
+
+        scheduled = false;
 
         paginating = true;
 
         if (observer) {
+
             observer.disconnect();
+
         }
 
         try {
 
+            // Always calculate from the original layout.
+
             clearShifts();
 
-            // Let the sheet take its natural height first.
-            paper.style.setProperty("aspect-ratio", "auto", "important");
-            paper.style.setProperty("min-height", "0", "important");
-            paper.style.setProperty("height", "auto", "important");
+            paper.style.setProperty(
+                "aspect-ratio",
+                "auto",
+                "important"
+            );
 
-            const width = paper.getBoundingClientRect().width;
+            paper.style.setProperty(
+                "min-height",
+                "0",
+                "important"
+            );
 
-            if (!width) {
-                return;
-            }
+            paper.style.setProperty(
+                "height",
+                "auto",
+                "important"
+            );
+
+            const width =
+                paper.getBoundingClientRect().width;
+
+            if (!width) return;
 
             lastWidth = width;
+
             pageHeight = width * A4_RATIO;
 
             const pagePadding = getPagePadding();
 
-            const state = { maxBottom: 0 };
+            const state = {
 
-            const paperTop = paper.getBoundingClientRect().top;
+                maxBottom: 0
 
-            // The header row only appears on page 1.
-            const top = document.getElementById("resumeTop");
+            };
 
-            if (top && !top.hidden) {
+            // Header content.
+
+            const top =
+                document.getElementById(
+                    "resumeTop"
+                );
+
+            if (isVisible(top)) {
+
                 state.maxBottom = Math.max(
                     state.maxBottom,
-                    top.getBoundingClientRect().bottom - paperTop
+                    getPosition(top).bottom
                 );
+
             }
 
-            // Each column is paginated on its own.
-            ["resumeSide", "resumeMain"].forEach(function (id) {
+            // Paginate both template columns.
 
-                const column = document.getElementById(id);
+            ["resumeSide", "resumeMain"].forEach(
+                id => {
 
-                if (column && !column.hidden) {
-                    paginateColumn(column, pagePadding, state);
+                    const column =
+                        document.getElementById(id);
+
+                    if (!isVisible(column)) return;
+
+                    paginateColumn(
+                        column,
+                        pagePadding,
+                        state
+                    );
+
                 }
+            );
 
-            });
+            // Calculate the required number of A4 pages.
 
-            pageCount = Math.max(1, Math.ceil((state.maxBottom + 1) / pageHeight));
+            pageCount = Math.max(
 
-            paper.style.setProperty("--page-h", pageHeight + "px");
+                1,
+
+                Math.ceil(
+                    Math.max(
+                        0,
+                        state.maxBottom - TOLERANCE
+                    ) / pageHeight
+                )
+
+            );
+
+            const totalHeight =
+                pageCount * pageHeight;
 
             paper.style.setProperty(
-                "height", (pageCount * pageHeight) + "px", "important"
+                "--page-h",
+                pageHeight + "px"
             );
 
             paper.style.setProperty(
-                "min-height", (pageCount * pageHeight) + "px", "important"
+                "height",
+                totalHeight + "px",
+                "important"
+            );
+
+            paper.style.setProperty(
+                "min-height",
+                totalHeight + "px",
+                "important"
             );
 
             paper.classList.add("is-paginated");
 
-            paper.dataset.pages = String(pageCount);
+            paper.dataset.pages =
+                String(pageCount);
 
-            const counter = document.getElementById("pageCountLabel");
-
-            if (counter) {
-                counter.textContent =
-                    pageCount + (pageCount === 1 ? " page" : " pages");
-            }
+            updatePageCounter();
 
         } finally {
 
@@ -297,112 +770,261 @@
     }
 
 
+    // =====================================
+    // 14. REFRESH SCHEDULER
+    // =====================================
+
     function schedule() {
 
-        if (scheduled) {
-            return;
-        }
+        if (
+            scheduled ||
+            paginating ||
+            printing
+        ) return;
 
         scheduled = true;
 
-        requestAnimationFrame(function () {
+        frameId = requestAnimationFrame(() => {
+
+            frameId = null;
+
             scheduled = false;
+
             paginate();
+
         });
 
     }
 
+
+    // =====================================
+    // 15. PREVIEW OBSERVER
+    // =====================================
 
     function connectObserver() {
 
+        if (printing) return;
+
         if (!observer) {
-            observer = new MutationObserver(schedule);
+
+            observer = new MutationObserver(() => {
+
+                if (!paginating) {
+
+                    schedule();
+
+                }
+
+            });
+
         }
 
         observer.observe(paper, {
+
             childList: true,
+
             subtree: true,
+
             characterData: true,
+
             attributes: true,
-            attributeFilter: ["class", "hidden", "style"]
+
+            attributeFilter: [
+                "class",
+                "hidden",
+                "style"
+            ]
+
         });
 
     }
 
 
-    // =========================================
-    // PRINTING
-    // =========================================
+    // =====================================
+    // 16. FORMATTING CHANGE EVENTS
+    // =====================================
 
-    window.addEventListener("beforeprint", function () {
+    document.addEventListener(
+        "resumex:formatting-changed",
+        schedule
+    );
 
-        // Stop automatic pagination while printing
-        if (observer) {
-            observer.disconnect();
+    document.addEventListener(
+        "input",
+        schedule
+    );
+
+    document.addEventListener(
+        "change",
+        schedule
+    );
+
+
+    // =====================================
+    // 17. FONT LOADING EVENTS
+    // =====================================
+
+    if (document.fonts) {
+
+        document.fonts.ready.then(schedule);
+
+        if (document.fonts.addEventListener) {
+
+            document.fonts.addEventListener(
+                "loadingdone",
+                schedule
+            );
+
+            document.fonts.addEventListener(
+                "loadingerror",
+                schedule
+            );
+
         }
 
-        // Remove artificial page-positioning margins
-        clearShifts();
+    }
 
-        // Remove preview-only page guides and pagination
-        paper.classList.remove("is-paginated");
 
-    });
+    // =====================================
+    // 18. WINDOW RESIZE
+    // =====================================
 
-    window.addEventListener("afterprint", function () {
+    window.addEventListener("resize", () => {
 
-        // Restore pagination after printing
-        paginate();
+        const width =
+            paper.getBoundingClientRect().width;
 
-    });
-    // Triggers
-    window.addEventListener("resize", function () {
+        if (
+            Math.abs(width - lastWidth) >
+            TOLERANCE
+        ) {
 
-        if (Math.abs(paper.getBoundingClientRect().width - lastWidth) > 1) {
             schedule();
+
         }
 
     });
+
 
     if (window.ResizeObserver) {
 
-        new ResizeObserver(function () {
+        const resizeObserver =
+            new ResizeObserver(() => {
 
-            if (!paginating &&
-                Math.abs(paper.getBoundingClientRect().width - lastWidth) > 1) {
-                schedule();
+                if (paginating || printing) return;
+
+                const width =
+                    paper.getBoundingClientRect().width;
+
+                if (
+                    Math.abs(width - lastWidth) >
+                    TOLERANCE
+                ) {
+
+                    schedule();
+
+                }
+
+            });
+
+        resizeObserver.observe(paper);
+
+    }
+
+
+    // =====================================
+    // 19. IMAGE LOADING
+    // =====================================
+
+    paper.addEventListener(
+        "load",
+        schedule,
+        true
+    );
+
+
+    // =====================================
+    // 20. PRINT COMPATIBILITY
+    // =====================================
+
+    window.addEventListener(
+        "beforeprint",
+        () => {
+
+            printing = true;
+
+            if (observer) {
+
+                observer.disconnect();
+
             }
 
-        }).observe(paper);
+            if (frameId !== null) {
 
-    }
+                cancelAnimationFrame(frameId);
 
-    paper.addEventListener("load", schedule, true);
+                frameId = null;
 
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(schedule);
-    }
+            }
 
-    document.addEventListener("input", schedule);
-    document.addEventListener("change", schedule);
-    document.addEventListener("click", function () {
-        setTimeout(schedule, 60);
-    });
+            scheduled = false;
 
-    window.addEventListener("load", function () {
-        schedule();
-        setTimeout(schedule, 300);
-    });
+            clearShifts();
 
-    // Used by the PDF export to cut the image exactly at page ends
-    window.ResumeXPagination = {
-        refresh: paginate,
-        getInfo: function () {
-            return { pages: pageCount, pageHeight: pageHeight };
+            paper.classList.remove(
+                "is-paginated"
+            );
+
         }
+    );
+
+
+    window.addEventListener(
+        "afterprint",
+        () => {
+
+            printing = false;
+
+            paginate();
+
+        }
+    );
+
+
+    // =====================================
+    // 21. PUBLIC API
+    // =====================================
+
+    window.ResumeXPagination = {
+
+        refresh: paginate,
+
+        getInfo: function () {
+
+            return {
+
+                pages: pageCount,
+
+                pageHeight: pageHeight
+
+            };
+
+        }
+
     };
 
-    schedule();
+
+    // =====================================
+    // 22. INITIALIZATION
+    // =====================================
+
+    window.addEventListener(
+        "load",
+        schedule
+    );
+
     connectObserver();
+
+    schedule();
 
 })();

@@ -1,0 +1,1061 @@
+
+/* =========================================
+   RESUMEX - ADVANCED SECTION FORMATTING
+   PHASE 14.7
+========================================= */
+
+
+/* =========================================
+   1. HIDE OLD TOOLBARS
+========================================= */
+
+.rx-section-editor .rx-format-toolbar,
+.rx-original-format-toolbar,
+.rx-section-editor .rx-format-status,
+.rx-section-editor .rx-rich-text-footer {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   2. SHARED FORMATTING TOOLBAR
+========================================= */
+
+.rx-shared-format-toolbar {
+
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+    margin: 0 0 18px;
+
+    background: #f1f5f9;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 8px rgba(24, 34, 56, 0.04);
+
+}
+
+
+/* =========================================
+   3. FONT CONTROLS ROW
+========================================= */
+
+.rx-format-font-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 0.7fr)
+        minmax(0, 1fr);
+
+    gap: 8px;
+
+    width: 100%;
+
+}
+
+.rx-format-control-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+    margin: 0;
+
+}
+
+.rx-format-control-label {
+
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+
+}
+
+
+/* =========================================
+   4. FONT DROPDOWNS
+========================================= */
+
+.rx-shared-format-toolbar .rx-format-select {
+
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+
+    padding: 6px 8px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+
+    color: #182238;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+}
+
+.rx-shared-format-toolbar .rx-format-select:hover {
+
+    border-color: #b8c8ff;
+
+}
+
+.rx-shared-format-toolbar .rx-format-select:focus {
+
+    outline: none;
+    border-color: #3157d5;
+
+    box-shadow: 0 0 0 2px rgba(49, 87, 213, 0.08);
+
+}
+
+
+/* =========================================
+   5. FORMATTING BUTTON ROW
+========================================= */
+
+.rx-format-button-row {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+}
+
+
+/* =========================================
+   6. FORMATTING BUTTONS
+========================================= */
+
+.rx-shared-format-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 34px;
+
+    padding: 6px 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    color: #182238;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+
+}
+
+.rx-shared-format-button:hover:not(:disabled) {
+
+    background: #edf2ff;
+    border-color: #b8c8ff;
+    color: #3157d5;
+
+}
+
+.rx-shared-format-button.active {
+
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+
+}
+
+
+/* =========================================
+   7. INDIVIDUAL BUTTON STYLES
+========================================= */
+
+.rx-shared-format-bold {
+
+    font-weight: 700;
+
+}
+
+.rx-shared-format-italic {
+
+    font-family: Georgia, serif;
+    font-style: italic;
+
+}
+
+.rx-shared-format-underline {
+
+    text-decoration: underline;
+
+}
+
+.rx-shared-format-strikethrough {
+
+    text-decoration: line-through;
+
+}
+
+.rx-shared-format-clear {
+
+    margin-left: auto;
+
+    padding: 6px 12px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+}
+
+.rx-shared-format-clear:hover:not(:disabled) {
+
+    background: #fff5f5;
+    border-color: #fecaca;
+    color: #dc2626;
+
+}
+
+
+/* =========================================
+   8. TEXT COLOR ROW
+========================================= */
+
+.rx-format-color-row {
+
+    padding-top: 10px;
+
+    border-top: 1px solid #dbe2ea;
+
+}
+
+.rx-format-color-group {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+}
+
+.rx-format-color-group .rx-format-control-label {
+
+    margin-right: 3px;
+
+}
+
+
+/* =========================================
+   9. COLOR PICKER
+========================================= */
+
+.rx-shared-format-toolbar .rx-format-color-picker {
+
+    display: block;
+
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+
+    padding: 3px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+}
+
+.rx-format-color-picker::-webkit-color-swatch-wrapper {
+
+    padding: 1px;
+
+}
+
+.rx-format-color-picker::-webkit-color-swatch {
+
+    border: none;
+    border-radius: 3px;
+
+}
+
+.rx-format-color-picker::-moz-color-swatch {
+
+    border: none;
+    border-radius: 3px;
+
+}
+
+
+/* =========================================
+   10. HEX COLOR INPUT
+========================================= */
+
+.rx-shared-format-toolbar .rx-format-hex-input {
+
+    width: 85px;
+    min-width: 0;
+    height: 34px;
+
+    padding: 6px 8px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    font-family: monospace;
+    font-size: 12px;
+
+    color: #182238;
+
+    box-sizing: border-box;
+
+}
+
+.rx-shared-format-toolbar .rx-format-hex-input:focus {
+
+    outline: none;
+    border-color: #3157d5;
+
+}
+
+.rx-shared-format-toolbar .rx-format-hex-input:invalid {
+
+    border-color: #dc2626;
+
+}
+
+
+/* =========================================
+   11. COLOR ACTION BUTTONS
+========================================= */
+
+.rx-format-color-apply,
+.rx-format-color-reset {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 34px;
+
+    padding: 6px 10px;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+.rx-format-color-apply {
+
+    background: #3157d5;
+    border-color: #3157d5;
+    color: #ffffff;
+
+}
+
+.rx-format-color-apply:hover:not(:disabled) {
+
+    background: #2446bd;
+
+}
+
+.rx-format-color-reset {
+
+    background: #ffffff;
+    color: #64748b;
+
+}
+
+.rx-format-color-reset:hover:not(:disabled) {
+
+    background: #edf2ff;
+    color: #3157d5;
+
+}
+
+
+/* =========================================
+   12. BULLET FORMATTING CONTAINER
+========================================= */
+
+.rx-bullet-controls {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #dbe2ea;
+
+    box-sizing: border-box;
+
+}
+
+.rx-bullet-heading {
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #182238;
+
+}
+
+
+/* =========================================
+   13. BULLET CONTROLS GRID
+========================================= */
+
+.rx-bullet-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+
+}
+
+.rx-bullet-grid label {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+    margin: 0;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: #64748b;
+
+}
+
+
+/* =========================================
+   14. BULLET STYLE AND NUMBER INPUTS
+========================================= */
+
+.rx-shared-format-toolbar .rx-bullet-grid select,
+.rx-shared-format-toolbar .rx-bullet-grid input {
+
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+
+    padding: 6px 8px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+
+    color: #182238;
+
+    box-sizing: border-box;
+
+}
+
+.rx-bullet-grid select {
+
+    cursor: pointer;
+
+}
+
+.rx-bullet-grid select:hover:not(:disabled),
+.rx-bullet-grid input:hover:not(:disabled) {
+
+    border-color: #b8c8ff;
+
+}
+
+.rx-bullet-grid select:focus,
+.rx-bullet-grid input:focus {
+
+    outline: none;
+
+    border-color: #3157d5;
+
+    box-shadow: 0 0 0 2px rgba(49, 87, 213, 0.08);
+
+}
+
+.rx-bullet-grid input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+.rx-bullet-grid input[type="number"]:invalid {
+
+    border-color: #dc2626;
+
+}
+
+
+/* =========================================
+   15. BULLET COLOR PICKER
+========================================= */
+
+.rx-shared-format-toolbar
+.rx-bullet-grid input[type="color"] {
+
+    display: block;
+
+    width: 100%;
+    height: 34px;
+
+    padding: 3px;
+
+    cursor: pointer;
+
+}
+
+.rx-bullet-grid
+input[type="color"]::-webkit-color-swatch-wrapper {
+
+    padding: 1px;
+
+}
+
+.rx-bullet-grid
+input[type="color"]::-webkit-color-swatch {
+
+    border: none;
+    border-radius: 3px;
+
+}
+
+.rx-bullet-grid
+input[type="color"]::-moz-color-swatch {
+
+    border: none;
+    border-radius: 3px;
+
+}
+
+
+/* =========================================
+   16. BULLET ACTION BUTTONS
+========================================= */
+
+.rx-bullet-actions {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.rx-bullet-actions button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+
+    padding: 7px 12px;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+
+}
+
+.rx-bullet-actions
+[data-bullet-action="apply"] {
+
+    background: #3157d5;
+
+    border-color: #3157d5;
+
+    color: #ffffff;
+
+}
+
+.rx-bullet-actions
+[data-bullet-action="apply"]:hover:not(:disabled) {
+
+    background: #2446bd;
+
+    border-color: #2446bd;
+
+}
+
+.rx-bullet-actions
+[data-bullet-action="reset"] {
+
+    background: #ffffff;
+
+    color: #64748b;
+
+}
+
+.rx-bullet-actions
+[data-bullet-action="reset"]:hover:not(:disabled) {
+
+    background: #fff5f5;
+
+    border-color: #fecaca;
+
+    color: #dc2626;
+
+}
+
+
+/* =========================================
+   17. BULLET STATUS
+========================================= */
+
+.rx-bullet-status {
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    color: #64748b;
+
+}
+
+.rx-bullet-status:empty {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   18. DISABLED AND FOCUS STATES
+========================================= */
+
+.rx-shared-format-toolbar button:disabled,
+.rx-shared-format-toolbar select:disabled,
+.rx-shared-format-toolbar input:disabled {
+
+    opacity: 0.45;
+    cursor: not-allowed;
+
+}
+
+.rx-shared-format-toolbar button:focus-visible,
+.rx-shared-format-toolbar select:focus-visible,
+.rx-shared-format-toolbar input:focus-visible {
+
+    outline: 2px solid #3157d5;
+    outline-offset: 2px;
+
+}
+
+
+/* =========================================
+   19. RICH TEXT CONTAINER
+========================================= */
+
+.rx-section-editor .rx-rich-text-container {
+
+    margin: 0;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    transition: border-color 0.15s ease;
+
+}
+
+.rx-section-editor .rx-rich-text-container:focus-within {
+
+    border-color: #3157d5;
+
+    box-shadow: 0 0 0 2px rgba(49, 87, 213, 0.08);
+
+}
+
+
+/* =========================================
+   20. EDITABLE TEXT CONTENT
+========================================= */
+
+.rx-section-editor .rx-rich-text-content {
+
+    width: 100%;
+    min-height: 100px;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    outline: none;
+    border: 0;
+    border-radius: 7px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+.rx-section-editor
+.rx-rich-text-content[aria-multiline="false"] {
+
+    min-height: 42px;
+
+}
+
+
+/* =========================================
+   21. TEXT SELECTION
+========================================= */
+
+.rx-section-editor .rx-rich-text-content::selection,
+.rx-section-editor .rx-rich-text-content *::selection {
+
+    background: #bfdbfe;
+    color: inherit;
+
+}
+
+
+/* =========================================
+   22. CUSTOM BULLETS IN LIVE PREVIEW
+
+   Only applies to customized bullets.
+   Default template bullets remain unchanged.
+========================================= */
+
+#resumePreview li[data-rx-custom-bullet="true"] {
+
+    list-style: none !important;
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+}
+
+#resumePreview li[data-rx-custom-bullet="true"]::marker {
+
+    content: "";
+
+}
+
+
+/* =========================================
+   23. CUSTOM BULLET MARKERS
+========================================= */
+
+#resumePreview li[data-rx-custom-bullet="true"]::before {
+
+    content: attr(data-rx-bullet-marker) !important;
+
+    position: absolute !important;
+
+    top: 0;
+    left: 0;
+
+    display: inline-block;
+
+    width: auto;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    font-family:
+        Arial,
+        "Segoe UI Symbol",
+        sans-serif;
+
+    font-size: var(--rx-bullet-size, 12px);
+
+    font-weight: 400;
+    font-style: normal;
+
+    line-height: inherit;
+
+    color: var(--rx-bullet-color, #182238);
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    transform: none;
+
+}
+
+
+/* =========================================
+   24. NO BULLET STYLE
+========================================= */
+
+#resumePreview
+li[data-rx-custom-bullet="true"]
+[data-rx-bullet-marker=""] {
+
+    list-style: none;
+
+}
+
+#resumePreview
+li[data-rx-custom-bullet="true"][data-rx-bullet-marker=""]::before {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   25. PRINT SUPPORT
+========================================= */
+
+@media print {
+
+    #resumePreview
+    li[data-rx-custom-bullet="true"] {
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+    }
+
+    #resumePreview
+    li[data-rx-custom-bullet="true"]::before {
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+    }
+
+}
+
+
+/* =========================================
+   26. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .rx-bullet-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =========================================
+   27. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .rx-shared-format-toolbar {
+
+        position: relative;
+        top: auto;
+
+        gap: 8px;
+
+        padding: 8px;
+
+        margin-bottom: 14px;
+
+    }
+
+    .rx-format-font-row {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 6px;
+
+    }
+
+    .rx-format-font-row
+    .rx-format-control-group:first-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .rx-shared-format-toolbar .rx-format-select {
+
+        height: 32px;
+        font-size: 11px;
+
+    }
+
+    .rx-shared-format-button {
+
+        min-width: 32px;
+        height: 32px;
+
+        padding: 6px 8px;
+
+        font-size: 12px;
+
+    }
+
+    .rx-shared-format-clear {
+
+        padding: 6px 10px;
+        font-size: 11px;
+
+    }
+
+    .rx-format-color-group {
+
+        gap: 5px;
+
+    }
+
+    .rx-format-color-group .rx-format-control-label {
+
+        flex-basis: 100%;
+
+    }
+
+    .rx-bullet-controls {
+
+        gap: 8px;
+
+        padding-top: 10px;
+
+    }
+
+    .rx-bullet-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 6px;
+
+    }
+
+    .rx-bullet-grid label {
+
+        font-size: 10px;
+
+    }
+
+    .rx-shared-format-toolbar .rx-bullet-grid select,
+    .rx-shared-format-toolbar .rx-bullet-grid input {
+
+        height: 32px;
+
+        font-size: 11px;
+
+    }
+
+    .rx-bullet-actions {
+
+        gap: 6px;
+
+    }
+
+    .rx-bullet-actions button {
+
+        flex: 1;
+
+        padding: 7px 8px;
+
+        font-size: 10px;
+
+    }
+
+    .rx-section-editor .rx-rich-text-content {
+
+        padding: 10px;
+
+    }
+
+}

@@ -1,11 +1,7 @@
 /* =====================================
    RESUMEX - RESUME BUILDER
+   DYNAMIC CUSTOM SECTIONS
 ===================================== */
-
-
-// =====================================
-// 1. AUTHENTICATION
-// =====================================
 
 protectPage();
 
@@ -19,7 +15,7 @@ if (!currentUser) {
 
 
 // =====================================
-// 2. INITIALIZE BUILDER
+// 1. INITIALIZE BUILDER
 // =====================================
 
 function initializeBuilder() {
@@ -31,31 +27,18 @@ function initializeBuilder() {
     let resumeId = urlParams.get("id");
 
     const resumeForm = document.getElementById("resumeForm");
-
     const resumeTitle = document.getElementById("resumeTitle");
-
     const saveStatus = document.getElementById("saveStatus");
 
-
-    // =====================================
-    // DOM ELEMENTS
-    // =====================================
-
     const educationList = document.getElementById("educationList");
-
     const experienceList = document.getElementById("experienceList");
-
     const projectList = document.getElementById("projectList");
-
     const certificationList = document.getElementById("certificationList");
-
     const languageList = document.getElementById("languageList");
 
-    const referenceList = document.getElementById("referenceList");
-
 
     // =====================================
-    // 3. LOCAL STORAGE
+    // 2. LOCAL STORAGE
     // =====================================
 
     function getResumes() {
@@ -106,7 +89,7 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 4. CREATE OR LOAD RESUME
+    // 3. CREATE EMPTY RESUME
     // =====================================
 
     function createEmptyResume() {
@@ -151,16 +134,16 @@ function initializeBuilder() {
 
             languages: [],
 
-            achievements: [],
-
-            hobbies: [],
-
-            references: []
+            customSections: []
 
         };
 
     }
 
+
+    // =====================================
+    // 4. CREATE OR LOAD RESUME
+    // =====================================
 
     let resumes = getResumes();
 
@@ -190,111 +173,416 @@ function initializeBuilder() {
     }
 
 
-    // Make sure all resume sections exist.
+    // =====================================
+    // 5. SUPPORT EXISTING RESUMES
+    // =====================================
 
     resume.personalInfo = resume.personalInfo || {};
 
-    resume.education = Array.isArray(resume.education)
-        ? resume.education
-        : [];
+    const arraySections = [
 
-    resume.experience = Array.isArray(resume.experience)
-        ? resume.experience
-        : [];
+        "education",
+        "experience",
+        "skills",
+        "projects",
+        "certifications",
+        "languages",
+        "customSections"
 
-    resume.skills = Array.isArray(resume.skills)
-        ? resume.skills
-        : [];
+    ];
 
-    resume.projects = Array.isArray(resume.projects)
-        ? resume.projects
-        : [];
 
-    resume.certifications = Array.isArray(resume.certifications)
-        ? resume.certifications
-        : [];
+    arraySections.forEach(function (section) {
 
-    resume.languages = Array.isArray(resume.languages)
-        ? resume.languages
-        : [];
+        if (!Array.isArray(resume[section])) {
 
-    resume.achievements = Array.isArray(resume.achievements)
-        ? resume.achievements
-        : [];
+            resume[section] = [];
 
-    resume.hobbies = Array.isArray(resume.hobbies)
-        ? resume.hobbies
-        : [];
+        }
 
-    resume.references = Array.isArray(resume.references)
-        ? resume.references
-        : [];
+    });
 
 
     // =====================================
-    // 5. SAVE STATUS
+    // 6. MIGRATE OLD OPTIONAL SECTIONS
+    // =====================================
+
+    function createCustomSectionId() {
+
+        return "custom-section-" + crypto.randomUUID();
+
+    }
+
+
+    function migrateLegacySections() {
+
+        let changed = false;
+
+
+        function addMigratedSection(title, entries) {
+
+            const validEntries = entries.filter(function (entry) {
+
+                return Object.values(entry).some(function (value) {
+
+                    return String(value || "").trim() !== "";
+
+                });
+
+            });
+
+
+            if (validEntries.length === 0) {
+
+                return;
+
+            }
+
+
+            let existingSection = resume.customSections.find(
+
+                function (section) {
+
+                    return String(section.title || "")
+                        .trim()
+                        .toLowerCase() === title.toLowerCase();
+
+                }
+
+            );
+
+
+            if (!existingSection) {
+
+                existingSection = {
+
+                    id: createCustomSectionId(),
+
+                    title: title,
+
+                    entries: []
+
+                };
+
+                resume.customSections.push(existingSection);
+
+            }
+
+
+            if (!Array.isArray(existingSection.entries)) {
+
+                existingSection.entries = [];
+
+            }
+
+
+            validEntries.forEach(function (entry) {
+
+                const duplicate = existingSection.entries.some(
+
+                    function (existingEntry) {
+
+                        return [
+
+                            "title",
+                            "subtitle",
+                            "date",
+                            "description"
+
+                        ].every(function (field) {
+
+                            return String(existingEntry[field] || "").trim() ===
+                                String(entry[field] || "").trim();
+
+                        });
+
+                    }
+
+                );
+
+
+                if (!duplicate) {
+
+                    existingSection.entries.push(entry);
+
+                }
+
+            });
+
+            changed = true;
+
+        }
+
+
+        // Migrate achievements.
+
+        if (Array.isArray(resume.achievements)) {
+
+            const achievements = resume.achievements
+
+                .map(function (item) {
+
+                    return String(item || "").trim();
+
+                })
+
+                .filter(Boolean);
+
+
+            if (achievements.length > 0) {
+
+                addMigratedSection("Achievements", [
+
+                    {
+
+                        title: "",
+                        subtitle: "",
+                        date: "",
+                        description: achievements.join("\n")
+
+                    }
+
+                ]);
+
+            }
+
+        }
+
+
+        // Migrate hobbies.
+
+        if (Array.isArray(resume.hobbies)) {
+
+            const hobbies = resume.hobbies
+
+                .map(function (item) {
+
+                    return String(item || "").trim();
+
+                })
+
+                .filter(Boolean);
+
+
+            if (hobbies.length > 0) {
+
+                addMigratedSection("Hobbies", [
+
+                    {
+
+                        title: "",
+                        subtitle: "",
+                        date: "",
+                        description: hobbies.join(", ")
+
+                    }
+
+                ]);
+
+            }
+
+        }
+
+
+        // Migrate references.
+
+        if (Array.isArray(resume.references)) {
+
+            const references = resume.references
+
+                .filter(function (item) {
+
+                    return item && typeof item === "object";
+
+                })
+
+                .map(function (item) {
+
+                    return {
+
+                        title: item.name || "",
+
+                        subtitle: item.position || "",
+
+                        date: "",
+
+                        description: item.contact || ""
+
+                    };
+
+                });
+
+
+            if (references.length > 0) {
+
+                addMigratedSection("References", references);
+
+            }
+
+        }
+
+
+        // Remove legacy properties after migration.
+
+        ["achievements", "hobbies", "references"].forEach(
+
+            function (section) {
+
+                if (Object.prototype.hasOwnProperty.call(resume, section)) {
+
+                    delete resume[section];
+
+                    changed = true;
+
+                }
+
+            }
+
+        );
+
+
+        if (changed) {
+
+            const currentResumes = getResumes();
+
+            const index = currentResumes.findIndex(function (item) {
+
+                return item.id === resumeId;
+
+            });
+
+
+            if (index !== -1) {
+
+                currentResumes[index] = resume;
+
+            } else {
+
+                currentResumes.push(resume);
+
+            }
+
+            saveResumes(currentResumes);
+
+        }
+
+    }
+
+
+    migrateLegacySections();
+
+
+    // =====================================
+    // 7. SAVE STATUS
     // =====================================
 
     function setSaveStatus(message) {
 
         if (saveStatus) {
+
             saveStatus.textContent = message;
+
         }
 
     }
 
 
     // =====================================
-    // 6. SAVE CURRENT RESUME
+    // 8. INPUT HELPERS
     // =====================================
 
-    function saveCurrentResume() {
+    function getValue(id) {
 
-        resume.title = resumeTitle.value.trim() || "Untitled Resume";
+        const element = document.getElementById(id);
 
+        return element ? element.value : "";
 
-        // Personal information
-
-        resume.personalInfo = {
-
-            fullName: document.getElementById("fullName").value.trim(),
-
-            jobTitle: document.getElementById("jobTitle").value.trim(),
-
-            email: document.getElementById("email").value.trim(),
-
-            phone: document.getElementById("phone").value.trim(),
-
-            location: document.getElementById("location").value.trim(),
-
-            linkedin: document.getElementById("linkedin").value.trim(),
-
-            portfolio: document.getElementById("portfolio").value.trim()
-
-        };
+    }
 
 
-        // Summary
+    function setValue(id, value) {
 
-        resume.summary = document.getElementById("summary").value.trim();
+        const element = document.getElementById(id);
+
+        if (element) {
+
+            element.value = value || "";
+
+        }
+
+    }
 
 
-        // Skills
+    function getNewlineSeparatedData(id) {
 
-        resume.skills = document.getElementById("skills").value
+        return getValue(id)
 
-            .split(",")
+            .split(/\r?\n/)
 
-            .map(function (skill) {
+            .map(function (value) {
 
-                return skill.trim();
+                return value.trim();
 
             })
 
             .filter(Boolean);
 
+    }
 
-        // Other sections
+
+    function getPersonalInfo(trimValues = false) {
+
+        const fields = [
+
+            "fullName",
+            "jobTitle",
+            "email",
+            "phone",
+            "location",
+            "linkedin",
+            "portfolio"
+
+        ];
+
+        const info = {};
+
+
+        fields.forEach(function (field) {
+
+            const value = getValue(field);
+
+            info[field] = trimValues ? value.trim() : value;
+
+        });
+
+        return info;
+
+    }
+
+
+    // =====================================
+    // 9. SAVE CURRENT RESUME
+    // =====================================
+
+    function saveCurrentResume() {
+
+        resume.title =
+            resumeTitle.value.trim() || "Untitled Resume";
+
+
+        // Personal information.
+
+        resume.personalInfo = getPersonalInfo(true);
+
+
+        // Summary and skills.
+
+        resume.summary = getValue("summary").trim();
+
+        resume.skills = getNewlineSeparatedData("skills");
+
+
+        // Standard sections.
 
         resume.education = getEducationData();
 
@@ -306,40 +594,78 @@ function initializeBuilder() {
 
         resume.languages = getLanguageData();
 
-        resume.achievements = getAchievementData();
 
-        resume.hobbies = getHobbyData();
+        // Custom sections.
 
-        resume.references = getReferenceData();
+        resume.customSections = ResumeXCustomSections.getData();
 
 
-        // Completion status
+        // Check custom section content.
+
+        const hasCustomContent = resume.customSections.some(
+
+            function (section) {
+
+                return String(section.title || "").trim() !== "" &&
+
+                    section.entries.some(function (entry) {
+
+                        return Object.values(entry).some(
+
+                            function (value) {
+
+                                return String(value || "").trim() !== "";
+
+                            }
+
+                        );
+
+                    });
+
+            }
+
+        );
+
+
+        // Completion status.
 
         const hasPersonalInfo =
+
             resume.personalInfo.fullName !== "" &&
+
             resume.personalInfo.email !== "";
 
+
         const hasResumeContent =
+
             resume.summary !== "" ||
+
             resume.skills.length > 0 ||
-            resume.education.length > 0 ||
-            resume.experience.length > 0 ||
-            resume.projects.length > 0 ||
-            resume.certifications.length > 0 ||
-            resume.languages.length > 0 ||
-            resume.achievements.length > 0 ||
-            resume.hobbies.length > 0 ||
-            resume.references.length > 0;
+
+            hasSectionContent(resume.education) ||
+
+            hasSectionContent(resume.experience) ||
+
+            hasSectionContent(resume.projects) ||
+
+            hasSectionContent(resume.certifications) ||
+
+            hasSectionContent(resume.languages) ||
+
+            hasCustomContent;
+
 
         resume.status = hasPersonalInfo && hasResumeContent
+
             ? "completed"
+
             : "draft";
 
 
         resume.updatedAt = new Date().toISOString();
 
 
-        // Update existing resume
+        // Update existing resume.
 
         const currentResumes = getResumes();
 
@@ -363,6 +689,7 @@ function initializeBuilder() {
 
         const saved = saveResumes(currentResumes);
 
+
         if (saved) {
 
             setSaveStatus("All changes saved");
@@ -375,52 +702,36 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 7. LOAD RESUME DATA
+    // 10. LOAD RESUME DATA
     // =====================================
 
     function loadResumeData() {
 
         resumeTitle.value = resume.title || "";
 
-
         const info = resume.personalInfo;
 
 
-        document.getElementById("fullName").value =
-            info.fullName || "";
+        setValue("fullName", info.fullName);
 
-        document.getElementById("jobTitle").value =
-            info.jobTitle || "";
+        setValue("jobTitle", info.jobTitle);
 
-        document.getElementById("email").value =
-            info.email || "";
+        setValue("email", info.email);
 
-        document.getElementById("phone").value =
-            info.phone || "";
+        setValue("phone", info.phone);
 
-        document.getElementById("location").value =
-            info.location || "";
+        setValue("location", info.location);
 
-        document.getElementById("linkedin").value =
-            info.linkedin || "";
+        setValue("linkedin", info.linkedin);
 
-        document.getElementById("portfolio").value =
-            info.portfolio || "";
+        setValue("portfolio", info.portfolio);
+
+        setValue("summary", resume.summary);
+
+        setValue("skills", resume.skills.join("\n"));
 
 
-        document.getElementById("summary").value =
-            resume.summary || "";
-
-
-        document.getElementById("skills").value =
-            resume.skills.join(", ");
-
-        document.getElementById("achievements").value =
-            resume.achievements.join("\n");
-
-        document.getElementById("hobbies").value =
-            resume.hobbies.join(", ");
-
+        // Render standard sections.
 
         renderEducation();
 
@@ -432,7 +743,13 @@ function initializeBuilder() {
 
         renderLanguages();
 
-        renderReferences();
+
+        // Render custom sections.
+
+        ResumeXCustomSections.load(resume.customSections);
+
+
+        // Update live preview.
 
         updatePreview();
 
@@ -440,26 +757,132 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 8. EDUCATION SECTION
+    // 11. DYNAMIC ITEM HELPERS
     // =====================================
 
-    function addEducation(data = {}) {
+    function createDynamicItem(
+        container,
+        heading,
+        content,
+        fields,
+        data
+    ) {
 
         const item = document.createElement("div");
 
         item.className = "dynamic-item";
 
+
         item.innerHTML = `
 
             <div class="dynamic-item-header">
 
-                <h3>Education Details</h3>
+                <h3>${heading}</h3>
 
                 <button type="button" class="remove-button">
                     Remove
                 </button>
 
             </div>
+
+            ${content}
+
+        `;
+
+
+        Object.keys(fields).forEach(function (key) {
+
+            const input = item.querySelector(fields[key]);
+
+            if (input) {
+
+                input.value = data[key] || "";
+
+            }
+
+        });
+
+
+        item.querySelector(".remove-button").addEventListener(
+
+            "click",
+
+            function () {
+
+                item.remove();
+
+                saveAndUpdate();
+
+            }
+
+        );
+
+
+        container.appendChild(item);
+
+        return item;
+
+    }
+
+
+    function getDynamicData(container, fields) {
+
+        const items = container.querySelectorAll(".dynamic-item");
+
+        return Array.from(items).map(function (item) {
+
+            const data = {};
+
+            Object.keys(fields).forEach(function (key) {
+
+                const input = item.querySelector(fields[key]);
+
+                data[key] = input ? input.value : "";
+
+            });
+
+            return data;
+
+        });
+
+    }
+
+
+    function renderDynamicItems(container, data, addFunction) {
+
+        container.innerHTML = "";
+
+        data.forEach(function (item) {
+
+            addFunction(item);
+
+        });
+
+    }
+
+
+    // =====================================
+    // 12. EDUCATION SECTION
+    // =====================================
+
+    const educationFields = {
+
+        degree: ".edu-degree",
+
+        school: ".edu-school",
+
+        startYear: ".edu-start",
+
+        endYear: ".edu-end",
+
+        description: ".edu-description"
+
+    };
+
+
+    function addEducation(data = {}) {
+
+        const content = `
 
             <div class="form-grid">
 
@@ -528,101 +951,67 @@ function initializeBuilder() {
         `;
 
 
-        item.querySelector(".edu-degree").value =
-            data.degree || "";
+        createDynamicItem(
 
-        item.querySelector(".edu-school").value =
-            data.school || "";
+            educationList,
 
-        item.querySelector(".edu-start").value =
-            data.startYear || "";
+            "Education Details",
 
-        item.querySelector(".edu-end").value =
-            data.endYear || "";
+            content,
 
-        item.querySelector(".edu-description").value =
-            data.description || "";
+            educationFields,
 
-
-        item.querySelector(".remove-button").addEventListener(
-
-            "click",
-
-            function () {
-
-                item.remove();
-
-                saveAndUpdate();
-
-            }
+            data
 
         );
-
-
-        educationList.appendChild(item);
 
     }
 
 
     function renderEducation() {
 
-        educationList.innerHTML = "";
+        renderDynamicItems(
 
-        resume.education.forEach(function (item) {
+            educationList,
 
-            addEducation(item);
+            resume.education,
 
-        });
+            addEducation
+
+        );
 
     }
 
 
     function getEducationData() {
 
-        const items = educationList.querySelectorAll(".dynamic-item");
-
-        return Array.from(items).map(function (item) {
-
-            return {
-
-                degree: item.querySelector(".edu-degree").value,
-
-                school: item.querySelector(".edu-school").value,
-
-                startYear: item.querySelector(".edu-start").value,
-
-                endYear: item.querySelector(".edu-end").value,
-
-                description: item.querySelector(".edu-description").value
-
-            };
-
-        });
+        return getDynamicData(educationList, educationFields);
 
     }
 
 
     // =====================================
-    // 9. EXPERIENCE SECTION
+    // 13. EXPERIENCE SECTION
     // =====================================
+
+    const experienceFields = {
+
+        role: ".exp-role",
+
+        company: ".exp-company",
+
+        startDate: ".exp-start",
+
+        endDate: ".exp-end",
+
+        description: ".exp-description"
+
+    };
+
 
     function addExperience(data = {}) {
 
-        const item = document.createElement("div");
-
-        item.className = "dynamic-item";
-
-        item.innerHTML = `
-
-            <div class="dynamic-item-header">
-
-                <h3>Work Experience</h3>
-
-                <button type="button" class="remove-button">
-                    Remove
-                </button>
-
-            </div>
+        const content = `
 
             <div class="form-grid">
 
@@ -685,8 +1074,10 @@ function initializeBuilder() {
                     ></textarea>
 
                     <small class="field-hint">
+
                         Press Enter for a new bullet point.
                         Start each one with an action verb.
+
                     </small>
 
                 </div>
@@ -696,101 +1087,65 @@ function initializeBuilder() {
         `;
 
 
-        item.querySelector(".exp-role").value =
-            data.role || "";
+        createDynamicItem(
 
-        item.querySelector(".exp-company").value =
-            data.company || "";
+            experienceList,
 
-        item.querySelector(".exp-start").value =
-            data.startDate || "";
+            "Work Experience",
 
-        item.querySelector(".exp-end").value =
-            data.endDate || "";
+            content,
 
-        item.querySelector(".exp-description").value =
-            data.description || "";
+            experienceFields,
 
-
-        item.querySelector(".remove-button").addEventListener(
-
-            "click",
-
-            function () {
-
-                item.remove();
-
-                saveAndUpdate();
-
-            }
+            data
 
         );
-
-
-        experienceList.appendChild(item);
 
     }
 
 
     function renderExperience() {
 
-        experienceList.innerHTML = "";
+        renderDynamicItems(
 
-        resume.experience.forEach(function (item) {
+            experienceList,
 
-            addExperience(item);
+            resume.experience,
 
-        });
+            addExperience
+
+        );
 
     }
 
 
     function getExperienceData() {
 
-        const items = experienceList.querySelectorAll(".dynamic-item");
-
-        return Array.from(items).map(function (item) {
-
-            return {
-
-                role: item.querySelector(".exp-role").value,
-
-                company: item.querySelector(".exp-company").value,
-
-                startDate: item.querySelector(".exp-start").value,
-
-                endDate: item.querySelector(".exp-end").value,
-
-                description: item.querySelector(".exp-description").value
-
-            };
-
-        });
+        return getDynamicData(experienceList, experienceFields);
 
     }
 
 
     // =====================================
-    // 10. PROJECTS SECTION
+    // 14. PROJECTS SECTION
     // =====================================
+
+    const projectFields = {
+
+        name: ".project-name",
+
+        link: ".project-link",
+
+        technologies: ".project-tech",
+
+        description: ".project-description"
+
+    };
+
 
     function addProject(data = {}) {
 
-        const item = document.createElement("div");
-
-        item.className = "dynamic-item";
-
-        item.innerHTML = `
-
-            <div class="dynamic-item-header">
-
-                <h3>Project Details</h3>
-
-                <button type="button" class="remove-button">
-                    Remove
-                </button>
-
-            </div>
+        const content = `
 
             <div class="form-group">
 
@@ -838,8 +1193,10 @@ function initializeBuilder() {
                 ></textarea>
 
                 <small class="field-hint">
+
                     Press Enter for a new bullet point.
                     Say what you built and what it achieved.
+
                 </small>
 
             </div>
@@ -847,96 +1204,65 @@ function initializeBuilder() {
         `;
 
 
-        item.querySelector(".project-name").value =
-            data.name || "";
+        createDynamicItem(
 
-        item.querySelector(".project-link").value =
-            data.link || "";
+            projectList,
 
-        item.querySelector(".project-tech").value =
-            data.technologies || "";
+            "Project Details",
 
-        item.querySelector(".project-description").value =
-            data.description || "";
+            content,
 
+            projectFields,
 
-        item.querySelector(".remove-button").addEventListener(
-
-            "click",
-
-            function () {
-
-                item.remove();
-
-                saveAndUpdate();
-
-            }
+            data
 
         );
-
-
-        projectList.appendChild(item);
 
     }
 
 
     function renderProjects() {
 
-        projectList.innerHTML = "";
+        renderDynamicItems(
 
-        resume.projects.forEach(function (item) {
+            projectList,
 
-            addProject(item);
+            resume.projects,
 
-        });
+            addProject
+
+        );
 
     }
 
 
     function getProjectData() {
 
-        const items = projectList.querySelectorAll(".dynamic-item");
-
-        return Array.from(items).map(function (item) {
-
-            return {
-
-                name: item.querySelector(".project-name").value,
-
-                link: item.querySelector(".project-link").value,
-
-                technologies: item.querySelector(".project-tech").value,
-
-                description: item.querySelector(".project-description").value
-
-            };
-
-        });
+        return getDynamicData(projectList, projectFields);
 
     }
 
 
     // =====================================
-    // 11. CERTIFICATIONS SECTION
+    // 15. CERTIFICATIONS SECTION
     // =====================================
+
+    const certificationFields = {
+
+        name: ".cert-name",
+
+        organization: ".cert-organization",
+
+        date: ".cert-date",
+
+        link: ".cert-link"
+
+    };
+
 
     function addCertification(data = {}) {
 
-        const item = document.createElement("div");
-
-        item.className = "dynamic-item";
-
-        item.innerHTML = `
-
-            <div class="dynamic-item-header">
-
-                <h3>Certification Details</h3>
-
-                <button type="button" class="remove-button">
-                    Remove
-                </button>
-
-            </div>
+        const content = `
 
             <div class="form-grid">
 
@@ -992,97 +1318,67 @@ function initializeBuilder() {
         `;
 
 
-        item.querySelector(".cert-name").value =
-            data.name || "";
+        createDynamicItem(
 
-        item.querySelector(".cert-organization").value =
-            data.organization || "";
+            certificationList,
 
-        item.querySelector(".cert-date").value =
-            data.date || "";
+            "Certification Details",
 
-        item.querySelector(".cert-link").value =
-            data.link || "";
+            content,
 
+            certificationFields,
 
-        item.querySelector(".remove-button").addEventListener(
-
-            "click",
-
-            function () {
-
-                item.remove();
-
-                saveAndUpdate();
-
-            }
+            data
 
         );
-
-
-        certificationList.appendChild(item);
 
     }
 
 
     function renderCertifications() {
 
-        certificationList.innerHTML = "";
+        renderDynamicItems(
 
-        resume.certifications.forEach(function (item) {
+            certificationList,
 
-            addCertification(item);
+            resume.certifications,
 
-        });
+            addCertification
+
+        );
 
     }
 
 
     function getCertificationData() {
 
-        const items = certificationList.querySelectorAll(".dynamic-item");
+        return getDynamicData(
 
-        return Array.from(items).map(function (item) {
+            certificationList,
 
-            return {
+            certificationFields
 
-                name: item.querySelector(".cert-name").value,
-
-                organization: item.querySelector(".cert-organization").value,
-
-                date: item.querySelector(".cert-date").value,
-
-                link: item.querySelector(".cert-link").value
-
-            };
-
-        });
+        );
 
     }
 
 
     // =====================================
-    // 11B. LANGUAGES, ACHIEVEMENTS,
-    // HOBBIES AND REFERENCES
+    // 16. LANGUAGES SECTION
     // =====================================
+
+    const languageFields = {
+
+        name: ".lang-name",
+
+        level: ".lang-level"
+
+    };
+
 
     function addLanguage(data = {}) {
 
-        const item = document.createElement("div");
-
-        item.className = "dynamic-item";
-
-        item.innerHTML = `
-
-            <div class="dynamic-item-header">
-
-                <h3>Language</h3>
-
-                <button type="button" class="remove-button">
-                    Remove
-                </button>
-
-            </div>
+        const content = `
 
             <div class="form-grid">
 
@@ -1137,230 +1433,47 @@ function initializeBuilder() {
         `;
 
 
-        item.querySelector(".lang-name").value =
-            data.name || "";
+        createDynamicItem(
 
-        item.querySelector(".lang-level").value =
-            data.level || "";
+            languageList,
 
+            "Language",
 
-        item.querySelector(".remove-button").addEventListener(
+            content,
 
-            "click",
+            languageFields,
 
-            function () {
-
-                item.remove();
-
-                saveAndUpdate();
-
-            }
+            data
 
         );
-
-
-        languageList.appendChild(item);
 
     }
 
 
     function renderLanguages() {
 
-        languageList.innerHTML = "";
+        renderDynamicItems(
 
-        resume.languages.forEach(function (item) {
+            languageList,
 
-            addLanguage(item);
+            resume.languages,
 
-        });
+            addLanguage
+
+        );
 
     }
 
 
     function getLanguageData() {
 
-        const items = languageList.querySelectorAll(".dynamic-item");
-
-        return Array.from(items).map(function (item) {
-
-            return {
-
-                name: item.querySelector(".lang-name").value,
-
-                level: item.querySelector(".lang-level").value
-
-            };
-
-        });
-
-    }
-
-
-    // One achievement on every line.
-
-    function getAchievementData() {
-
-        return document.getElementById("achievements").value
-
-            .split("\n")
-
-            .map(function (line) {
-
-                return line.replace(/^[\s\-•*·]+/, "").trim();
-
-            })
-
-            .filter(Boolean);
-
-    }
-
-
-    // Hobbies are separated with commas, like skills.
-
-    function getHobbyData() {
-
-        return document.getElementById("hobbies").value
-
-            .split(",")
-
-            .map(function (hobby) {
-
-                return hobby.trim();
-
-            })
-
-            .filter(Boolean);
-
-    }
-
-
-    function addReference(data = {}) {
-
-        const item = document.createElement("div");
-
-        item.className = "dynamic-item";
-
-        item.innerHTML = `
-
-            <div class="dynamic-item-header">
-
-                <h3>Reference</h3>
-
-                <button type="button" class="remove-button">
-                    Remove
-                </button>
-
-            </div>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-
-                    <label>Name</label>
-
-                    <input
-                        type="text"
-                        class="ref-name"
-                        placeholder="Michael Scott"
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Job Title and Company</label>
-
-                    <input
-                        type="text"
-                        class="ref-position"
-                        placeholder="Manager, Techno Media"
-                    >
-
-                </div>
-
-                <div class="form-group full-width">
-
-                    <label>Email or Phone</label>
-
-                    <input
-                        type="text"
-                        class="ref-contact"
-                        placeholder="michael@example.com"
-                    >
-
-                </div>
-
-            </div>
-
-        `;
-
-
-        item.querySelector(".ref-name").value =
-            data.name || "";
-
-        item.querySelector(".ref-position").value =
-            data.position || "";
-
-        item.querySelector(".ref-contact").value =
-            data.contact || "";
-
-
-        item.querySelector(".remove-button").addEventListener(
-
-            "click",
-
-            function () {
-
-                item.remove();
-
-                saveAndUpdate();
-
-            }
-
-        );
-
-
-        referenceList.appendChild(item);
-
-    }
-
-
-    function renderReferences() {
-
-        referenceList.innerHTML = "";
-
-        resume.references.forEach(function (item) {
-
-            addReference(item);
-
-        });
-
-    }
-
-
-    function getReferenceData() {
-
-        const items = referenceList.querySelectorAll(".dynamic-item");
-
-        return Array.from(items).map(function (item) {
-
-            return {
-
-                name: item.querySelector(".ref-name").value,
-
-                position: item.querySelector(".ref-position").value,
-
-                contact: item.querySelector(".ref-contact").value
-
-            };
-
-        });
+        return getDynamicData(languageList, languageFields);
 
     }
 
 
     // =====================================
-    // 12. LIVE PREVIEW HELPERS
+    // 17. LIVE PREVIEW HELPERS
     // =====================================
 
     function setText(id, value, fallback = "") {
@@ -1383,7 +1496,9 @@ function initializeBuilder() {
         if (element) {
 
             element.style.display = shouldShow
+
                 ? "block"
+
                 : "none";
 
         }
@@ -1391,8 +1506,24 @@ function initializeBuilder() {
     }
 
 
-    // Shows every line of a description as a bullet point.
-    // A single plain line stays a normal paragraph.
+    function hasSectionContent(items) {
+
+        return items.some(function (item) {
+
+            return Object.values(item).some(function (value) {
+
+                return String(value || "").trim() !== "";
+
+            });
+
+        });
+
+    }
+
+
+    // =====================================
+    // 18. DESCRIPTION AND BULLET POINTS
+    // =====================================
 
     function addDescription(entry, description) {
 
@@ -1518,42 +1649,77 @@ function initializeBuilder() {
     }
 
 
+    function renderPreviewList(id, items) {
+
+        const container = document.getElementById(id);
+
+        if (!container) {
+
+            return;
+
+        }
+
+        container.innerHTML = "";
+
+
+        if (items.length === 0) {
+
+            return;
+
+        }
+
+
+        const list = document.createElement("ul");
+
+
+        items.forEach(function (item) {
+
+            const listItem = document.createElement("li");
+
+            listItem.textContent = item;
+
+            list.appendChild(listItem);
+
+        });
+
+
+        container.appendChild(list);
+
+    }
+
+
     // =====================================
-    // 13. UPDATE LIVE PREVIEW
+    // 19. UPDATE LIVE PREVIEW
     // =====================================
 
     function updatePreview() {
 
-        const info = {
-
-            fullName: document.getElementById("fullName").value,
-
-            jobTitle: document.getElementById("jobTitle").value,
-
-            email: document.getElementById("email").value,
-
-            phone: document.getElementById("phone").value,
-
-            location: document.getElementById("location").value,
-
-            linkedin: document.getElementById("linkedin").value,
-
-            portfolio: document.getElementById("portfolio").value
-
-        };
+        const info = getPersonalInfo();
 
 
-        // Personal information
+        // =================================
+        // PERSONAL INFORMATION
+        // =================================
 
         setText("previewName", info.fullName, "Your Name");
 
-        setText("previewJobTitle", info.jobTitle, "Professional Title");
+        setText(
+
+            "previewJobTitle",
+
+            info.jobTitle,
+
+            "Professional Title"
+
+        );
 
 
         const contactDetails = [
 
             info.email,
+
             info.phone,
+
             info.location
 
         ].filter(Boolean);
@@ -1565,6 +1731,7 @@ function initializeBuilder() {
         const links = [
 
             info.linkedin,
+
             info.portfolio
 
         ].filter(Boolean);
@@ -1573,20 +1740,34 @@ function initializeBuilder() {
         setText("previewLinks", links.join(" | "));
 
 
-        // Summary
+        // =================================
+        // SUMMARY
+        // =================================
 
-        const summary = document.getElementById("summary").value;
+        const summary = getValue("summary");
 
         setText("previewSummary", summary);
 
-        showSection("summaryPreviewSection", Boolean(summary.trim()));
+        showSection(
+
+            "summaryPreviewSection",
+
+            Boolean(summary.trim())
+
+        );
 
 
-        // Education
+        // =================================
+        // EDUCATION
+        // =================================
 
         const education = getEducationData();
 
-        const educationPreview = document.getElementById("previewEducation");
+        const educationPreview = document.getElementById(
+
+            "previewEducation"
+
+        );
 
         educationPreview.innerHTML = "";
 
@@ -1596,6 +1777,7 @@ function initializeBuilder() {
             const dates = [
 
                 item.startYear,
+
                 item.endYear
 
             ].filter(Boolean).join(" - ");
@@ -1604,9 +1786,13 @@ function initializeBuilder() {
             addPreviewEntry(
 
                 educationPreview,
+
                 item.degree,
+
                 item.school,
+
                 dates,
+
                 item.description
 
             );
@@ -1618,24 +1804,22 @@ function initializeBuilder() {
 
             "educationPreviewSection",
 
-            education.some(function (item) {
-
-                return Object.values(item).some(function (value) {
-
-                    return String(value).trim() !== "";
-
-                });
-
-            })
+            hasSectionContent(education)
 
         );
 
 
-        // Experience
+        // =================================
+        // EXPERIENCE
+        // =================================
 
         const experience = getExperienceData();
 
-        const experiencePreview = document.getElementById("previewExperience");
+        const experiencePreview = document.getElementById(
+
+            "previewExperience"
+
+        );
 
         experiencePreview.innerHTML = "";
 
@@ -1645,6 +1829,7 @@ function initializeBuilder() {
             const dates = [
 
                 item.startDate,
+
                 item.endDate
 
             ].filter(Boolean).join(" - ");
@@ -1653,9 +1838,13 @@ function initializeBuilder() {
             addPreviewEntry(
 
                 experiencePreview,
+
                 item.role,
+
                 item.company,
+
                 dates,
+
                 item.description
 
             );
@@ -1667,35 +1856,22 @@ function initializeBuilder() {
 
             "experiencePreviewSection",
 
-            experience.some(function (item) {
-
-                return Object.values(item).some(function (value) {
-
-                    return String(value).trim() !== "";
-
-                });
-
-            })
+            hasSectionContent(experience)
 
         );
 
 
-        // Skills
+        // =================================
+        // SKILLS
+        // =================================
 
-        const skills = document.getElementById("skills").value
+        const skills = getNewlineSeparatedData("skills");
 
-            .split(",")
+        const skillsPreview = document.getElementById(
 
-            .map(function (skill) {
+            "previewSkills"
 
-                return skill.trim();
-
-            })
-
-            .filter(Boolean);
-
-
-        const skillsPreview = document.getElementById("previewSkills");
+        );
 
         skillsPreview.innerHTML = "";
 
@@ -1713,14 +1889,26 @@ function initializeBuilder() {
         });
 
 
-        showSection("skillsPreviewSection", skills.length > 0);
+        showSection(
+
+            "skillsPreviewSection",
+
+            skills.length > 0
+
+        );
 
 
-        // Projects
+        // =================================
+        // PROJECTS
+        // =================================
 
         const projects = getProjectData();
 
-        const projectsPreview = document.getElementById("previewProjects");
+        const projectsPreview = document.getElementById(
+
+            "previewProjects"
+
+        );
 
         projectsPreview.innerHTML = "";
 
@@ -1730,9 +1918,13 @@ function initializeBuilder() {
             addPreviewEntry(
 
                 projectsPreview,
+
                 item.name,
+
                 item.technologies,
+
                 "",
+
                 item.description
 
             );
@@ -1744,25 +1936,21 @@ function initializeBuilder() {
 
             "projectsPreviewSection",
 
-            projects.some(function (item) {
-
-                return Object.values(item).some(function (value) {
-
-                    return String(value).trim() !== "";
-
-                });
-
-            })
+            hasSectionContent(projects)
 
         );
 
 
-        // Certifications
+        // =================================
+        // CERTIFICATIONS
+        // =================================
 
         const certifications = getCertificationData();
 
         const certificationPreview = document.getElementById(
+
             "previewCertifications"
+
         );
 
         certificationPreview.innerHTML = "";
@@ -1773,20 +1961,56 @@ function initializeBuilder() {
             const details = [
 
                 item.organization,
+
                 item.date
 
             ].filter(Boolean).join(" | ");
 
 
+            const previousCount =
+                certificationPreview.children.length;
+
             addPreviewEntry(
 
                 certificationPreview,
+
                 item.name,
+
                 details,
+
                 "",
+
                 item.link
 
             );
+
+            if (
+                certificationPreview.children.length >
+                previousCount
+            ) {
+
+                const originalEntry =
+                    certificationPreview.lastElementChild;
+
+                const certificateItem =
+                    document.createElement("li");
+
+                certificateItem.className =
+                    "preview-entry rx-certificate-bullet";
+
+                while (originalEntry.firstChild) {
+
+                    certificateItem.appendChild(
+                        originalEntry.firstChild
+                    );
+
+                }
+
+                originalEntry.replaceWith(
+                    certificateItem
+                );
+
+            }
 
         });
 
@@ -1795,149 +2019,60 @@ function initializeBuilder() {
 
             "certificationsPreviewSection",
 
-            certifications.some(function (item) {
-
-                return Object.values(item).some(function (value) {
-
-                    return String(value).trim() !== "";
-
-                });
-
-            })
+            hasSectionContent(certifications)
 
         );
 
 
-        // Languages
+        // =================================
+        // LANGUAGES
+        // =================================
 
-        const languages = getLanguageData().filter(function (item) {
+        const languages = getLanguageData().filter(
 
-            return item.name.trim() !== "";
+            function (item) {
+
+                return item.name.trim() !== "";
+
+            }
+
+        );
+
+
+        const languageItems = languages.map(function (item) {
+
+            return item.level
+
+                ? item.name + " (" + item.level + ")"
+
+                : item.name;
 
         });
 
 
-        const languagePreview = document.getElementById(
-            "previewLanguages"
-        );
-
-        languagePreview.innerHTML = "";
-
-
-        if (languages.length > 0) {
-
-            const languageItems = document.createElement("ul");
-
-
-            languages.forEach(function (item) {
-
-                const listItem = document.createElement("li");
-
-                listItem.textContent = item.level
-                    ? item.name + " (" + item.level + ")"
-                    : item.name;
-
-                languageItems.appendChild(listItem);
-
-            });
-
-
-            languagePreview.appendChild(languageItems);
-
-        }
-
-
-        showSection("languagesPreviewSection", languages.length > 0);
-
-
-        // Achievements
-
-        const achievements = getAchievementData();
-
-        const achievementPreview = document.getElementById(
-            "previewAchievements"
-        );
-
-        achievementPreview.innerHTML = "";
-
-
-        if (achievements.length > 0) {
-
-            const achievementItems = document.createElement("ul");
-
-
-            achievements.forEach(function (achievement) {
-
-                const listItem = document.createElement("li");
-
-                listItem.textContent = achievement;
-
-                achievementItems.appendChild(listItem);
-
-            });
-
-
-            achievementPreview.appendChild(achievementItems);
-
-        }
+        renderPreviewList("previewLanguages", languageItems);
 
 
         showSection(
-            "achievementsPreviewSection",
-            achievements.length > 0
+
+            "languagesPreviewSection",
+
+            languages.length > 0
+
         );
 
 
-        // Hobbies
+        // =================================
+        // CUSTOM RESUME SECTIONS
+        // =================================
 
-        const hobbies = getHobbyData();
-
-        setText("previewHobbies", hobbies.join(", "));
-
-        showSection("hobbiesPreviewSection", hobbies.length > 0);
-
-
-        // References
-
-        const references = getReferenceData().filter(function (item) {
-
-            return item.name.trim() !== "";
-
-        });
-
-
-        const referencePreview = document.getElementById(
-            "previewReferences"
-        );
-
-        referencePreview.innerHTML = "";
-
-
-        references.forEach(function (item) {
-
-            addPreviewEntry(
-
-                referencePreview,
-                item.name,
-                item.position,
-                "",
-                item.contact
-
-            );
-
-        });
-
-
-        showSection(
-            "referencesPreviewSection",
-            references.length > 0
-        );
+        ResumeXCustomSections.renderPreview();
 
     }
 
 
     // =====================================
-    // 14. SAVE AND UPDATE
+    // 20. SAVE AND UPDATE
     // =====================================
 
     function saveAndUpdate() {
@@ -1952,7 +2087,7 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 15. ADD BUTTON EVENTS
+    // 21. ADD BUTTON EVENTS
     // =====================================
 
     document.getElementById("addEducation").addEventListener(
@@ -2030,23 +2165,8 @@ function initializeBuilder() {
     );
 
 
-    document.getElementById("addReference").addEventListener(
-
-        "click",
-
-        function () {
-
-            addReference();
-
-            saveAndUpdate();
-
-        }
-
-    );
-
-
     // =====================================
-    // 16. SAVE BUTTON
+    // 22. SAVE BUTTON
     // =====================================
 
     document.getElementById("saveButton").addEventListener(
@@ -2071,27 +2191,29 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 17. DOWNLOAD PDF
-    // CAPTURE THE EXISTING LIVE PREVIEW
+    // 23. DOWNLOAD PDF
+    // CAPTURE EXISTING LIVE PREVIEW
     // =====================================
-
-
-    // Load a PDF library only when it is not already available.
 
     function loadPDFLibrary(src) {
 
         return new Promise(function (resolve, reject) {
 
             const existingScript = document.querySelector(
+
                 'script[src="' + src + '"]'
+
             );
 
 
             if (existingScript) {
 
                 if (
+
                     src.includes("html2canvas") &&
+
                     window.html2canvas
+
                 ) {
 
                     resolve();
@@ -2102,9 +2224,13 @@ function initializeBuilder() {
 
 
                 if (
+
                     src.includes("jspdf") &&
+
                     window.jspdf &&
+
                     window.jspdf.jsPDF
+
                 ) {
 
                     resolve();
@@ -2132,7 +2258,9 @@ function initializeBuilder() {
                     function () {
 
                         reject(
+
                             new Error("Unable to load PDF library.")
+
                         );
 
                     },
@@ -2153,10 +2281,13 @@ function initializeBuilder() {
 
             script.onload = resolve;
 
+
             script.onerror = function () {
 
                 reject(
+
                     new Error("Unable to load PDF library.")
+
                 );
 
             };
@@ -2169,13 +2300,14 @@ function initializeBuilder() {
     }
 
 
-    // Make sure both PDF libraries are available.
+    // =====================================
+    // 24. PREPARE PDF LIBRARIES
+    // =====================================
 
     async function preparePDFLibraries() {
 
-        // Load html2canvas-pro instead of the original html2canvas.
-
         const html2canvasProURL =
+
             "https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js";
 
 
@@ -2200,7 +2332,9 @@ function initializeBuilder() {
                 script.onerror = function () {
 
                     reject(
+
                         new Error("Unable to load html2canvas-pro.")
+
                     );
 
                 };
@@ -2225,7 +2359,9 @@ function initializeBuilder() {
         if (!window.jspdf || !window.jspdf.jsPDF) {
 
             await loadPDFLibrary(
+
                 "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+
             );
 
         }
@@ -2240,12 +2376,16 @@ function initializeBuilder() {
     }
 
 
-    // Wait until preview images are ready.
+    // =====================================
+    // 25. WAIT FOR PREVIEW IMAGES
+    // =====================================
 
     async function waitForPreviewImages(element) {
 
         const images = Array.from(
+
             element.querySelectorAll("img")
+
         );
 
 
@@ -2264,14 +2404,16 @@ function initializeBuilder() {
                         } catch (error) {
 
                             console.warn(
+
                                 "Image decoding skipped:",
+
                                 error
+
                             );
 
                         }
 
                     }
-
 
                     return;
 
@@ -2310,12 +2452,13 @@ function initializeBuilder() {
     }
 
 
-    // Capture the existing live preview and create A4 PDF pages.
+    // =====================================
+    // 26. GENERATE A4 PDF
+    // =====================================
 
     async function generatePreviewPDF() {
 
         const resumePaper = document.getElementById("resumePreview");
-
 
         if (!resumePaper) {
 
@@ -2323,8 +2466,23 @@ function initializeBuilder() {
 
         }
 
+        // =====================================
+        // 1. HIGH-QUALITY PDF SETTINGS
+        // =====================================
 
-        // Make sure pagination is updated before capturing.
+        const PAGE_WIDTH = 210;
+
+        const PAGE_HEIGHT = 297;
+
+        const TARGET_DPI = 300;
+
+        const TARGET_PIXEL_WIDTH = Math.ceil(
+            PAGE_WIDTH / 25.4 * TARGET_DPI
+        );
+
+        // =====================================
+        // 2. REFRESH EXISTING PAGINATION
+        // =====================================
 
         if (window.ResumeXPagination) {
 
@@ -2332,8 +2490,9 @@ function initializeBuilder() {
 
         }
 
-
-        // Wait for fonts to finish loading.
+        // =====================================
+        // 3. WAIT FOR FONTS AND IMAGES
+        // =====================================
 
         if (document.fonts && document.fonts.ready) {
 
@@ -2341,73 +2500,95 @@ function initializeBuilder() {
 
         }
 
-
-        // Wait for preview images.
-
         await waitForPreviewImages(resumePaper);
 
+        // =====================================
+        // 4. CAPTURE HIGH-RESOLUTION PREVIEW
+        // =====================================
 
         let capturedCanvas;
 
-
-        // Hide only the grey page guides during PDF capture.
-        // The live preview layout and pagination remain unchanged.
+        const hadPageGuideClass =
+            resumePaper.classList.contains("no-page-guides");
 
         resumePaper.classList.add("no-page-guides");
 
-
         try {
 
-            capturedCanvas = await window.html2canvas(resumePaper, {
+            const captureWidth = resumePaper.scrollWidth;
 
-                scale: 2,
+            const captureHeight = resumePaper.scrollHeight;
 
-                useCORS: true,
+            if (!captureWidth || !captureHeight) {
 
-                allowTaint: false,
+                throw new Error("Invalid resume preview dimensions.");
 
-                backgroundColor: "#ffffff",
+            }
 
-                logging: false,
+            // Calculate the scale required for 300 DPI.
 
+            const captureScale =
+                TARGET_PIXEL_WIDTH / captureWidth;
 
-                width: resumePaper.scrollWidth,
+            // Capture without changing the preview layout.
 
-                height: resumePaper.scrollHeight,
+            capturedCanvas = await window.html2canvas(
 
+                resumePaper,
 
-                windowWidth: Math.max(
+                {
 
-                    document.documentElement.clientWidth,
+                    scale: captureScale,
 
-                    resumePaper.scrollWidth
+                    useCORS: true,
 
-                ),
+                    allowTaint: false,
 
+                    backgroundColor: "#ffffff",
 
-                windowHeight: Math.max(
+                    logging: false,
 
-                    window.innerHeight,
+                    width: captureWidth,
 
-                    resumePaper.scrollHeight
+                    height: captureHeight,
 
-                ),
+                    windowWidth: Math.max(
 
+                        document.documentElement.clientWidth,
 
-                scrollX: 0,
+                        captureWidth
 
-                scrollY: 0
+                    ),
 
-            });
+                    windowHeight: Math.max(
+
+                        window.innerHeight,
+
+                        captureHeight
+
+                    ),
+
+                    scrollX: 0,
+
+                    scrollY: 0
+
+                }
+
+            );
 
         } finally {
 
-            // Restore page guides immediately after capturing.
+            if (!hadPageGuideClass) {
 
-            resumePaper.classList.remove("no-page-guides");
+                resumePaper.classList.remove("no-page-guides");
+
+            }
 
         }
 
+        // =====================================
+        // 5. VALIDATE CAPTURE
+        // =====================================
 
         if (
 
@@ -2423,29 +2604,43 @@ function initializeBuilder() {
 
         }
 
-
-        // Create the PDF.
+        // =====================================
+        // 6. CREATE HIGH-QUALITY A4 PDF
+        // =====================================
 
         const jsPDF = window.jspdf.jsPDF;
 
-        const pdf = new jsPDF("p", "mm", "a4");
+        const pdf = new jsPDF({
 
+            orientation: "portrait",
 
-        const pageWidth = 210;
+            unit: "mm",
 
-        const pageHeight = 297;
+            format: "a4",
 
+            compress: true,
 
-        // Calculate A4 page height in captured pixels.
+            precision: 12
+
+        });
+
+        // =====================================
+        // 7. CALCULATE A4 PIXEL DIMENSIONS
+        // =====================================
 
         const pagePixelHeight = Math.round(
 
-            capturedCanvas.width * pageHeight / pageWidth
+            capturedCanvas.width *
+
+            PAGE_HEIGHT /
+
+            PAGE_WIDTH
 
         );
 
-
-        // Use the page count from ResumeX pagination.
+        // =====================================
+        // 8. PRESERVE EXISTING PAGE COUNT
+        // =====================================
 
         const paginationInfo = window.ResumeXPagination
 
@@ -2458,20 +2653,29 @@ function initializeBuilder() {
 
             ? paginationInfo.pages
 
-            : Math.ceil(capturedCanvas.height / pagePixelHeight);
+            : Math.ceil(
 
+                capturedCanvas.height / pagePixelHeight
 
-        // Create each PDF page from the captured canvas.
+            );
+
+        // =====================================
+        // 9. GENERATE EACH HIGH-QUALITY PAGE
+        // =====================================
 
         for (let page = 0; page < totalPages; page++) {
 
             const startY = page * pagePixelHeight;
 
-
             const remainingHeight =
 
                 capturedCanvas.height - startY;
 
+            if (remainingHeight <= 0) {
+
+                break;
+
+            }
 
             const currentHeight = Math.min(
 
@@ -2481,17 +2685,19 @@ function initializeBuilder() {
 
             );
 
+            // Create a full-resolution A4 canvas.
 
             const pageCanvas = document.createElement("canvas");
-
 
             pageCanvas.width = capturedCanvas.width;
 
             pageCanvas.height = pagePixelHeight;
 
+            const context = pageCanvas.getContext("2d", {
 
-            const context = pageCanvas.getContext("2d");
+                alpha: false
 
+            });
 
             if (!context) {
 
@@ -2499,14 +2705,15 @@ function initializeBuilder() {
 
             }
 
+            // Prevent unnecessary image resampling.
 
-            // White background for the PDF page.
+            context.imageSmoothingEnabled = false;
+
+            // Set white page background.
 
             context.fillStyle = "#ffffff";
 
-
             context.fillRect(
-
                 0,
 
                 0,
@@ -2517,8 +2724,7 @@ function initializeBuilder() {
 
             );
 
-
-            // Copy only this A4 page's content.
+            // Copy the existing page at its original resolution.
 
             context.drawImage(
 
@@ -2542,8 +2748,7 @@ function initializeBuilder() {
 
             );
 
-
-            // Add a new PDF page after the first page.
+            // Add subsequent A4 pages.
 
             if (page > 0) {
 
@@ -2551,29 +2756,29 @@ function initializeBuilder() {
 
             }
 
+            // =================================
+            // LOSSLESS PNG IMAGE
+            // =================================
 
             const imageData = pageCanvas.toDataURL(
 
-                "image/jpeg",
-
-                0.95
+                "image/png"
 
             );
-
 
             pdf.addImage(
 
                 imageData,
 
-                "JPEG",
+                "PNG",
 
                 0,
 
                 0,
 
-                pageWidth,
+                PAGE_WIDTH,
 
-                pageHeight,
+                PAGE_HEIGHT,
 
                 undefined,
 
@@ -2581,15 +2786,34 @@ function initializeBuilder() {
 
             );
 
+            // Release temporary canvas memory.
+
+            pageCanvas.width = 0;
+
+            pageCanvas.height = 0;
+
         }
 
+        // =====================================
+        // 10. PDF QUALITY DEBUG INFORMATION
+        // =====================================
 
-        // Prepare the PDF filename.
+
+        // =====================================
+        // 11. RELEASE CAPTURE MEMORY
+        // =====================================
+
+        capturedCanvas.width = 0;
+
+        capturedCanvas.height = 0;
+
+        // =====================================
+        // 12. PREPARE PDF FILE NAME
+        // =====================================
 
         const resumeName =
 
             resumeTitle.value.trim() || "Resume";
-
 
         const fileName = resumeName
 
@@ -2597,34 +2821,37 @@ function initializeBuilder() {
 
             .replace(/\s+/g, "_");
 
-
-        // Download the PDF.
+        // =====================================
+        // 13. DOWNLOAD HIGH-QUALITY PDF
+        // =====================================
 
         pdf.save(fileName + ".pdf");
 
     }
 
 
-    // Main Download PDF function.
+    // =====================================
+    // 27. MAIN DOWNLOAD PDF FUNCTION
+    // =====================================
 
     async function downloadResumePDF() {
 
         try {
 
-            // Save the latest resume information.
+            // Save latest resume information.
 
             if (!saveCurrentResume()) {
 
                 alert(
+
                     "Please save your resume before downloading."
+
                 );
 
                 return;
 
             }
 
-
-            // Show preparation status.
 
             setSaveStatus("Preparing PDF...");
 
@@ -2634,15 +2861,12 @@ function initializeBuilder() {
             await preparePDFLibraries();
 
 
-            // Generate PDF from the existing live preview.
+            // Capture existing live preview.
 
             await generatePreviewPDF();
 
 
-            // Update status.
-
             setSaveStatus("PDF downloaded successfully");
-
 
         } catch (error) {
 
@@ -2659,7 +2883,9 @@ function initializeBuilder() {
 
 
             alert(
+
                 "Unable to generate PDF. Please check your internet connection and try again."
+
             );
 
         }
@@ -2679,7 +2905,7 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 18. PREVIEW BUTTON
+    // 28. PREVIEW BUTTON
     // =====================================
 
     document.getElementById("previewButton").addEventListener(
@@ -2700,7 +2926,7 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 19. FORM EVENTS
+    // 29. FORM EVENTS
     // =====================================
 
     resumeForm.addEventListener("input", function () {
@@ -2734,7 +2960,7 @@ function initializeBuilder() {
 
 
     // =====================================
-    // 20. INITIALIZE BUILDER
+    // 30. INITIALIZE BUILDER
     // =====================================
 
     loadResumeData();

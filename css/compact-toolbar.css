@@ -1,0 +1,283 @@
+/* =========================================================
+   RESUMEX - COMPACT FORMATTING TOOLBAR
+   PHASE 14.8.3
+========================================================= */
+
+
+/* =====================================
+   1. REMOVE STICKY POSITIONING
+===================================== */
+
+.rx-section-editor,
+.rx-section-editor-header,
+.rx-shared-format-toolbar,
+.rx-compact-toolbar {
+
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+
+}
+
+
+.rx-shared-format-toolbar {
+
+    z-index: auto !important;
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+    margin-bottom: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    background: #f8fafc;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+
+    overflow: visible !important;
+
+}
+
+
+/* =====================================
+   2. ADVANCED TOOLBAR NAVIGATION
+===================================== */
+
+.rx-compact-navigation {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 6px;
+    padding-top: 10px;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+
+.rx-compact-tab {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+
+    background: #ffffff;
+    color: #475569;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+
+}
+
+
+.rx-compact-tab:hover {
+
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #93c5fd;
+
+}
+
+
+.rx-compact-tab.active {
+
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+
+}
+
+
+.rx-compact-tab-arrow {
+
+    font-size: 10px;
+    transition: transform 0.2s ease;
+
+}
+
+
+.rx-compact-tab.active .rx-compact-tab-arrow {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* =====================================
+   3. COLLAPSIBLE PANELS
+===================================== */
+
+.rx-compact-panel {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px !important;
+    margin: 0 !important;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px;
+
+    position: relative !important;
+    top: auto !important;
+
+}
+
+
+.rx-compact-panel.rx-panel-collapsed {
+
+    display: none !important;
+
+}
+
+
+/* =====================================
+   4. EXISTING FORMATTING CONTROLS
+===================================== */
+
+.rx-compact-panel .rx-bullet-grid,
+.rx-compact-panel .rx-spacing-grid,
+.rx-compact-panel .rx-alignment-grid {
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+
+.rx-compact-panel input,
+.rx-compact-panel select {
+
+    min-width: 0;
+    max-width: 100%;
+
+}
+
+
+.rx-compact-panel .rx-bullet-heading,
+.rx-compact-panel .rx-spacing-heading,
+.rx-compact-panel .rx-alignment-heading {
+
+    margin-bottom: 4px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #334155;
+
+}
+
+
+/* =====================================
+   5. EDITOR TEXT SELECTION
+===================================== */
+
+.rx-section-editor .rx-rich-text-content {
+
+    user-select: text !important;
+    -webkit-user-select: text !important;
+
+    scroll-margin-top: 15px;
+
+    min-height: 100px;
+
+}
+
+
+.rx-section-editor .rx-rich-text-content[aria-multiline="false"] {
+
+    min-height: 42px;
+
+}
+
+
+.rx-section-editor .rx-rich-text-content::selection,
+.rx-section-editor .rx-rich-text-content *::selection {
+
+    background: #bfdbfe;
+    color: inherit;
+
+}
+
+
+/* =====================================
+   6. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .rx-shared-format-toolbar {
+
+        padding: 10px;
+        gap: 8px;
+
+        position: relative !important;
+        top: auto !important;
+
+    }
+
+
+    .rx-compact-navigation {
+
+        gap: 6px;
+
+    }
+
+
+    .rx-compact-tab {
+
+        flex: 1;
+
+        padding: 8px;
+
+        font-size: 11px;
+
+    }
+
+
+    .rx-compact-panel {
+
+        padding: 10px !important;
+
+    }
+
+
+    .rx-compact-panel .rx-bullet-grid,
+    .rx-compact-panel .rx-spacing-grid,
+    .rx-compact-panel .rx-alignment-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 350px) {
+
+    .rx-compact-panel .rx-bullet-grid,
+    .rx-compact-panel .rx-spacing-grid,
+    .rx-compact-panel .rx-alignment-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

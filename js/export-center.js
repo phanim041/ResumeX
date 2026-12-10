@@ -1378,10 +1378,5 @@
     // 17. INITIALIZATION COMPLETE
     // =========================================
 
-    console.log(
-
-        "ResumeX Unified Export Center initialized."
-
-    );
 
 })();

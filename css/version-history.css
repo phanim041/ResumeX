@@ -207,3 +207,7 @@
         flex: 1;
     }
 }
+
+.version-preview-section p {
+    white-space: pre-line;
+}

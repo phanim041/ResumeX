@@ -1,0 +1,84 @@
+/* =========================================
+   RESUMEX - RICH TEXT EDITOR
+   PHASE 14.2 - FOUNDATION
+========================================= */
+
+.rx-rich-text-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.rx-rich-text-container:focus-within {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 3px #edf2ff;
+}
+
+.rx-rich-text-content {
+    min-height: 85px;
+    max-height: 350px;
+    padding: 12px;
+    background: #ffffff;
+    color: #182238;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    outline: none;
+    cursor: text;
+    box-sizing: border-box;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.rx-rich-text-content[aria-multiline="false"] {
+    min-height: 45px;
+}
+
+.rx-rich-text-content:empty::before {
+    content: "Enter your content here...";
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.rx-rich-text-content::selection {
+    background: #c7d7fe;
+    color: #182238;
+}
+
+.rx-rich-text-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.rx-section-editor-field textarea[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .rx-rich-text-content {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .rx-rich-text-footer {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+}

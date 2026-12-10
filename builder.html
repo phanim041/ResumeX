@@ -9,10 +9,10 @@
 
     <title>Resume Builder | ResumeX</title>
 
-    <!-- FAVICON -->
     <link rel="icon" href="data:,">
 
     <!-- CSS FILES -->
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/builder.css">
     <link rel="stylesheet" href="css/templates.css">
@@ -25,6 +25,17 @@
     <link rel="stylesheet" href="css/pagination.css">
     <link rel="stylesheet" href="css/ats-export.css">
     <link rel="stylesheet" href="css/builder-responsive.css">
+    <link rel="stylesheet" href="css/custom-sections.css">
+    <link rel="stylesheet" href="css/section-editor.css">
+    <link rel="stylesheet" href="css/rich-text-editor.css">
+    <link rel="stylesheet" href="css/text-formatting.css">
+    <link rel="stylesheet" href="css/text-spacing.css">
+    <link rel="stylesheet" href="css/compact-toolbar.css">
+    <link rel="stylesheet" href="css/text-alignment.css">
+    <link rel="stylesheet" href="css/section-header.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    
 
 </head>
 
@@ -44,19 +55,11 @@
                 All changes saved
             </span>
 
-            <button
-                type="button"
-                id="previewButton"
-                class="secondary-button"
-            >
+            <button type="button" id="previewButton" class="secondary-button">
                 Preview
             </button>
 
-            <button
-                type="button"
-                id="downloadButton"
-                class="primary-button"
-            >
+            <button type="button" id="downloadButton" class="primary-button">
                 Download PDF
             </button>
 
@@ -76,11 +79,13 @@
         <div class="builder-heading">
 
             <div>
+
                 <p class="eyebrow">RESUMEX WORKSPACE</p>
 
                 <h1>Resume Builder</h1>
 
                 <p>Build a professional resume step by step.</p>
+
             </div>
 
             <input
@@ -97,11 +102,9 @@
 
         <div class="builder-layout">
 
-
             <!-- LEFT SIDE: RESUME FORM -->
 
             <section class="editor-panel">
-
 
                 <!-- RESUME TEMPLATE SELECTION -->
 
@@ -115,7 +118,6 @@
 
                     </div>
 
-
                     <div class="template-grid">
 
                         <!-- TEMPLATE 01 -->
@@ -126,9 +128,13 @@
                             data-template="orange"
                             aria-pressed="true"
                         >
+
                             <span class="template-number">01</span>
                             <span class="template-name">Orange Profile</span>
-                            <span class="template-description">Right column with photo</span>
+                            <span class="template-description">
+                                Right column with photo
+                            </span>
+
                         </button>
 
 
@@ -140,9 +146,13 @@
                             data-template="navy"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">02</span>
                             <span class="template-name">Navy Sidebar</span>
-                            <span class="template-description">Dark left column</span>
+                            <span class="template-description">
+                                Dark left column
+                            </span>
+
                         </button>
 
 
@@ -154,9 +164,13 @@
                             data-template="teal"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">03</span>
                             <span class="template-name">Teal Fresher</span>
-                            <span class="template-description">Teal column, orange name box</span>
+                            <span class="template-description">
+                                Teal column, orange name box
+                            </span>
+
                         </button>
 
 
@@ -168,9 +182,13 @@
                             data-template="blue"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">04</span>
                             <span class="template-name">Blue Programmer</span>
-                            <span class="template-description">Light blue column</span>
+                            <span class="template-description">
+                                Light blue column
+                            </span>
+
                         </button>
 
 
@@ -182,9 +200,13 @@
                             data-template="charcoal"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">05</span>
                             <span class="template-name">Charcoal Timeline</span>
-                            <span class="template-description">Dark column, timeline</span>
+                            <span class="template-description">
+                                Dark column, timeline
+                            </span>
+
                         </button>
 
 
@@ -196,10 +218,14 @@
                             data-template="classic"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">06</span>
                             <span class="template-name">Classic Lines</span>
-                            <span class="template-description">Simple black and white</span>
+                            <span class="template-description">
+                                Simple black and white
+                            </span>
                             <span class="template-badge">ATS friendly</span>
+
                         </button>
 
 
@@ -211,9 +237,13 @@
                             data-template="purple"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">07</span>
                             <span class="template-name">Purple Designer</span>
-                            <span class="template-description">Script name, rounded panel</span>
+                            <span class="template-description">
+                                Script name, rounded panel
+                            </span>
+
                         </button>
 
 
@@ -225,9 +255,13 @@
                             data-template="paper"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">08</span>
                             <span class="template-name">Fresher Navy</span>
-                            <span class="template-description">Navy corners, round photo</span>
+                            <span class="template-description">
+                                Navy corners, round photo
+                            </span>
+
                         </button>
 
 
@@ -239,10 +273,14 @@
                             data-template="minimal"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">09</span>
                             <span class="template-name">Minimal Orange</span>
-                            <span class="template-description">Clean one column</span>
+                            <span class="template-description">
+                                Clean one column
+                            </span>
                             <span class="template-badge">ATS friendly</span>
+
                         </button>
 
 
@@ -254,13 +292,16 @@
                             data-template="diagonal"
                             aria-pressed="false"
                         >
+
                             <span class="template-number">10</span>
                             <span class="template-name">Dark Diagonal</span>
-                            <span class="template-description">Dark column, bold name</span>
+                            <span class="template-description">
+                                Dark column, bold name
+                            </span>
+
                         </button>
 
                     </div>
-
 
                     <p
                         class="template-status"
@@ -278,7 +319,6 @@
 
                 <form id="resumeForm">
 
-
                     <!-- PERSONAL INFORMATION -->
 
                     <article class="form-card">
@@ -294,7 +334,6 @@
                             </p>
 
                         </div>
-
 
                         <div class="form-grid">
 
@@ -459,7 +498,6 @@
 
                         </div>
 
-
                         <div class="form-group">
 
                             <label for="summary">
@@ -554,11 +592,10 @@
                             <p>Add technical and professional skills.</p>
 
                             <p class="section-tip">
-                                Tip: List 8 to 12 skills that match the job description. Separate each one with a comma.
+                                Tip: List 8 to 12 skills that match the job description. Press Enter after each skill.
                             </p>
 
                         </div>
-
 
                         <div class="form-group">
 
@@ -569,11 +606,11 @@
                             <textarea
                                 id="skills"
                                 rows="3"
-                                placeholder="HTML, CSS, JavaScript, React..."
+                                placeholder="Python&#10;JavaScript&#10;ReactJS&#10;SQL"
                             ></textarea>
 
                             <small>
-                                Separate each skill using a comma.
+                                Enter one skill per line. Press Enter to add another skill.
                             </small>
 
                         </div>
@@ -624,7 +661,7 @@
 
                                 <h2>Certifications</h2>
 
-                                <p>Add your certificates and achievements.</p>
+                                <p>Add your professional certifications.</p>
 
                                 <p class="section-tip">
                                     Tip: Add only the certificates that are relevant to the job you want.
@@ -680,111 +717,41 @@
                     </article>
 
 
-                    <!-- ACHIEVEMENTS -->
+                    <!-- =====================================
+                         CUSTOM RESUME SECTIONS
+                    ====================================== -->
+
+                    <div id="customResumeSections"></div>
+
+
+                    <!-- ADD NEW SECTION -->
 
                     <article class="form-card">
 
                         <div class="section-heading">
 
-                            <h2>Achievements</h2>
+                            <h2>Add Custom Section</h2>
 
-                            <p>Add awards, ranks and other wins.</p>
+                            <p>
+                                Create additional sections based on your resume requirements.
+                            </p>
 
                             <p class="section-tip">
-                                Tip: Write one achievement per line, like Winner, National Hackathon 2025.
+                                Add Internships, Achievements, Hobbies,
+                                References, Workshops, Training,
+                                Publications, Volunteer Experience,
+                                Awards or any other section you need.
                             </p>
 
                         </div>
 
-
-                        <div class="form-group">
-
-                            <label for="achievements">
-                                Your Achievements
-                            </label>
-
-                            <textarea
-                                id="achievements"
-                                rows="3"
-                                placeholder="Winner, College Hackathon 2025&#10;Top 5% in a coding contest"
-                            ></textarea>
-
-                            <small>
-                                Press Enter for each new achievement.
-                            </small>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- HOBBIES -->
-
-                    <article class="form-card">
-
-                        <div class="section-heading">
-
-                            <h2>Hobbies</h2>
-
-                            <p>Add a few interests outside of work.</p>
-
-                            <p class="section-tip">
-                                Tip: Keep it short. Pick 3 or 4 hobbies that show teamwork or discipline.
-                            </p>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="hobbies">
-                                Your Hobbies
-                            </label>
-
-                            <textarea
-                                id="hobbies"
-                                rows="2"
-                                placeholder="Reading, Chess, Photography..."
-                            ></textarea>
-
-                            <small>
-                                Separate each hobby using a comma.
-                            </small>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- REFERENCES -->
-
-                    <article class="form-card">
-
-                        <div class="section-heading section-heading-row">
-
-                            <div>
-
-                                <h2>References</h2>
-
-                                <p>Add people who can recommend you.</p>
-
-                                <p class="section-tip">
-                                    Tip: Ask for permission first. Use a mentor, manager or professor.
-                                </p>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="add-button"
-                                id="addReference"
-                            >
-                                + Add
-                            </button>
-
-                        </div>
-
-                        <div id="referenceList"></div>
+                        <button
+                            type="button"
+                            id="addCustomSection"
+                            class="secondary-button"
+                        >
+                            + Add New Section
+                        </button>
 
                     </article>
 
@@ -802,7 +769,6 @@
                         </button>
 
                     </div>
-
 
                 </form>
 
@@ -844,7 +810,6 @@
                         Needs work
                     </p>
 
-
                     <div class="ats-meter">
 
                         <div
@@ -853,7 +818,6 @@
                         ></div>
 
                     </div>
-
 
                     <p
                         class="ats-score-description"
@@ -878,14 +842,12 @@
                         with the content of your resume.
                     </p>
 
-
                     <textarea
                         id="atsJobDescription"
                         class="ats-job-description"
                         rows="6"
                         placeholder="Paste the job description here..."
                     ></textarea>
-
 
                     <button
                         type="button"
@@ -895,15 +857,16 @@
                         Analyze Job Match
                     </button>
 
-
                     <div
                         id="atsKeywordResults"
                         class="ats-keyword-results"
                         aria-live="polite"
                     >
+
                         <p>
                             Paste a job description and click Analyze Job Match.
                         </p>
+
                     </div>
 
 
@@ -927,7 +890,6 @@
                         id="atsLayoutNote"
                     ></p>
 
-
                     <p class="ats-disclaimer">
                         Note: This is an educational resume checker. Actual ATS systems
                         may evaluate resumes differently.
@@ -936,17 +898,14 @@
                 </section>
 
 
-                <!-- RESUME PAPER
-                     templates.js moves the blocks below
-                     into the top, side and main columns -->
+                <!-- RESUME PAPER -->
 
                 <div
                     id="resumePreview"
                     class="resume-paper template-orange"
                 >
 
-
-                    <!-- TOP ROW (used by some templates) -->
+                    <!-- TOP ROW -->
 
                     <div
                         class="resume-top"
@@ -955,7 +914,7 @@
                     ></div>
 
 
-                    <!-- SIDE COLUMN (used by some templates) -->
+                    <!-- SIDE COLUMN -->
 
                     <aside
                         class="resume-side"
@@ -967,7 +926,6 @@
                     <!-- MAIN COLUMN -->
 
                     <div class="resume-main" id="resumeMain">
-
 
                         <!-- PROFILE PHOTO -->
 
@@ -985,7 +943,7 @@
                         </div>
 
 
-                        <!-- CONTACT LIST (side column templates) -->
+                        <!-- CONTACT LIST -->
 
                         <section
                             class="preview-section preview-contact"
@@ -1130,54 +1088,21 @@
                         </section>
 
 
-                        <!-- ACHIEVEMENTS -->
+                        <!--
+                            Custom resume preview sections
+                            are generated dynamically by
+                            custom-sections.js.
 
-                        <section
-                            class="preview-section"
-                            id="achievementsPreviewSection"
-                        >
-
-                            <h2>Achievements</h2>
-
-                            <div id="previewAchievements"></div>
-
-                        </section>
-
-
-                        <!-- HOBBIES -->
-
-                        <section
-                            class="preview-section"
-                            id="hobbiesPreviewSection"
-                        >
-
-                            <h2>Hobbies</h2>
-
-                            <p id="previewHobbies"></p>
-
-                        </section>
-
-
-                        <!-- REFERENCES -->
-
-                        <section
-                            class="preview-section"
-                            id="referencesPreviewSection"
-                        >
-
-                            <h2>References</h2>
-
-                            <div id="previewReferences"></div>
-
-                        </section>
-
+                            Achievements, Hobbies, References
+                            and other optional sections are
+                            created only when required.
+                        -->
 
                     </div>
 
                 </div>
 
             </aside>
-
 
         </div>
 
@@ -1212,11 +1137,10 @@
 
         </ol>
 
-
         <p class="print-dialog-note">
-            The PDF keeps real text, so ATS systems can read it.
+            Use the ATS PDF export option when you need
+            a searchable, text-based PDF.
         </p>
-
 
         <label class="print-dialog-check">
 
@@ -1225,7 +1149,6 @@
             Do not show this again
 
         </label>
-
 
         <div class="print-dialog-actions">
 
@@ -1261,6 +1184,11 @@
     <script src="js/auth.js"></script>
 
 
+    <!-- CUSTOM RESUME SECTIONS -->
+
+    <script src="js/custom-sections.js"></script>
+
+
     <!-- RESUME BUILDER -->
 
     <script src="js/builder.js"></script>
@@ -1269,6 +1197,7 @@
     <!-- TEMPLATE ENGINE AND CUSTOMIZATION -->
 
     <script src="js/templates.js"></script>
+    <script src="js/custom-template-integration.js"></script>
     <script src="js/template-bridge.js"></script>
 
 
@@ -1300,8 +1229,6 @@
 
     <!-- PDF GENERATION LIBRARIES -->
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
     <script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 
 
@@ -1315,12 +1242,23 @@
     <script src="js/ats-export.js"></script>
 
 
-    <!-- EXPORT CENTER
-         Loaded after Design PDF and ATS PDF functionality -->
+    <!-- EXPORT CENTER -->
 
     <script src="js/export-center.js"></script>
 
+
+    <!-- RESPONSIVE BUILDER -->
+
     <script src="js/builder-responsive.js"></script>
+    <script src="js/section-editor.js"></script>
+    <script src="js/rich-text-editor.js"></script>
+    <script src="js/text-formatting.js"></script>
+    <script src="js/formatting-toolbar-fix.js"></script>
+    <script src="js/text-spacing.js"></script>
+    <script src="js/bullet-realtime.js"></script>
+    <script src="js/compact-toolbar.js"></script>
+    <script src="js/text-alignment.js"></script>
+    <script src="js/section-header.js"></script>
 
 
 </body>

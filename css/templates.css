@@ -1490,16 +1490,17 @@
     position: absolute;
 
     top: 0;
-    left: 0%;
+    right: 0;
     
 
-    width: 100%;
-    height: 145px;
+    width: 70%;
+    height: 90px;
 
-    background: linear-gradient(
-        13deg,
-        transparent 65%,
-        #080808 50%
+    background-color: #080808;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%
     );
 
     pointer-events: none;
@@ -2282,6 +2283,73 @@
 
     #resumePreview [hidden] {
         display: none !important;
+    }
+
+}
+
+/* =========================================
+   RESUMEX - CERTIFICATE BULLETS
+========================================= */
+
+#resumePreview #previewCertifications
+.rx-certificate-bullet {
+
+    display: list-item;
+
+    list-style-type: disc;
+
+    list-style-position: outside;
+
+    margin-left: 1.2em;
+
+    padding-left: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* CUSTOM CERTIFICATE BULLETS */
+
+#resumePreview #previewCertifications
+.rx-certificate-bullet[data-rx-custom-bullet="true"] {
+
+    list-style: none !important;
+
+    margin-left: 0;
+
+    position: relative;
+
+}
+
+/* CUSTOM BULLET MARKER */
+
+#resumePreview #previewCertifications
+.rx-certificate-bullet[data-rx-custom-bullet="true"]::marker {
+
+    content: "";
+
+}
+
+/* PRESERVE CERTIFICATE CONTENT */
+
+#resumePreview #previewCertifications
+.rx-certificate-bullet h3 {
+
+    margin-top: 0;
+
+}
+
+/* PDF AND PRINT SUPPORT */
+
+@media print {
+
+    #resumePreview #previewCertifications
+    .rx-certificate-bullet {
+
+        -webkit-print-color-adjust: exact;
+
+        print-color-adjust: exact;
+
     }
 
 }

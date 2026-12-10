@@ -1,10 +1,11 @@
 /* =========================================
    RESUMEX - ADVANCED ATS RESUME ANALYZER
-   Phase 10.1
+   DYNAMIC CUSTOM SECTION SUPPORT
 ========================================= */
 
+
 // =========================================
-// ACTION VERBS
+// 1. ACTION VERBS
 // =========================================
 
 const actionVerbs = [
@@ -25,7 +26,7 @@ const actionVerbs = [
 
 
 // =========================================
-// HTML ELEMENTS
+// 2. HTML ELEMENTS
 // =========================================
 
 const atsToggle = document.getElementById("atsToggle");
@@ -65,7 +66,7 @@ let atsTimer = null;
 
 
 // =========================================
-// BASIC HELPER FUNCTIONS
+// 3. BASIC HELPER FUNCTIONS
 // =========================================
 
 function getFieldValue(id) {
@@ -73,22 +74,24 @@ function getFieldValue(id) {
     const field = document.getElementById(id);
 
     return field ? field.value.trim() : "";
+
 }
 
 
 function countWords(text) {
 
-    const cleanText = text.trim();
+    const cleanText = String(text || "").trim();
 
     return cleanText
         ? cleanText.split(/\s+/).length
         : 0;
+
 }
 
 
 function getLines(text) {
 
-    return text
+    return String(text || "")
         .split("\n")
         .map(function (line) {
 
@@ -98,6 +101,7 @@ function getLines(text) {
 
         })
         .filter(Boolean);
+
 }
 
 
@@ -114,49 +118,349 @@ function getEntries(listId, requiredClass) {
         return field && field.value.trim() !== "";
 
     });
+
 }
 
+
+function normalizeText(text) {
+
+    return String(text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9+#.]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+}
+
+
+// =========================================
+// 4. CUSTOM SECTION HELPERS
+// =========================================
+
+function getATSCustomSections() {
+
+    if (
+        typeof ResumeXCustomSections === "undefined" ||
+        typeof ResumeXCustomSections.getData !== "function"
+    ) {
+
+        return [];
+
+    }
+
+    const sections = ResumeXCustomSections.getData();
+
+    return Array.isArray(sections) ? sections : [];
+
+}
+
+
+function getATSCustomEntries(section) {
+
+    if (!section || !Array.isArray(section.entries)) {
+
+        return [];
+
+    }
+
+    return section.entries.filter(function (entry) {
+
+        if (!entry || typeof entry !== "object") {
+
+            return false;
+
+        }
+
+        return [
+            entry.title,
+            entry.subtitle,
+            entry.date,
+            entry.description
+        ].some(function (value) {
+
+            return String(value || "").trim() !== "";
+
+        });
+
+    });
+
+}
+
+
+function isATSCustomSectionComplete(section) {
+
+    return Boolean(
+        section &&
+        String(section.title || "").trim() &&
+        getATSCustomEntries(section).length > 0
+    );
+
+}
+
+
+function isATSExperienceSection(section) {
+
+    const title = String(section.title || "")
+        .trim()
+        .toLowerCase();
+
+    return /\b(internships?|experience|employment|apprenticeships?|industrial training|professional training|volunteer work|freelance)\b/i
+        .test(title);
+
+}
+
+
+function isATSProjectSection(section) {
+
+    const title = String(section.title || "")
+        .trim()
+        .toLowerCase();
+
+    return /\bprojects?\b/i.test(title);
+
+}
+
+
+// =========================================
+// 5. COLLECT RESUME TEXT
+// =========================================
 
 function getResumeText() {
 
     const form = document.getElementById("resumeForm");
 
     if (!form) {
+
         return "";
+
     }
 
     const fields = form.querySelectorAll(
         "input, textarea, select"
     );
 
-    let content = "";
+    const content = [];
 
     fields.forEach(function (field) {
 
-        if (field.value.trim()) {
-            content += " " + field.value.trim();
+        // Exclude customization controls.
+
+        if (field.closest("#customizationPanel")) {
+
+            return;
+
+        }
+
+        // Custom sections are collected separately.
+
+        if (field.closest("#customResumeSections")) {
+
+            return;
+
+        }
+
+        // Exclude the job description itself.
+
+        if (field.id === "atsJobDescription") {
+
+            return;
+
+        }
+
+        // Exclude non-content fields.
+
+        if (
+            [
+                "button",
+                "submit",
+                "reset",
+                "file",
+                "hidden",
+                "password",
+                "checkbox",
+                "radio",
+                "range",
+                "color"
+            ].includes(field.type)
+        ) {
+
+            return;
+
+        }
+
+        const value = String(field.value || "").trim();
+
+        if (value) {
+
+            content.push(value);
+
         }
 
     });
 
-    return content.toLowerCase();
-}
 
+    // Collect custom section content.
 
-function normalizeText(text) {
+    getATSCustomSections().forEach(function (section) {
 
-    return text
-        .toLowerCase()
-        .replace(/[^a-z0-9+#.]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+        if (!isATSCustomSectionComplete(section)) {
+
+            return;
+
+        }
+
+        content.push(section.title);
+
+        getATSCustomEntries(section).forEach(function (entry) {
+
+            [
+                entry.title,
+                entry.subtitle,
+                entry.date,
+                entry.description
+            ].forEach(function (value) {
+
+                const text = String(value || "").trim();
+
+                if (text) {
+
+                    content.push(text);
+
+                }
+
+            });
+
+        });
+
+    });
+
+    return content.join(" ").toLowerCase();
+
 }
 
 
 // =========================================
-// RESUME SCORE CHECKS
-// Existing scoring system retained
-// Total available points: 100
+// 6. RESUME WORD COUNT
+// =========================================
+
+function getATSResumeWordCount() {
+
+    return countWords(getResumeText());
+
+}
+
+
+// =========================================
+// 7. COLLECT EXPERIENCE AND PROJECT DETAILS
+// =========================================
+
+function getATSDetailData() {
+
+    const experienceEntries = getEntries(
+        "experienceList",
+        "exp-role"
+    );
+
+    const projectEntries = getEntries(
+        "projectList",
+        "project-name"
+    );
+
+    const experienceDetails = [];
+    const projectDetails = [];
+
+
+    // Standard experience entries.
+
+    experienceEntries.forEach(function (item) {
+
+        const field = item.querySelector(
+            ".exp-description"
+        );
+
+        experienceDetails.push(
+            field ? getLines(field.value) : []
+        );
+
+    });
+
+
+    // Standard project entries.
+
+    projectEntries.forEach(function (item) {
+
+        const field = item.querySelector(
+            ".project-description"
+        );
+
+        projectDetails.push(
+            field ? getLines(field.value) : []
+        );
+
+    });
+
+
+    // Custom experience and project sections.
+
+    getATSCustomSections().forEach(function (section) {
+
+        if (!isATSCustomSectionComplete(section)) {
+
+            return;
+
+        }
+
+        const entries = getATSCustomEntries(section);
+
+        if (isATSExperienceSection(section)) {
+
+            entries.forEach(function (entry) {
+
+                experienceDetails.push(
+                    getLines(entry.description)
+                );
+
+            });
+
+        } else if (isATSProjectSection(section)) {
+
+            entries.forEach(function (entry) {
+
+                projectDetails.push(
+                    getLines(entry.description)
+                );
+
+            });
+
+        }
+
+    });
+
+
+    // Freshers can use projects instead of experience.
+
+    const detailLines = experienceDetails.length > 0
+        ? experienceDetails
+        : projectDetails;
+
+    return {
+
+        experienceCount: experienceDetails.length,
+
+        projectCount: projectDetails.length,
+
+        detailLines: detailLines,
+
+        allLines: detailLines.flat()
+
+    };
+
+}
+
+
+// =========================================
+// 8. RESUME SCORE CHECKS
+// TOTAL AVAILABLE POINTS: 100
 // =========================================
 
 function runChecks() {
@@ -166,16 +470,21 @@ function runChecks() {
     function addCheck(label, points, passed, tip) {
 
         checks.push({
+
             label: label,
+
             points: points,
-            passed: passed,
+
+            passed: Boolean(passed),
+
             tip: tip
+
         });
 
     }
 
 
-    // Personal information
+    // Personal information.
 
     const name = getFieldValue("fullName");
     const title = getFieldValue("jobTitle");
@@ -189,14 +498,16 @@ function runChecks() {
     const summary = getFieldValue("summary");
 
     const skills = getFieldValue("skills")
-        .split(",")
+        .split(/\r?\n/)
         .map(function (skill) {
+
             return skill.trim();
+
         })
         .filter(Boolean);
 
 
-    // Education
+    // Education.
 
     const educationEntries = getEntries(
         "educationList",
@@ -210,58 +521,22 @@ function runChecks() {
     });
 
 
-    // Experience and projects
+    // Standard and custom experience/project details.
 
-    const experienceEntries = getEntries(
-        "experienceList",
-        "exp-role"
-    );
+    const detailData = getATSDetailData();
 
-    const projectEntries = getEntries(
-        "projectList",
-        "project-name"
-    );
+    const detailLines = detailData.detailLines;
 
-
-    // Freshers can use projects instead of experience
-
-    const detailEntries = experienceEntries.length > 0
-        ? experienceEntries
-        : projectEntries;
-
-    const detailSelector = experienceEntries.length > 0
-        ? ".exp-description"
-        : ".project-description";
-
-
-    const detailLines = detailEntries.map(function (item) {
-
-        const field = item.querySelector(detailSelector);
-
-        return field ? getLines(field.value) : [];
-
-    });
-
-
-    const allLines = [].concat.apply([], detailLines);
+    const allLines = detailData.allLines;
 
     const summaryWords = countWords(summary);
 
-
-    // Total resume words
-
-    let totalWords = 0;
-
-    document.querySelectorAll(
-        "#resumeForm input[type='text'], #resumeForm textarea"
-    ).forEach(function (field) {
-
-        totalWords += countWords(field.value);
-
-    });
+    const totalWords = getATSResumeWordCount();
 
 
-    // Personal information checks
+    // =====================================
+    // PERSONAL INFORMATION CHECKS
+    // =====================================
 
     addCheck(
         "Full name",
@@ -270,14 +545,12 @@ function runChecks() {
         "Add your full name at the top of the resume."
     );
 
-
     addCheck(
         "Valid email address",
         8,
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
         "Enter a valid email address."
     );
-
 
     addCheck(
         "Phone number",
@@ -286,7 +559,6 @@ function runChecks() {
         "Add a phone number containing at least 10 digits."
     );
 
-
     addCheck(
         "Location",
         3,
@@ -294,14 +566,12 @@ function runChecks() {
         "Add your city and country."
     );
 
-
     addCheck(
         "LinkedIn or portfolio link",
         4,
         linkedin !== "" || portfolio !== "",
         "Add your LinkedIn, GitHub or portfolio link."
     );
-
 
     addCheck(
         "Professional title",
@@ -311,7 +581,9 @@ function runChecks() {
     );
 
 
-    // Summary checks
+    // =====================================
+    // SUMMARY CHECKS
+    // =====================================
 
     addCheck(
         "Professional summary",
@@ -319,7 +591,6 @@ function runChecks() {
         summaryWords > 0,
         "Write a short professional summary."
     );
-
 
     addCheck(
         "Summary length (25 to 90 words)",
@@ -329,7 +600,9 @@ function runChecks() {
     );
 
 
-    // Main sections
+    // =====================================
+    // MAIN SECTION CHECKS
+    // =====================================
 
     addCheck(
         "Education with degree and institution",
@@ -338,41 +611,43 @@ function runChecks() {
         "Add at least one education entry with a degree and institution."
     );
 
-
     addCheck(
         "Experience or projects",
         10,
-        detailEntries.length > 0,
+        detailData.experienceCount > 0 ||
+        detailData.projectCount > 0,
         "Add an internship, job or project."
     );
-
 
     addCheck(
         "At least 6 skills",
         10,
         skills.length >= 6,
-        "Add at least 6 relevant skills separated by commas."
+        "Add at least 6 relevant skills, one per line."
     );
-
 
     addCheck(
         "Projects section",
         5,
-        projectEntries.length > 0,
+        detailData.projectCount > 0,
         "Add at least one project to demonstrate your practical skills."
     );
 
 
-    // Bullet point quality
+    // =====================================
+    // BULLET POINT QUALITY
+    // =====================================
 
     addCheck(
         "2 or more bullet points per entry",
         8,
         detailLines.length > 0 &&
         detailLines.every(function (lines) {
+
             return lines.length >= 2;
+
         }),
-        "Write at least 2 bullet points for every job or project."
+        "Write at least 2 bullet points for every job, internship or project being evaluated."
     );
 
 
@@ -395,18 +670,21 @@ function runChecks() {
         "Start bullet points with words like Built, Designed or Improved."
     );
 
-
     addCheck(
         "Numbers and results",
         6,
         allLines.some(function (line) {
+
             return /\d/.test(line);
+
         }),
         "Include measurable results where possible."
     );
 
 
-    // Resume length
+    // =====================================
+    // RESUME LENGTH
+    // =====================================
 
     addCheck(
         "Resume length (150 to 700 words)",
@@ -417,17 +695,20 @@ function runChecks() {
 
 
     return checks;
+
 }
 
 
 // =========================================
-// DISPLAY LIST ITEM
+// 9. DISPLAY LIST ITEM
 // =========================================
 
 function addListItem(list, label, tip, points) {
 
     if (!list) {
+
         return;
+
     }
 
     const item = document.createElement("li");
@@ -461,23 +742,29 @@ function addListItem(list, label, tip, points) {
     }
 
     list.appendChild(item);
+
 }
 
 
 // =========================================
-// SECTION COMPLETENESS ANALYSIS
+// 10. SECTION COMPLETENESS ANALYSIS
 // =========================================
 
 function analyzeSections() {
 
     if (!atsSectionAnalysis) {
+
         return;
+
     }
+
+    const detailData = getATSDetailData();
 
     const sections = [
 
         {
             name: "Personal Information",
+
             complete:
                 getFieldValue("fullName") !== "" &&
                 getFieldValue("email") !== "" &&
@@ -486,11 +773,13 @@ function analyzeSections() {
 
         {
             name: "Professional Summary",
+
             complete: getFieldValue("summary") !== ""
         },
 
         {
             name: "Education",
+
             complete: getEntries(
                 "educationList",
                 "edu-degree"
@@ -499,38 +788,71 @@ function analyzeSections() {
 
         {
             name: "Skills",
+
             complete: getFieldValue("skills")
-                .split(",")
+                .split(/\r?\n/)
                 .filter(function (skill) {
+
                     return skill.trim() !== "";
+
                 }).length >= 3
         },
 
         {
             name: "Projects",
-            complete: getEntries(
-                "projectList",
-                "project-name"
-            ).length > 0
+
+            complete: detailData.projectCount > 0
         },
 
         {
             name: "Experience",
-            complete: getEntries(
-                "experienceList",
-                "exp-role"
-            ).length > 0
+
+            complete: detailData.experienceCount > 0,
+
+            optional: detailData.projectCount > 0
         },
 
         {
             name: "Certifications",
+
             complete: getEntries(
                 "certificationList",
                 "cert-name"
-            ).length > 0
+            ).length > 0,
+
+            optional: true
+        },
+
+        {
+            name: "Languages",
+
+            complete: getEntries(
+                "languageList",
+                "lang-name"
+            ).length > 0,
+
+            optional: true
         }
 
     ];
+
+
+    // Register user-created sections dynamically.
+
+    getATSCustomSections().forEach(function (section) {
+
+        sections.push({
+
+            name: String(section.title || "").trim()
+                || "Untitled Custom Section",
+
+            complete: isATSCustomSectionComplete(section),
+
+            optional: true
+
+        });
+
+    });
 
 
     atsSectionAnalysis.innerHTML = "";
@@ -550,16 +872,29 @@ function analyzeSections() {
 
         const status = document.createElement("strong");
 
-        status.textContent = section.complete
-            ? "Complete"
-            : "Needs attention";
+        if (section.complete) {
 
-        status.className = section.complete
-            ? "ats-section-complete"
-            : "ats-section-incomplete";
+            status.textContent = "Complete";
+
+            status.className = "ats-section-complete";
+
+        } else if (section.optional) {
+
+            status.textContent = "Optional";
+
+            status.className = "ats-section-optional";
+
+        } else {
+
+            status.textContent = "Needs attention";
+
+            status.className = "ats-section-incomplete";
+
+        }
 
 
         item.appendChild(name);
+
         item.appendChild(status);
 
         atsSectionAnalysis.appendChild(item);
@@ -570,17 +905,18 @@ function analyzeSections() {
 
 
 // =========================================
-// FORMATTING AND READABILITY CHECKS
+// 11. FORMATTING AND READABILITY CHECKS
 // =========================================
 
 function analyzeFormatting() {
 
     if (!atsFormattingChecks) {
+
         return;
+
     }
 
     atsFormattingChecks.innerHTML = "";
-
 
     const checks = [];
 
@@ -591,41 +927,98 @@ function analyzeFormatting() {
 
 
     checks.push({
+
         label: "Single-column layout",
+
         passed: !hasSideLayout,
+
         tip: "Single-column layouts are generally easier for ATS software to parse."
+
     });
 
 
     const summary = getFieldValue("summary");
 
     checks.push({
+
         label: "Professional summary is readable",
+
         passed: countWords(summary) >= 25,
+
         tip: "Use a clear, concise summary with relevant role keywords."
+
     });
 
 
     const skills = getFieldValue("skills")
-        .split(",")
+        .split(/\r?\n/)
         .filter(function (skill) {
+
             return skill.trim() !== "";
+
         });
 
+
     checks.push({
+
         label: "Skills are clearly separated",
+
         passed: skills.length >= 3,
-        tip: "Separate skills with commas and use standard skill names."
+
+        tip: "Enter one skill per line and use standard skill names."
+
     });
 
 
     const email = getFieldValue("email");
 
     checks.push({
+
         label: "Contact email format",
+
         passed: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+
         tip: "Use a professional and valid email address."
+
     });
+
+
+    // Check custom section headings.
+
+    const customSections = getATSCustomSections();
+
+    if (customSections.length > 0) {
+
+        checks.push({
+
+            label: "Custom section headings",
+
+            passed: customSections.every(function (section) {
+
+                return String(section.title || "").trim() !== "";
+
+            }),
+
+            tip: "Give every custom section a clear heading such as Internships, Workshops or Publications."
+
+        });
+
+
+        checks.push({
+
+            label: "Custom section content",
+
+            passed: customSections.every(function (section) {
+
+                return getATSCustomEntries(section).length > 0;
+
+            }),
+
+            tip: "Complete or remove empty custom resume sections."
+
+        });
+
+    }
 
 
     checks.forEach(function (check) {
@@ -647,9 +1040,11 @@ function analyzeFormatting() {
 
         item.appendChild(message);
 
+
         item.className = check.passed
             ? "ats-format-pass"
             : "ats-format-warning";
+
 
         atsFormattingChecks.appendChild(item);
 
@@ -659,15 +1054,16 @@ function analyzeFormatting() {
 
 
 // =========================================
-// MAIN ATS SCORE UPDATE
+// 12. MAIN ATS SCORE UPDATE
 // =========================================
 
 function updateChecker() {
 
     if (!atsToggle || !atsPanel) {
-        return;
-    }
 
+        return;
+
+    }
 
     const checks = runChecks();
 
@@ -677,42 +1073,64 @@ function updateChecker() {
     checks.forEach(function (check) {
 
         if (check.passed) {
+
             score += check.points;
+
         }
 
     });
 
 
-    // Score level
+    // Keep score within 0 to 100.
+
+    score = Math.max(0, Math.min(100, score));
+
+
+    // =====================================
+    // SCORE LEVEL
+    // =====================================
 
     let level = "low";
+
     let levelText = "Needs work";
+
 
     if (score >= 80) {
 
         level = "high";
+
         levelText = "Strong resume";
 
     } else if (score >= 50) {
 
         level = "mid";
+
         levelText = "Good start";
 
     }
 
 
-    // Update score UI
+    // =====================================
+    // UPDATE SCORE UI
+    // =====================================
 
     if (atsScore) {
+
         atsScore.textContent = score;
+
     }
 
     if (atsLevel) {
-        atsLevel.textContent = levelText + " - " + score + " / 100";
+
+        atsLevel.textContent =
+            levelText + " - " + score + " / 100";
+
     }
 
     if (atsMeterFill) {
+
         atsMeterFill.style.width = score + "%";
+
     }
 
 
@@ -743,7 +1161,9 @@ function updateChecker() {
     }
 
 
-    // Issues list
+    // =====================================
+    // ISSUES LIST
+    // =====================================
 
     if (atsIssues) {
 
@@ -751,10 +1171,14 @@ function updateChecker() {
 
         checks
             .filter(function (check) {
+
                 return !check.passed;
+
             })
             .sort(function (first, second) {
+
                 return second.points - first.points;
+
             })
             .forEach(function (check) {
 
@@ -782,7 +1206,9 @@ function updateChecker() {
     }
 
 
-    // Passed checks
+    // =====================================
+    // PASSED CHECKS
+    // =====================================
 
     if (atsPassed) {
 
@@ -790,7 +1216,9 @@ function updateChecker() {
 
         checks
             .filter(function (check) {
+
                 return check.passed;
+
             })
             .forEach(function (check) {
 
@@ -806,14 +1234,16 @@ function updateChecker() {
     }
 
 
-    // Additional analysis
+    // Additional analysis.
 
     analyzeSections();
 
     analyzeFormatting();
 
 
-    // Layout advice
+    // =====================================
+    // TEMPLATE LAYOUT ADVICE
+    // =====================================
 
     if (atsLayoutNote) {
 
@@ -840,10 +1270,8 @@ function updateChecker() {
 
 
 // =========================================
-// JOB DESCRIPTION KEYWORD ANALYZER
+// 13. JOB DESCRIPTION KEYWORD ANALYZER
 // =========================================
-
-// Common words that are not useful as job keywords
 
 const ignoredWords = [
 
@@ -878,6 +1306,7 @@ function extractKeywords(text) {
 
     const keywords = [];
 
+
     words.forEach(function (word) {
 
         if (
@@ -898,12 +1327,66 @@ function extractKeywords(text) {
 }
 
 
+// =========================================
+// 14. KEYWORD DISPLAY HELPER
+// =========================================
+
+function renderATSKeywords(
+    container,
+    heading,
+    keywords,
+    type,
+    emptyMessage
+) {
+
+    const title = document.createElement("h4");
+
+    title.textContent = heading;
+
+    container.appendChild(title);
+
+
+    const keywordContainer = document.createElement("div");
+
+    keywordContainer.className = "ats-keyword-list";
+
+
+    if (keywords.length === 0) {
+
+        keywordContainer.textContent = emptyMessage;
+
+    } else {
+
+        keywords.forEach(function (keyword) {
+
+            const tag = document.createElement("span");
+
+            tag.className = "ats-keyword " + type;
+
+            tag.textContent = keyword;
+
+            keywordContainer.appendChild(tag);
+
+        });
+
+    }
+
+    container.appendChild(keywordContainer);
+
+}
+
+
+// =========================================
+// 15. ANALYZE JOB DESCRIPTION MATCH
+// =========================================
+
 function analyzeJobMatch() {
 
     if (!atsJobDescription || !atsKeywordResults) {
-        return;
-    }
 
+        return;
+
+    }
 
     const jobDescription = atsJobDescription.value.trim();
 
@@ -933,6 +1416,16 @@ function analyzeJobMatch() {
     const jobKeywords = extractKeywords(jobDescription);
 
     const normalizedResume = normalizeText(resumeText);
+
+
+    if (jobKeywords.length === 0) {
+
+        atsKeywordResults.innerHTML =
+            "<p>No useful keywords were found. Please enter a more detailed job description.</p>";
+
+        return;
+
+    }
 
 
     const matchedKeywords = [];
@@ -966,16 +1459,21 @@ function analyzeJobMatch() {
     });
 
 
+    // =====================================
+    // CALCULATE MATCH PERCENTAGE
+    // =====================================
+
     const totalKeywords = jobKeywords.length;
 
-    const matchPercentage = totalKeywords > 0
-        ? Math.round(
-            (matchedKeywords.length / totalKeywords) * 100
-        )
-        : 0;
+    const matchPercentage = Math.round(
+
+        (matchedKeywords.length / totalKeywords) * 100
+
+    );
 
 
     let matchLevel = "Low keyword match";
+
 
     if (matchPercentage >= 75) {
 
@@ -988,7 +1486,9 @@ function analyzeJobMatch() {
     }
 
 
-    // Build results safely
+    // =====================================
+    // BUILD RESULTS
+    // =====================================
 
     atsKeywordResults.innerHTML = "";
 
@@ -1004,94 +1504,58 @@ function analyzeJobMatch() {
     const resultText = document.createElement("p");
 
     resultText.textContent =
+
         matchLevel + " - " +
+
         matchedKeywords.length + " of " +
+
         totalKeywords + " keywords found.";
 
     atsKeywordResults.appendChild(resultText);
 
 
-    // Matched keywords
+    // Matched keywords.
 
-    const matchedHeading = document.createElement("h4");
+    renderATSKeywords(
 
-    matchedHeading.textContent = "Matched Keywords";
+        atsKeywordResults,
 
-    atsKeywordResults.appendChild(matchedHeading);
+        "Matched Keywords",
 
+        matchedKeywords,
 
-    const matchedContainer = document.createElement("div");
+        "matched",
 
-    matchedContainer.className = "ats-keyword-list";
+        "No matching keywords found."
 
-
-    if (matchedKeywords.length === 0) {
-
-        matchedContainer.textContent = "No matching keywords found.";
-
-    } else {
-
-        matchedKeywords.forEach(function (keyword) {
-
-            const tag = document.createElement("span");
-
-            tag.className = "ats-keyword matched";
-
-            tag.textContent = keyword;
-
-            matchedContainer.appendChild(tag);
-
-        });
-
-    }
-
-    atsKeywordResults.appendChild(matchedContainer);
+    );
 
 
-    // Missing keywords
+    // Missing keywords.
 
-    const missingHeading = document.createElement("h4");
+    renderATSKeywords(
 
-    missingHeading.textContent = "Missing Keywords";
+        atsKeywordResults,
 
-    atsKeywordResults.appendChild(missingHeading);
+        "Missing Keywords",
+
+        missingKeywords,
+
+        "missing",
+
+        "Great! All extracted keywords were found in your resume."
+
+    );
 
 
-    const missingContainer = document.createElement("div");
-
-    missingContainer.className = "ats-keyword-list";
-
-
-    if (missingKeywords.length === 0) {
-
-        missingContainer.textContent =
-            "Great! All extracted keywords were found in your resume.";
-
-    } else {
-
-        missingKeywords.forEach(function (keyword) {
-
-            const tag = document.createElement("span");
-
-            tag.className = "ats-keyword missing";
-
-            tag.textContent = keyword;
-
-            missingContainer.appendChild(tag);
-
-        });
-
-    }
-
-    atsKeywordResults.appendChild(missingContainer);
-
+    // Recommendation.
 
     const suggestion = document.createElement("p");
 
     suggestion.className = "ats-keyword-suggestion";
 
     suggestion.textContent =
-        "Suggestion: Add missing keywords only when they honestly describe your skills, experience or projects.";
+        "Suggestion: Add missing keywords only when they honestly describe your skills, experience, projects or custom section content.";
 
     atsKeywordResults.appendChild(suggestion);
 
@@ -1099,7 +1563,38 @@ function analyzeJobMatch() {
 
 
 // =========================================
-// AUTO UPDATE
+// 16. OPTIONAL SECTION STATUS STYLE
+// =========================================
+
+function addATSOptionalStyles() {
+
+    if (document.getElementById("atsOptionalStyles")) {
+
+        return;
+
+    }
+
+    const style = document.createElement("style");
+
+    style.id = "atsOptionalStyles";
+
+    style.textContent = `
+
+        .ats-section-optional {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+    `;
+
+    document.head.appendChild(style);
+
+}
+
+
+// =========================================
+// 17. AUTOMATIC SCORE UPDATE
 // =========================================
 
 function scheduleChecker() {
@@ -1112,10 +1607,15 @@ function scheduleChecker() {
 
 
 // =========================================
-// EVENT LISTENERS
+// 18. EVENT LISTENERS
 // =========================================
 
 if (atsToggle && atsPanel) {
+
+    addATSOptionalStyles();
+
+
+    // Open and close ATS panel.
 
     atsToggle.addEventListener("click", function () {
 
@@ -1128,8 +1628,18 @@ if (atsToggle && atsPanel) {
             String(!isOpen)
         );
 
+        if (!isOpen) {
+
+            updateChecker();
+
+        }
+
     });
 
+
+    // =====================================
+    // WATCH RESUME FORM
+    // =====================================
 
     const resumeFormElement =
         document.getElementById("resumeForm");
@@ -1150,16 +1660,28 @@ if (atsToggle && atsPanel) {
     }
 
 
-    // Watch for added or removed resume entries
+    // =====================================
+    // WATCH DYNAMIC RESUME SECTIONS
+    // =====================================
 
-    const entryObserver = new MutationObserver(scheduleChecker);
+    const entryObserver = new MutationObserver(
+        scheduleChecker
+    );
 
 
     [
+
         "educationList",
+
         "experienceList",
+
         "projectList",
-        "certificationList"
+
+        "certificationList",
+
+        "languageList",
+
+        "customResumeSections"
 
     ].forEach(function (listId) {
 
@@ -1168,8 +1690,11 @@ if (atsToggle && atsPanel) {
         if (list) {
 
             entryObserver.observe(list, {
+
                 childList: true,
+
                 subtree: true
+
             });
 
         }
@@ -1177,22 +1702,52 @@ if (atsToggle && atsPanel) {
     });
 
 
-    // Analyze job description button
+    // =====================================
+    // WATCH TEMPLATE CHANGES
+    // =====================================
+
+    if (atsResumePaper) {
+
+        const templateObserver = new MutationObserver(
+            scheduleChecker
+        );
+
+        templateObserver.observe(atsResumePaper, {
+
+            attributes: true,
+
+            attributeFilter: ["class"]
+
+        });
+
+    }
+
+
+    // =====================================
+    // ANALYZE JOB DESCRIPTION BUTTON
+    // =====================================
 
     if (atsAnalyzeButton) {
 
         atsAnalyzeButton.addEventListener(
+
             "click",
+
             analyzeJobMatch
+
         );
 
     }
 
 
-    // Initial analysis
+    // =====================================
+    // INITIAL ANALYSIS
+    // =====================================
 
     updateChecker();
 
     setTimeout(updateChecker, 400);
+
+
 
 }

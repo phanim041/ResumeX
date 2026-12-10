@@ -1789,9 +1789,6 @@
 
         loadProfileSettings();
 
-        console.log(
-            "ResumeX Account & Profile Settings initialized."
-        );
 
     }
 
